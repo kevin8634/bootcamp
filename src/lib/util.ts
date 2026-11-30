@@ -1,0 +1,48 @@
+export const BASE = import.meta.env.BASE_URL;
+export const asset = (p: string): string => BASE + p.replace(/^\//, '');
+
+export function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, html?: string): HTMLElementTagNameMap[K] {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+
+export function frag(html: string): HTMLElement {
+  const t = document.createElement('template');
+  t.innerHTML = html.trim();
+  const f = t.content.firstElementChild;
+  if (!(f instanceof HTMLElement)) throw new Error('frag: no element');
+  return f;
+}
+
+export function $(root: ParentNode, sel: string): HTMLElement {
+  const e = root.querySelector(sel);
+  if (!(e instanceof HTMLElement)) throw new Error('missing ' + sel);
+  return e;
+}
+export function $$(root: ParentNode, sel: string): HTMLElement[] {
+  return Array.from(root.querySelectorAll(sel)).filter((x): x is HTMLElement => x instanceof HTMLElement);
+}
+
+export const clamp = (v: number, a: number, b: number): number => Math.min(b, Math.max(a, v));
+export const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] ?? c));
+
+/** 可取消的定时器集合：离开一屏时统一清理 */
+export class Timers {
+  private ids: number[] = [];
+  private raf: number[] = [];
+  after(ms: number, fn: () => void): void { this.ids.push(window.setTimeout(fn, ms)); }
+  every(ms: number, fn: () => void): void { this.ids.push(window.setInterval(fn, ms)); }
+  loop(fn: (t: number) => boolean | void): void {
+    const tick = (t: number): void => { if (fn(t) === false) return; this.raf.push(requestAnimationFrame(tick)); };
+    this.raf.push(requestAnimationFrame(tick));
+  }
+  clear(): void {
+    this.ids.forEach((i) => { clearTimeout(i); clearInterval(i); });
+    this.raf.forEach((r) => cancelAnimationFrame(r));
+    this.ids = []; this.raf = [];
+  }
+}
+
+export const params = new URLSearchParams(location.search);

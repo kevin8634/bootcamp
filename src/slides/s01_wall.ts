@@ -1,0 +1,79 @@
+import type { Ctx, MediaItem, Slide } from '../deck/types';
+import { $$, asset, esc, frag, Timers } from '../lib/util';
+
+interface Work { title: string; tag: string; poster: string; media?: MediaItem; goto?: number }
+const WORKS: Work[] = [
+  { title: '起士妙动宣传片', tag: 'AI 视频', poster: 'media/promo.jpg', media: { kind: 'video', src: 'media/promo.mp4', poster: 'media/promo.jpg', title: '起士妙动宣传片（片段）' } },
+  { title: 'MV《One Light》', tag: 'AI MV', poster: 'img/mv1.webp', media: { kind: 'video', src: 'media/mv.mp4', poster: 'media/mv.jpg', title: 'MV《One Light》（片段）' } },
+  { title: '《暗岩秘典》浏览器 3D 游戏', tag: 'AI 游戏', poster: 'img/game1.webp', media: { kind: 'video', src: 'media/game.mp4', poster: 'media/game.jpg', title: '《暗岩秘典》实机画面' } },
+  { title: '暗岩传说 · UE', tag: 'AI 游戏', poster: 'media/ue.jpg', media: { kind: 'video', src: 'media/ue.mp4', poster: 'media/ue.jpg', title: '暗岩传说 · UE 画面', vertical: true } },
+  { title: '创世计划 · 七个学习世界', tag: 'AI 网站', poster: 'img/starhelm.webp', media: { kind: 'iframe', src: 'https://kevin8634.github.io/', fallback: 'media/genesis.mp4', poster: 'media/genesis.jpg', title: '创世计划 · kevin8634.github.io' } },
+  { title: 'AI 短视频 · 双鼠 IP', tag: 'AI 视频', poster: 'media/shortvideo.jpg', media: { kind: 'video', src: 'media/shortvideo.mp4', poster: 'media/shortvideo.jpg', title: 'AI 短视频创作（ComfyUI / LibTV 工作流）' } },
+  { title: '《暗岩秘典》AI 游戏创作课', tag: 'AI 教学', poster: 'img/edu1.webp', media: { kind: 'video', src: 'media/course.mp4', poster: 'media/course.jpg', title: '《暗岩秘典》AI 游戏创作课', vertical: true } },
+  { title: '企业 AI 赋能方案', tag: '企业落地', poster: 'img/e_office.webp', goto: 7 },
+];
+
+const resolve = (m: MediaItem): MediaItem => ({
+  ...m,
+  src: m.kind === 'iframe' ? m.src : asset(m.src),
+  poster: m.poster ? asset(m.poster) : undefined,
+  fallback: m.fallback ? asset(m.fallback) : undefined,
+});
+
+const timers = new Timers();
+let angle = 0;
+
+export const s01: Slide = {
+  id: 'wall', title: 'AI 到底能做出什么', minutes: 15, scene: 'wall', recSeconds: 10,
+  notes: '先放起士妙动宣传片（点第一张卡，全屏带声音）。\n然后逐张点开：MV、暗岩秘典、UE、创世计划（联网时现场打开，断网自动换录屏）。\n要点：今天看到的每个画面，都是团队用 AI 真做出来的项目，不是素材网的图。\n鼠标停在环上会暂停旋转。',
+  build(ctx: Ctx) {
+    const n = WORKS.length;
+    const cards = WORKS.map((w, i) => `
+      <button class="wcard" data-i="${i}" style="--i:${i};--n:${n}">
+        <img src="${asset(w.poster)}" alt="${esc(w.title)}" loading="lazy" width="480" height="270">
+        <span class="wtag">${esc(w.tag)}</span>
+        <span class="wtitle">${esc(w.title)}</span>
+        <span class="wplay">${w.goto !== undefined ? '查看 →' : '▶'}</span>
+      </button>`).join('');
+    const root = frag(`
+      <div class="wall">
+        <div class="wall-head">
+          <div class="eyebrow" data-a style="--d:.05s">PART 1 · 15 分钟</div>
+          <h1 class="h1" data-a style="--d:.15s">AI 到底能<em>做出什么</em>？</h1>
+          <p class="lead" data-a style="--d:.3s">下面每一个画面，都是我们团队用 AI 真做出来的项目。点开任意一张，全屏播放。</p>
+        </div>
+        <div class="ring-wrap"><div class="ring">${cards}</div></div>
+      </div>`);
+    $$(root, '.wcard').forEach((b) => b.addEventListener('click', () => {
+      const w = WORKS[Number(b.dataset.i)]; if (!w) return;
+      if (w.goto !== undefined) ctx.goto(w.goto);
+      else if (w.media) ctx.openMedia(resolve(w.media));
+    }));
+    return root;
+  },
+  enter(root, ctx) {
+    const ring = root.querySelector('.ring') as HTMLElement;
+    const cards = $$(root, '.wcard');
+    let hover = false;
+    ring.onmouseenter = () => { hover = true; };
+    ring.onmouseleave = () => { hover = false; };
+    const R = ctx.portrait ? 300 : 700;
+    const n = cards.length;
+    let last = performance.now();
+    angle = -18;
+    timers.loop((t) => {
+      const dt = Math.min(0.05, (t - last) / 1000); last = t;
+      if (!hover) angle += dt * (ctx.rec ? 9 : 6);
+      cards.forEach((c, i) => {
+        const a = ((i / n) * 360 + angle) * Math.PI / 180;
+        const x = Math.sin(a) * R, z = (Math.cos(a) - 1) * (ctx.portrait ? 520 : 760);
+        const front = (Math.cos(a) + 1) / 2;
+        c.style.transform = `translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${((1 - front) * -60).toFixed(1)}px,${z.toFixed(1)}px) rotateY(${(-Math.sin(a) * 24).toFixed(1)}deg)`;
+        c.style.zIndex = String(Math.round(front * 100));
+        c.style.opacity = (0.35 + front * 0.65).toFixed(3);
+        c.style.filter = `brightness(${(0.45 + front * 0.6).toFixed(3)})`;
+      });
+    });
+  },
+  leave() { timers.clear(); },
+};

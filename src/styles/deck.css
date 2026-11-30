@@ -1,0 +1,62 @@
+html, body { overflow: hidden; }
+body {
+  background:
+    radial-gradient(1200px 700px at 20% 15%, rgba(29, 111, 214, 0.25), transparent 60%),
+    radial-gradient(1000px 700px at 85% 80%, rgba(110, 200, 255, 0.12), transparent 60%),
+    var(--bg);
+}
+.bg { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; }
+.has3d body { background: var(--bg); }
+.stage-wrap { position: fixed; inset: 0; z-index: 1; overflow: hidden; }
+.stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.slide {
+  position: absolute; inset: 0; opacity: 0; visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
+.slide.active { opacity: 1; visibility: visible; transition: opacity 0.6s ease; }
+
+/* 入场动画 */
+[data-a] { opacity: 0; }
+.active [data-a] { animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: var(--d, 0s); }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.preview [data-a], .preview .active [data-a] { opacity: 1; animation: none; }
+
+/* 页脚 */
+.foot {
+  position: absolute; left: 90px; right: 90px; bottom: 26px; height: 34px;
+  display: flex; align-items: center; gap: 14px; color: var(--mute2); font-size: 18px; letter-spacing: 0.04em;
+}
+.foot img { width: 44px; height: auto; }
+.foot .pg { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--mute); }
+.portrait .foot { left: 60px; right: 60px; bottom: 34px; }
+
+/* 控件 */
+.hud { position: fixed; z-index: 20; right: 24px; bottom: 20px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+.show-hud .hud { opacity: 1; pointer-events: auto; }
+.hud-progress { position: fixed; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.06); }
+.hud-progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--gold)); transition: width 0.5s; }
+.hud-btns { display: flex; gap: 6px; align-items: center; background: rgba(6, 12, 28, 0.8); border: 1px solid var(--glass-line); border-radius: 999px; padding: 6px 8px; backdrop-filter: blur(10px); }
+.hud-btns button { background: transparent; border: 0; color: var(--ink); font-size: 14px; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.hud-btns button:hover { background: rgba(110, 200, 255, 0.15); }
+.hud-btns button[data-act='prev'], .hud-btns button[data-act='next'] { font-size: 22px; line-height: 1; }
+.hud-idx { color: var(--mute); font-size: 13px; min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; }
+.hud-help { color: var(--mute2); font-size: 12px; }
+.rec .hud, .preview .hud { display: none !important; }
+.rec, .rec * { cursor: none !important; }
+
+.blackout { position: fixed; inset: 0; z-index: 50; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.35s; }
+.blackout.on { opacity: 1; pointer-events: auto; }
+
+/* 全屏播放层 */
+.modal { position: fixed; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; background: rgba(2, 5, 14, 0.92); backdrop-filter: blur(8px); }
+.modal.on { display: flex; animation: fadein 0.3s ease; }
+@keyframes fadein { from { opacity: 0; } }
+.modal-box { width: min(92vw, calc(84vh * 16 / 9)); aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--glass-line), 0 30px 80px rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; }
+.modal-box.vertical { width: auto; height: 86vh; aspect-ratio: 9 / 16; }
+.modal-box video, .modal-box iframe, .modal-box img { width: 100%; height: 100%; border: 0; object-fit: contain; background: #000; }
+.modal-box.iframe { width: 92vw; height: 84vh; aspect-ratio: auto; }
+.modal-loading { color: var(--mute); font-size: 18px; }
+.modal-cap { color: var(--ink); font-size: 18px; }
+.modal-cap a { color: var(--cyan); margin-left: 12px; }
+.modal-cap .off { color: var(--gold); font-size: 14px; }
+.modal-x { position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--glass-line); background: rgba(12, 26, 56, 0.8); color: var(--ink); font-size: 18px; cursor: pointer; }
