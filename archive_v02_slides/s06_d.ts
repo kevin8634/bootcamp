@@ -7,7 +7,7 @@ const d = dirById('D');
 const timers = new Timers();
 
 export const s06: Slide = {
-  id: 'dirD', title: '方向 D · AI 游戏开发', minutes: 20, scene: 'D', recSeconds: 10,
+  id: 'dirD', title: '方向 D · AI 游戏开发', minutes: 12, scene: 'D', recSeconds: 10,
   notes: '入场时线框世界从左到右逐步上色：青色是 AI 过程，上色后是成品画面（《暗岩秘典》实机截图）。\n点「▶ 实机画面」「▶ UE 画面」全屏播放。\n现场看：《暗岩秘典》课程案例——一个人、不到一个月，做出浏览器就能玩的 3D RPG。\n提醒：游戏岗集中在北上广深杭，入门岗在收窄；不要暗示「一个人就能做出爆款」。',
   build(ctx) {
     const root = frag(`

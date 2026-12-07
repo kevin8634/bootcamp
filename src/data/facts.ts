@@ -72,3 +72,17 @@ export const JOB_SITES = [
 ];
 
 export const ENTERPRISE_FACT: Fact = { text: '零售企业最想先用 AI 做的三件事：营销内容生成 73% · 办公知识库 65% · 智能客服 62%', src: '中国百货商业协会 2026-08 [35]' };
+
+// v0.3.2：AI 时代的核心竞争力（三条路屏之后）
+export const CORE = [
+  { k: '定义问题', v: '知道要什么、为谁做、怎么算成功' },
+  { k: '判断与审美', v: '能分辨好坏、真假、对错，敢否定 AI 的结果' },
+  { k: '懂行', v: '领域知识决定 AI 能帮你走多远' },
+  { k: '拆解与验收', v: '把大任务拆给 AI，再一步步检查和修正' },
+  { k: '交付与负责', v: '把作品做完、交到客户手上，并承担结果' },
+  { k: '学习速度和连接', v: '持续跟上新工具；有人脉、有信任、有客户' },
+];
+export const CORE_QUOTE: readonly [string, string] = ['AI 能替你做事，但不能替你负责；', '能给你答案，但不能替你提问。'];
+// 来源：McKinsey Global Institute《Workforce in motion》2026-09-29（美国招聘数据，2022→2026 约 11 倍）
+// https://www.mckinsey.com/mgi/our-research/workforce-in-motion-skills-and-pathways-to-future-jobs-in-the-united-states
+export const CORE_FACT = { text: '自 2022 年起，美国要求「AI 流畅度」的招聘岗位增长约 11 倍', src: '麦肯锡 MGI《Workforce in motion》2026-09' };

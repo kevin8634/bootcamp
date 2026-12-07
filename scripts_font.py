@@ -9,5 +9,5 @@ chars = ''.join(sorted(c for c in chars if c >= ' '))
 open('/tmp/chars.txt', 'w').write(chars)
 src = os.path.expanduser('~/.fonts/NotoSansSC-VF.ttf')
 subprocess.run(['pyftsubset', src, '--text-file=/tmp/chars.txt', '--flavor=woff2', '--layout-features=*',
-                '--output-file=public/fonts/noto-sc-sub.woff2'], check=True)
-print(len(chars), 'chars', os.path.getsize('public/fonts/noto-sc-sub.woff2'), 'bytes')
+                '--output-file=src/assets/fonts/noto-sc-sub.woff2'], check=True)
+print(len(chars), 'chars', os.path.getsize('src/assets/fonts/noto-sc-sub.woff2'), 'bytes')

@@ -1,7 +1,7 @@
-/* 设计令牌：与五张宣传图同一视觉——深海军蓝底、青色 = AI 过程、金色 = 成品 */
+/* 设计令牌：与宣传图同一视觉——深海军蓝底、青色 = AI 过程、金色 = 成品 */
 @font-face {
   font-family: 'NotoSC';
-  src: url('/fonts/noto-sc-sub.woff2') format('woff2');
+  src: url('../assets/fonts/noto-sc-sub.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
 }

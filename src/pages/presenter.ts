@@ -3,6 +3,8 @@ import '../styles/presenter.css';
 import { SLIDES } from '../slides';
 import { openChannel, type DeckMsg } from '../lib/sync';
 import { asset, esc } from '../lib/util';
+import { NOTES } from '../data/notes';
+import { SCHEDULE, blockOf } from '../data/schedule';
 
 // 讲者窗口：当前屏备注 + 下一屏预览 + 按大纲时长倒计时（BroadcastChannel 与主屏同步）
 const $ = (s: string): HTMLElement => document.querySelector(s) as HTMLElement;
@@ -25,20 +27,37 @@ const fmt = (s: number): string => {
   const m = Math.floor(s / 60), r = s % 60;
   return (neg ? '-' : '') + String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
 };
-const planned = SLIDES.reduce((a, s) => a + s.minutes, 0);
+const planned = SLIDES.filter((s) => !s.isBreak).reduce((a, s) => a + s.minutes, 0);
+const breakMin = SLIDES.filter((s) => s.isBreak).reduce((a, s) => a + s.minutes, 0);
+
+// 简短备注优先取 data/notes.ts（键 = 屏 key，其次屏 id），各屏自带的长备注放在下面作补充
+const shortNotes = (key?: string, id?: string): string[] => (key && NOTES[key]) || (id && NOTES[id]) || [];
+
+function renderSchedule(): void {
+  const s = SLIDES[index];
+  const on = blockOf(s?.key);
+  $('#sched').innerHTML = SCHEDULE.map((b, i) => `<div class="${i === on ? 'on' : ''}${on >= 0 && i < on ? ' done' : ''}"><b>${esc(b.t)}</b><span>${esc(b.k)}</span></div>`).join('');
+  const blk = SCHEDULE[on];
+  $('#block-end').textContent = blk?.end ? `本段：${blk.k} · 截止 ${blk.end}` : '';
+}
 
 function previewSrc(i: number): string { return asset('index.html') + `?preview=1&slide=${i}#/${i}`; }
 
 function renderSlide(): void {
   const s = SLIDES[index], n = SLIDES[index + 1];
   $('#cur-title').textContent = s ? `${index} · ${s.title}` : '';
-  $('#notes').innerHTML = s ? s.notes.split('\n').map((l) => `<p>${esc(l)}</p>`).join('') : '';
+  const sn = s ? shortNotes(s.key, s.id) : [];
+  const more = s ? s.notes.split('\n').map((l) => `<p>${esc(l)}</p>`).join('') : '';
+  $('#notes').innerHTML = sn.length
+    ? sn.map((l) => `<p class="short">${esc(l)}</p>`).join('') + `<details class="more"><summary>详细备注</summary>${more}</details>`
+    : more;
   $('#next-title').textContent = n ? `下一屏 ${index + 1} · ${n.title}` : '已经是最后一屏';
   const f = $('#next-frame') as HTMLIFrameElement;
   if (n) { const src = previewSrc(index + 1); if (f.dataset.i !== String(index + 1)) { f.dataset.i = String(index + 1); f.src = src; } f.style.visibility = 'visible'; }
   else f.style.visibility = 'hidden';
   const list = $('#list');
-  list.innerHTML = SLIDES.map((x, i) => `<button class="${i === index ? 'on' : ''}" data-i="${i}"><b>${i}</b>${esc(x.title)}<span>${x.minutes} 分</span></button>`).join('');
+  list.innerHTML = SLIDES.map((x, i) => `<button class="${i === index ? 'on' : ''}" data-i="${i}"><b>${i}</b>${esc(x.title)}<span>${x.isBreak ? '茶歇 ' : ''}${x.minutes} 分</span></button>`).join('');
+  renderSchedule();
 }
 
 function renderStatus(): void {
@@ -51,7 +70,7 @@ function renderStatus(): void {
   cd.classList.toggle('over', left < 0);
   $('#slide-elapsed').textContent = `本屏已讲 ${fmt(el)} / 计划 ${s?.minutes ?? 0} 分`;
   const total = courseStart ? (Date.now() - courseStart) / 1000 : 0;
-  $('#total').textContent = `全场 ${fmt(total)} / 计划 ${planned} 分`;
+  $('#total').textContent = `全场 ${fmt(total)} / 计划讲解 ${planned} 分 + 茶歇 ${breakMin} 分`;
   $('#clock').textContent = new Date().toLocaleTimeString('zh-CN', { hour12: false });
   $('#conn').textContent = connected ? (black ? '主屏：黑屏中' : '主屏：已连接') : '未连接主屏：请在同一浏览器打开主屏 index.html';
   $('#conn').className = connected ? (black ? 'black' : 'ok') : 'bad';

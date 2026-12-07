@@ -1,0 +1,48 @@
+// 示例型号库：全部为虚构「示例电子」型号，参数按一体成型功率电感的常见量级生成，非真实厂商型号。
+// 字段：L 感值 µH（±20%）；l/w/h 尺寸 mm；isat 饱和电流 A（感值下降 30%）；irms 温升电流 A（ΔT 40℃）；dcr/dcrMax mΩ（典型/最大）。
+export interface Part { pn: string; series: 'PM' | 'PA' | 'PH'; kind: string; L: number; size: string; l: number; w: number; h: number; isat: number; irms: number; dcr: number; dcrMax: number; aec: boolean; temp: string }
+export const BRAND = '示例电子';
+/** 尺寸统一一位小数：4.0×4.0×3.0 */
+export const dims = (p: Pick<Part, 'l' | 'w' | 'h'>): string => `${p.l.toFixed(1)}×${p.w.toFixed(1)}×${p.h.toFixed(1)}`;
+export const PARTS: Part[] = [
+  { pn: 'DEMO-PM2520-R47', series: 'PM', kind: '一体成型 · 工业级', L: 0.47, size: '2520', l: 2.5, w: 2.0, h: 1.2, isat: 3.8, irms: 2.8, dcr: 32, dcrMax: 38, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM2520-1R0', series: 'PM', kind: '一体成型 · 工业级', L: 1.0, size: '2520', l: 2.5, w: 2.0, h: 1.2, isat: 2.6, irms: 2.0, dcr: 60, dcrMax: 72, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM2520-2R2', series: 'PM', kind: '一体成型 · 工业级', L: 2.2, size: '2520', l: 2.5, w: 2.0, h: 1.2, isat: 1.8, irms: 1.5, dcr: 117, dcrMax: 140, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM2520-4R7', series: 'PM', kind: '一体成型 · 工业级', L: 4.7, size: '2520', l: 2.5, w: 2.0, h: 1.2, isat: 1.2, irms: 1.1, dcr: 224, dcrMax: 269, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM3015-1R0', series: 'PM', kind: '一体成型 · 工业级', L: 1.0, size: '3015', l: 3.0, w: 3.0, h: 1.5, isat: 4.4, irms: 3.3, dcr: 32, dcrMax: 38, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM3015-2R2', series: 'PM', kind: '一体成型 · 工业级', L: 2.2, size: '3015', l: 3.0, w: 3.0, h: 1.5, isat: 3.0, irms: 2.4, dcr: 63, dcrMax: 76, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM3015-4R7', series: 'PM', kind: '一体成型 · 工业级', L: 4.7, size: '3015', l: 3.0, w: 3.0, h: 1.5, isat: 2.0, irms: 1.7, dcr: 119, dcrMax: 143, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM3015-100', series: 'PM', kind: '一体成型 · 工业级', L: 10, size: '3015', l: 3.0, w: 3.0, h: 1.5, isat: 1.4, irms: 1.2, dcr: 227, dcrMax: 272, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM4020-1R0', series: 'PM', kind: '一体成型 · 工业级', L: 1.0, size: '4020', l: 4.0, w: 4.0, h: 2.0, isat: 7.2, irms: 5.6, dcr: 16, dcrMax: 19, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM4020-2R2', series: 'PM', kind: '一体成型 · 工业级', L: 2.2, size: '4020', l: 4.0, w: 4.0, h: 2.0, isat: 4.9, irms: 4.0, dcr: 31, dcrMax: 37, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM4020-4R7', series: 'PM', kind: '一体成型 · 工业级', L: 4.7, size: '4020', l: 4.0, w: 4.0, h: 2.0, isat: 3.3, irms: 2.9, dcr: 60, dcrMax: 72, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM4020-100', series: 'PM', kind: '一体成型 · 工业级', L: 10, size: '4020', l: 4.0, w: 4.0, h: 2.0, isat: 2.3, irms: 2.1, dcr: 113, dcrMax: 136, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM4020-220', series: 'PM', kind: '一体成型 · 工业级', L: 22, size: '4020', l: 4.0, w: 4.0, h: 2.0, isat: 1.5, irms: 1.5, dcr: 221, dcrMax: 265, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM4030-2R2', series: 'PM', kind: '一体成型 · 工业级', L: 2.2, size: '4030', l: 4.0, w: 4.0, h: 3.0, isat: 6.7, irms: 5.7, dcr: 19, dcrMax: 23, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM4030-4R7', series: 'PM', kind: '一体成型 · 工业级', L: 4.7, size: '4030', l: 4.0, w: 4.0, h: 3.0, isat: 4.6, irms: 4.1, dcr: 35, dcrMax: 42, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM4030-100', series: 'PM', kind: '一体成型 · 工业级', L: 10, size: '4030', l: 4.0, w: 4.0, h: 3.0, isat: 3.2, irms: 3.0, dcr: 67, dcrMax: 80, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM4030-220', series: 'PM', kind: '一体成型 · 工业级', L: 22, size: '4030', l: 4.0, w: 4.0, h: 3.0, isat: 2.1, irms: 2.1, dcr: 131, dcrMax: 157, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM4030-470', series: 'PM', kind: '一体成型 · 工业级', L: 47, size: '4030', l: 4.0, w: 4.0, h: 3.0, isat: 1.5, irms: 1.5, dcr: 251, dcrMax: 301, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM5040-4R7', series: 'PM', kind: '一体成型 · 工业级', L: 4.7, size: '5040', l: 5.0, w: 5.0, h: 4.0, isat: 6.0, irms: 6.0, dcr: 22, dcrMax: 26, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM5040-100', series: 'PM', kind: '一体成型 · 工业级', L: 10, size: '5040', l: 5.0, w: 5.0, h: 4.0, isat: 4.1, irms: 4.3, dcr: 42, dcrMax: 50, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM5040-220', series: 'PM', kind: '一体成型 · 工业级', L: 22, size: '5040', l: 5.0, w: 5.0, h: 4.0, isat: 2.8, irms: 3.0, dcr: 83, dcrMax: 100, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM5040-470', series: 'PM', kind: '一体成型 · 工业级', L: 47, size: '5040', l: 5.0, w: 5.0, h: 4.0, isat: 1.9, irms: 2.1, dcr: 158, dcrMax: 190, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM5040-101', series: 'PM', kind: '一体成型 · 工业级', L: 100, size: '5040', l: 5.0, w: 5.0, h: 4.0, isat: 1.3, irms: 1.4, dcr: 301, dcrMax: 361, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM6045-100', series: 'PM', kind: '一体成型 · 工业级', L: 10, size: '6045', l: 6.0, w: 6.0, h: 4.5, isat: 5.7, irms: 6.1, dcr: 27, dcrMax: 32, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM6045-220', series: 'PM', kind: '一体成型 · 工业级', L: 22, size: '6045', l: 6.0, w: 6.0, h: 4.5, isat: 3.8, irms: 4.2, dcr: 53, dcrMax: 64, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM6045-470', series: 'PM', kind: '一体成型 · 工业级', L: 47, size: '6045', l: 6.0, w: 6.0, h: 4.5, isat: 2.6, irms: 2.9, dcr: 100, dcrMax: 120, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PM6045-101', series: 'PM', kind: '一体成型 · 工业级', L: 100, size: '6045', l: 6.0, w: 6.0, h: 4.5, isat: 1.8, irms: 2.0, dcr: 190, dcrMax: 228, aec: false, temp: '-55～+125℃' },
+  { pn: 'DEMO-PA3015-2R2', series: 'PA', kind: '一体成型 · 车规', L: 2.2, size: '3015', l: 3.0, w: 3.0, h: 1.5, isat: 2.8, irms: 2.3, dcr: 68, dcrMax: 82, aec: true, temp: '-55～+155℃' },
+  { pn: 'DEMO-PA3015-4R7', series: 'PA', kind: '一体成型 · 车规', L: 4.7, size: '3015', l: 3.0, w: 3.0, h: 1.5, isat: 1.9, irms: 1.6, dcr: 129, dcrMax: 155, aec: true, temp: '-55～+155℃' },
+  { pn: 'DEMO-PA4020-2R2', series: 'PA', kind: '一体成型 · 车规', L: 2.2, size: '4020', l: 4.0, w: 4.0, h: 2.0, isat: 4.6, irms: 3.8, dcr: 34, dcrMax: 41, aec: true, temp: '-55～+155℃' },
+  { pn: 'DEMO-PA4020-4R7', series: 'PA', kind: '一体成型 · 车规', L: 4.7, size: '4020', l: 4.0, w: 4.0, h: 2.0, isat: 3.2, irms: 2.8, dcr: 64, dcrMax: 77, aec: true, temp: '-55～+155℃' },
+  { pn: 'DEMO-PA4020-100', series: 'PA', kind: '一体成型 · 车规', L: 10, size: '4020', l: 4.0, w: 4.0, h: 2.0, isat: 2.2, irms: 2.0, dcr: 122, dcrMax: 146, aec: true, temp: '-55～+155℃' },
+  { pn: 'DEMO-PA4030-2R2', series: 'PA', kind: '一体成型 · 车规', L: 2.2, size: '4030', l: 4.0, w: 4.0, h: 3.0, isat: 6.4, irms: 5.5, dcr: 20, dcrMax: 24, aec: true, temp: '-55～+155℃' },
+  { pn: 'DEMO-PA4030-4R7', series: 'PA', kind: '一体成型 · 车规', L: 4.7, size: '4030', l: 4.0, w: 4.0, h: 3.0, isat: 4.4, irms: 4.0, dcr: 38, dcrMax: 46, aec: true, temp: '-55～+155℃' },
+  { pn: 'DEMO-PA4030-100', series: 'PA', kind: '一体成型 · 车规', L: 10, size: '4030', l: 4.0, w: 4.0, h: 3.0, isat: 3.0, irms: 2.9, dcr: 73, dcrMax: 88, aec: true, temp: '-55～+155℃' },
+  { pn: 'DEMO-PA5040-4R7', series: 'PA', kind: '一体成型 · 车规', L: 4.7, size: '5040', l: 5.0, w: 5.0, h: 4.0, isat: 5.7, irms: 5.8, dcr: 24, dcrMax: 29, aec: true, temp: '-55～+155℃' },
+  { pn: 'DEMO-PA5040-100', series: 'PA', kind: '一体成型 · 车规', L: 10, size: '5040', l: 5.0, w: 5.0, h: 4.0, isat: 3.9, irms: 4.2, dcr: 46, dcrMax: 55, aec: true, temp: '-55～+155℃' },
+  { pn: 'DEMO-PA5040-220', series: 'PA', kind: '一体成型 · 车规', L: 22, size: '5040', l: 5.0, w: 5.0, h: 4.0, isat: 2.6, irms: 2.9, dcr: 90, dcrMax: 108, aec: true, temp: '-55～+155℃' },
+  { pn: 'DEMO-PH4030-2R2', series: 'PH', kind: '大电流 · 车规', L: 2.2, size: '4030', l: 4.0, w: 4.0, h: 3.0, isat: 8.1, irms: 6.4, dcr: 15, dcrMax: 18, aec: true, temp: '-55～+155℃' },
+  { pn: 'DEMO-PH4030-4R7', series: 'PH', kind: '大电流 · 车规', L: 4.7, size: '4030', l: 4.0, w: 4.0, h: 3.0, isat: 5.5, irms: 4.6, dcr: 28, dcrMax: 34, aec: true, temp: '-55～+155℃' },
+];

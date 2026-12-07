@@ -8,7 +8,7 @@ import { esc } from '../lib/util';
 // 学员手机投票页：4 道自测题 → 推荐方向 → 投一票（每台手机一票）
 const app = document.getElementById('app') as HTMLElement;
 const backend = createVoteBackend();
-const VOTED_KEY = 'bootcamp-voted-v1:' + backend.session;
+const VOTED_KEY = 'bootcamp-voted-v2:' + backend.session;
 const answers: DirectionId[] = [];
 
 function shell(inner: string): void {

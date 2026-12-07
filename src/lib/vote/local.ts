@@ -7,7 +7,7 @@ const CHANNEL = 'bootcamp-votes';
 export class LocalMockBackend implements VoteBackend {
   readonly name = 'local';
   private readonly KEY: string;
-  constructor(readonly session: string) { this.KEY = 'bootcamp-votes-v1:' + session; }
+  constructor(readonly session: string) { this.KEY = 'bootcamp-votes-v2:' + session; }
   private ch: BroadcastChannel | null = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(CHANNEL) : null;
 
   private read(): VoteCounts {

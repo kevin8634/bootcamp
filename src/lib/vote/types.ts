@@ -1,7 +1,7 @@
 import type { DirectionId } from '../../data/directions';
 
 export type VoteCounts = Record<DirectionId, number>;
-export const emptyCounts = (): VoteCounts => ({ A: 0, B: 0, C: 0, D: 0, E: 0 });
+export const emptyCounts = (): VoteCounts => ({ A: 0, B: 0, C: 0, D: 0 });
 
 /** 一票附带的信息：自测答案、场次（session，用于区分正式场与测试数据） */
 export interface VoteMeta { answers?: DirectionId[] }

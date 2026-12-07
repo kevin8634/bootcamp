@@ -1,14 +1,31 @@
 import type { Slide } from '../deck/types';
 import { s00 } from './s00_intro';
+import { s01b } from './s01b_value';
 import { s01 } from './s01_wall';
+import { s01c } from './s01c_loop';
+import { s01d } from './s01d_diag';
+import { s01e } from './s01e_packs';
 import { s02 } from './s02_map';
 import { s03 } from './s03_a';
 import { s04 } from './s04_b';
-import { s05 } from './s05_c';
-import { s06 } from './s06_d';
+import { s04b } from './s04b_tea';
+import { s05cd } from './s05cd_product';
 import { s07 } from './s07_e';
 import { s08 } from './s08_paths';
+import { s08b } from './s08b_need';
+import { s08c } from './s08c_core';
 import { s09 } from './s09_vote';
 import { s10 } from './s10_route';
+// s05_c（旧方向 C）、s06_d（旧方向 D）v0.3 起合并为 s05cd；v0.3.1 移到 archive_v02_slides/（不编译）
 
-export const SLIDES: Slide[] = [s00, s01, s02, s03, s04, s05, s06, s07, s08, s09, s10];
+// v0.3.1（2026-12-07）：四个方向 A/B（合作讲师）、C AI 产品开发、D FDE；我们讲开场 + C + D
+// v0.3.2：+ s01e 企业可以先做的四件事（闭环后、诊断前）、s08c 核心竞争力（三条路后、投票前），共 17 屏
+// 键 = 文件前缀，讲者备注（data/notes.ts、event/speaker_notes.json）按这个键对应
+const ORDER: [string, Slide][] = [
+  ['s00', s00], ['s01b', s01b], ['s01', s01], ['s02', s02],
+  ['s03', s03], ['s04', s04], ['s04b', s04b],
+  ['s05cd', s05cd],
+  ['s07', s07], ['s01c', s01c], ['s01e', s01e], ['s01d', s01d], ['s08b', s08b],
+  ['s08', s08], ['s08c', s08c], ['s09', s09], ['s10', s10],
+];
+export const SLIDES: Slide[] = ORDER.map(([key, s]) => { s.key = key; return s; });

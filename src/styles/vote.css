@@ -32,3 +32,15 @@ body { min-height: 100%; background: radial-gradient(120% 60% at 50% 0%, #12306a
 .first { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--glass); border: 1px solid var(--glass-line); text-align: left; width: 100%; }
 .first small { color: var(--cyan); font-size: 13px; }
 .first p { margin-top: 6px; line-height: 1.5; }
+/* 企业需求登记 */
+.nf { display: flex; flex-direction: column; gap: 14px; }
+.fl { display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--mute); }
+.fl input, .fl textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--glass); border: 1px solid var(--glass-line); border-radius: 12px; padding: 12px 14px; }
+.fl input:focus, .fl textarea:focus { outline: 2px solid var(--cyan); }
+.chipset { display: flex; flex-wrap: wrap; gap: 8px; }
+.ck { position: relative; cursor: pointer; }
+.ck input { position: absolute; opacity: 0; }
+.ck span { display: inline-block; padding: 9px 12px; border-radius: 999px; border: 1px solid var(--glass-line); background: var(--glass); color: var(--ink); font-size: 14px; }
+.ck input:checked + span { border-color: var(--gold); background: rgba(255, 199, 44, 0.16); color: var(--gold); }
+.ck.wide span { display: block; border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+.hint.left { text-align: left; }

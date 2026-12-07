@@ -4,7 +4,7 @@ import { emptyCounts, type VoteBackend, type VoteCounts, type VoteMeta } from '.
 
 /**
  * Supabase Realtime 实现（生产默认）。
- * 表 public.votes(id, direction text check A–E, answers jsonb, session text, created_at)，见 supabase.sql。
+ * 表 public.votes(id, direction text；线上 check 允许 A–E，v0.3.1 起只写 A–D 四个方向, answers jsonb, session text, created_at)，见 supabase.sql。
  * 首屏：按场次逐方向 head count；之后订阅 postgres_changes INSERT（按 session 过滤），每 20 秒全量校准一次防丢包。
  * supabase-js 只在用到时动态加载，不进首屏包。
  */

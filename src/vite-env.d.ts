@@ -7,6 +7,7 @@ interface ImportMetaEnv {
   readonly VITE_VOTE_URL?: string;
   readonly VITE_VOTE_SESSION?: string;
   readonly VITE_SIGNUP_URL?: string;
+  readonly VITE_DEMO_LLM_URL?: string;
 }
 interface ImportMeta {
   readonly env: ImportMetaEnv;

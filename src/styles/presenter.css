@@ -29,3 +29,16 @@ body { background: #050a17; }
 .pr-list button b { width: 24px; color: var(--cyan); }
 .pr-list button span { margin-left: auto; font-size: 13px; }
 .pr-list button.on { background: rgba(255, 199, 44, 0.12); color: var(--gold); }
+/* v0.3：时间表 + 简短备注 */
+#block-end { color: var(--gold); font-size: 15px; margin-top: 6px; }
+.pr-notes p.short { font-size: 21px; font-weight: 500; color: var(--ink); }
+.pr-notes details.more { margin-top: 8px; color: var(--mute); font-size: 17px; line-height: 1.55; }
+.pr-notes details.more summary { cursor: pointer; color: var(--cyan); font-size: 14px; letter-spacing: 0.08em; margin-bottom: 6px; }
+.pr-sched-h { color: var(--cyan); font-size: 13px; letter-spacing: 0.1em; }
+.pr-sched { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; }
+.pr-sched div { display: flex; gap: 8px; align-items: baseline; padding: 3px 8px; border-radius: 6px; font-size: 13.5px; color: var(--mute); font-variant-numeric: tabular-nums; min-width: 0; }
+.pr-sched div b { flex: none; width: 92px; font-weight: 600; color: var(--mute2); }
+.pr-sched div span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-sched div.done { opacity: 0.45; }
+.pr-sched div.on { background: rgba(255, 199, 44, 0.14); color: var(--gold); }
+.pr-sched div.on b { color: var(--gold); }

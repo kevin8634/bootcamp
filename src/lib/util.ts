@@ -1,5 +1,9 @@
 export const BASE = import.meta.env.BASE_URL;
-export const asset = (p: string): string => BASE + p.replace(/^\//, '');
+// v0.3.2：图片/视频放 src/assets/，由 Vite 打包并给文件名加 hash（长缓存）；页面（*.html）仍按 BASE 拼路径
+const HASHED = import.meta.glob('../assets/{img,media}/*', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const BY_NAME: Record<string, string> = {};
+for (const [k, v] of Object.entries(HASHED)) BY_NAME[k.replace('../assets/', '')] = v;
+export const asset = (p: string): string => { const k = p.replace(/^\//, ''); return BY_NAME[k] ?? BASE + k; };
 
 export function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, html?: string): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);

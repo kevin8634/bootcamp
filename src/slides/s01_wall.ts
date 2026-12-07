@@ -1,7 +1,7 @@
 import type { Ctx, MediaItem, Slide } from '../deck/types';
 import { $$, asset, esc, frag, Timers } from '../lib/util';
 
-interface Work { title: string; tag: string; poster: string; media?: MediaItem; goto?: number }
+interface Work { title: string; tag: string; poster: string; media?: MediaItem; goto?: string }
 const WORKS: Work[] = [
   { title: '起士妙动宣传片', tag: 'AI 视频', poster: 'media/promo.jpg', media: { kind: 'video', src: 'media/promo.mp4', poster: 'media/promo.jpg', title: '起士妙动宣传片（片段）' } },
   { title: 'MV《One Light》', tag: 'AI MV', poster: 'img/mv1.webp', media: { kind: 'video', src: 'media/mv.mp4', poster: 'media/mv.jpg', title: 'MV《One Light》（片段）' } },
@@ -10,7 +10,7 @@ const WORKS: Work[] = [
   { title: '创世计划 · 七个学习世界', tag: 'AI 网站', poster: 'img/starhelm.webp', media: { kind: 'iframe', src: 'https://kevin8634.github.io/', fallback: 'media/genesis.mp4', poster: 'media/genesis.jpg', title: '创世计划 · kevin8634.github.io' } },
   { title: 'AI 短视频 · 双鼠 IP', tag: 'AI 视频', poster: 'media/shortvideo.jpg', media: { kind: 'video', src: 'media/shortvideo.mp4', poster: 'media/shortvideo.jpg', title: 'AI 短视频创作（ComfyUI / LibTV 工作流）' } },
   { title: '《暗岩秘典》AI 游戏创作课', tag: 'AI 教学', poster: 'img/edu1.webp', media: { kind: 'video', src: 'media/course.mp4', poster: 'media/course.jpg', title: '《暗岩秘典》AI 游戏创作课', vertical: true } },
-  { title: '企业 AI 赋能方案', tag: '企业落地', poster: 'img/e_office.webp', goto: 7 },
+  { title: '企业 AI 赋能方案', tag: '企业落地', poster: 'img/e_office.webp', goto: 'dirE' }, // 跳到 FDE（方向 D）段第一屏；屏 id 沿用 dirE，按 id 跳，不怕顺序调整
 ];
 
 const resolve = (m: MediaItem): MediaItem => ({
@@ -24,7 +24,7 @@ const timers = new Timers();
 let angle = 0;
 
 export const s01: Slide = {
-  id: 'wall', title: 'AI 到底能做出什么', minutes: 15, scene: 'wall', recSeconds: 10,
+  id: 'wall', title: '我们用 AI 真做出来的', minutes: 15, scene: 'wall', recSeconds: 10,
   notes: '先放起士妙动宣传片（点第一张卡，全屏带声音）。\n然后逐张点开：MV、暗岩秘典、UE、创世计划（联网时现场打开，断网自动换录屏）。\n要点：今天看到的每个画面，都是团队用 AI 真做出来的项目，不是素材网的图。\n鼠标停在环上会暂停旋转。',
   build(ctx: Ctx) {
     const n = WORKS.length;
@@ -38,15 +38,15 @@ export const s01: Slide = {
     const root = frag(`
       <div class="wall">
         <div class="wall-head">
-          <div class="eyebrow" data-a style="--d:.05s">PART 1 · 15 分钟</div>
-          <h1 class="h1" data-a style="--d:.15s">AI 到底能<em>做出什么</em>？</h1>
+          <div class="eyebrow" data-a style="--d:.05s">PART 1 · 开场 · 真实作品 · 15 分钟</div>
+          <h1 class="h1" data-a style="--d:.15s">我们用 AI <em>真做出来的</em></h1>
           <p class="lead" data-a style="--d:.3s">下面每一个画面，都是我们团队用 AI 真做出来的项目。点开任意一张，全屏播放。</p>
         </div>
         <div class="ring-wrap"><div class="ring">${cards}</div></div>
       </div>`);
     $$(root, '.wcard').forEach((b) => b.addEventListener('click', () => {
       const w = WORKS[Number(b.dataset.i)]; if (!w) return;
-      if (w.goto !== undefined) ctx.goto(w.goto);
+      if (w.goto !== undefined) ctx.gotoId(w.goto);
       else if (w.media) ctx.openMedia(resolve(w.media));
     }));
     return root;

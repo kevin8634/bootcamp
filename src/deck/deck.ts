@@ -83,6 +83,7 @@ export function startDeck({ slides }: DeckOptions): void {
     rec, portrait, preview,
     openMedia: (m: MediaItem) => { void modal.show(m); },
     goto: (i: number) => go(i),
+    gotoId: (id: string) => { const i = slides.findIndex((x) => x.id === id); if (i >= 0) go(i); },
     votes: () => counts,
     onVotes: (cb) => { voteSubs.add(cb); cb(counts); return () => voteSubs.delete(cb); },
   };

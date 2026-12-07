@@ -8,6 +8,9 @@ import type { BgApi, SceneKey } from '../deck/types';
 interface Shot { pos: [number, number, number]; look: [number, number, number]; tint: [string, string] }
 const SHOTS: Record<SceneKey, Shot> = {
   intro: { pos: [0, 0, 600], look: [0, 0, 0], tint: ['#1d6fd6', '#6EC8FF'] },
+  value: { pos: [80, 40, 560], look: [0, 0, -180], tint: ['#8a6200', '#FFC72C'] },
+  loop: { pos: [-120, 20, 520], look: [0, 0, -220], tint: ['#0f6f8a', '#6EC8FF'] },
+  need: { pos: [60, -30, 600], look: [0, 0, -120], tint: ['#7a5600', '#FFC72C'] },
   wall: { pos: [0, 60, 520], look: [0, 0, -260], tint: ['#1b4fb0', '#6EC8FF'] },
   map: { pos: [-160, 90, 540], look: [40, 0, -100], tint: ['#123c8a', '#3fa0ff'] },
   A: { pos: [260, -40, 470], look: [120, 0, -320], tint: ['#1d6fd6', '#7FD3FF'] },
@@ -18,6 +21,11 @@ const SHOTS: Record<SceneKey, Shot> = {
   paths: { pos: [0, -60, 560], look: [0, 40, -200], tint: ['#1a58c8', '#6EC8FF'] },
   vote: { pos: [0, 30, 640], look: [0, 0, -100], tint: ['#3a2a9a', '#6EC8FF'] },
   route: { pos: [0, 0, 700], look: [0, 0, 0], tint: ['#7a5600', '#FFC72C'] },
+  product: { pos: [200, 60, 460], look: [20, 20, -340], tint: ['#0f7f78', '#5CF2C8'] },
+  tea: { pos: [0, 40, 620], look: [0, 0, -200], tint: ['#7a5600', '#FFC72C'] },
+  diag: { pos: [-80, -20, 540], look: [0, 0, -200], tint: ['#0f6f8a', '#6EC8FF'] },
+  pack: { pos: [140, 10, 500], look: [20, 0, -240], tint: ['#8a6200', '#FFC72C'] },
+  core: { pos: [0, 90, 600], look: [0, 20, -160], tint: ['#1a58c8', '#FFC72C'] },
 };
 
 const STAR_VS = /* glsl */`

@@ -4,22 +4,26 @@ import { ENTERPRISE_FACT } from '../data/facts';
 import { $, asset, esc, frag, Timers } from '../lib/util';
 import { dirText, src } from './common';
 
-const d = dirById('E');
+const d = dirById('D'); // v0.3.1：FDE 为方向 D（原 E）
 const INPUTS = ['产品手册', '客服记录', '合同', '报价单', '会议纪要', '销售表格', '制度文件', '员工 FAQ'];
 const OUTPUTS = ['7×24 客服回复', '自动周报', '营销图文', '知识库问答', '培训讲解视频', '数据看板'];
-const STEPS = [['需求诊断', '挑一个最费人力的流程'], ['试点交付', '2–4 周做出能用工具'], ['培训上手', '员工自己会用、会改'], ['复盘推广', '对比数据，再复制推广']];
+const STEPS = [['需求诊断', '挑最费人力的流程'], ['1 个月试点', '做出能用的工具'], ['培训上手', '员工自己会用、会改'], ['复盘推广', '对比数据再推广']];
 const timers = new Timers();
 
 interface Mote { born: number; label: string; y0: number; lane: number; kind: 'in' | 'out' }
 
 export const s07: Slide = {
-  id: 'dirE', title: '方向 E · 企业 AI 落地与一人公司', minutes: 20, scene: 'E', recSeconds: 10,
-  notes: '中间的「文档球」：左边企业的零散资料（青色）被吸进去，右边吐出成品（金色）。\n下方是起士妙动企业 AI 赋能方案的四步：诊断 → 试点 → 培训 → 推广。不做大而全的转型，先挑一个流程，2–4 周见效。\n数据：零售企业最想先用 AI 做营销内容、知识库、智能客服。\n提醒：要讲清风险——尾款难收、不要变成「AI 总裁班」式空讲。',
+  id: 'dirE', title: 'FDE · 企业 AI 实施顾问', minutes: 8, scene: 'E', recSeconds: 10,
+  notes: 'FDE = 前线部署工程师：进企业现场，把业务需求做成能用的 AI。\n中间的「文档球」：左边企业的零散资料（青色）被吸进去，右边吐出成品（金色）。\n下方是起士妙动企业 AI 赋能方案的四步：诊断 → 试点 → 培训 → 推广。不做大而全的转型，先挑一个流程，做 1 个月试点。\n数据：零售企业最想先用 AI 做营销内容、知识库、智能客服。\n提醒：要讲清风险——尾款难收、不要变成「AI 总裁班」式空讲。',
   build() {
     const steps = STEPS.map((s, i) => `<div class="estep" data-a style="--d:${(0.9 + i * 0.15).toFixed(2)}s"><b>${i + 1}</b><div><strong>${esc(s[0] ?? '')}</strong><span>${esc(s[1] ?? '')}</span></div></div>`).join('');
     return frag(`
       <div class="dir split">
-        ${dirText(d)}
+        ${dirText(d, {
+          eyebrow: 'PART 5 · 企业需要的人 · 方向 D · FDE · 8 分钟', tagLabel: '方向 D · FDE', name: '企业 AI 实施顾问',
+          lines: ['进场看业务，把需求「翻译」成能用的 AI 工具。', '先挑一个流程做试点，再带员工上手、持续运维。'],
+          jobs: 'AI 实施顾问（FDE） · AI 训练师 · 内部 AI 负责人',
+        })}
         <div class="dir-vis">
           <div class="orb" data-a style="--d:.3s">
             <img src="${asset('img/e_office.webp')}" alt="" width="1920" height="1071">

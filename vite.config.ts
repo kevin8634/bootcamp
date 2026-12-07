@@ -17,6 +17,8 @@ export default defineConfig(({ mode }) => {
           main: r('./index.html'),
           presenter: r('./presenter.html'),
           vote: r('./vote.html'),
+          need: r('./need.html'),
+          demo: r('./demo.html'),
         },
       },
     },

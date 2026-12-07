@@ -1,6 +1,6 @@
 import type { VoteCounts } from '../lib/vote';
 
-export type SceneKey = 'intro' | 'wall' | 'map' | 'A' | 'B' | 'C' | 'D' | 'E' | 'paths' | 'vote' | 'route';
+export type SceneKey = 'intro' | 'value' | 'wall' | 'loop' | 'need' | 'map' | 'A' | 'B' | 'C' | 'D' | 'E' | 'paths' | 'vote' | 'route' | 'product' | 'tea' | 'diag' | 'pack' | 'core';
 
 export interface BgApi {
   setScene(k: SceneKey): void;
@@ -16,6 +16,8 @@ export interface Ctx {
   /** 打开全屏播放（视频或网页） */
   openMedia(m: MediaItem): void;
   goto(i: number): void;
+  /** 按屏 id 跳转（顺序调整后不用改序号） */
+  gotoId(id: string): void;
   votes(): VoteCounts;
   onVotes(cb: (c: VoteCounts) => void): () => void;
 }
@@ -24,6 +26,10 @@ export interface MediaItem { kind: 'video' | 'iframe' | 'image'; src: string; ti
 
 export interface Slide {
   id: string;
+  /** 屏 key（= 文件前缀，如 s01b），讲者备注 notes.ts / speaker_notes.json 用它做键；由 slides/index.ts 填 */
+  key?: string;
+  /** 茶歇等非讲解屏：不计入讲解总时长 */
+  isBreak?: boolean;
   title: string;
   /** 按大纲的讲解时长（分钟），讲者窗口倒计时用 */
   minutes: number;

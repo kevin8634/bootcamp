@@ -25,7 +25,7 @@ const CODE = [
 const timers = new Timers();
 
 export const s05: Slide = {
-  id: 'dirC', title: '方向 C · AI 应用开发与智能体', minutes: 20, scene: 'C', recSeconds: 12,
+  id: 'dirC', title: '方向 C · AI 应用开发与智能体', minutes: 12, scene: 'C', recSeconds: 12,
   notes: '屏幕里先演示「一句话需求 → AI 写代码 → 上线」（打字动画是示意）。\n然后直接打开线上的创世计划：上方标签切换七个世界；「新窗口打开」可全屏操作。断网时自动换成本地录屏。\n现场演示：15 分钟做一个网站并上线。\n提醒：这个方向需求最强，但课时不够会变成浅层「玩工具」，要讲清工程方法。',
   build() {
     const tabs = WORLDS.map((w, i) => `<button class="wtab${i === 0 ? ' on' : ''}" data-i="${i}">${esc(w.name)}</button>`).join('');
