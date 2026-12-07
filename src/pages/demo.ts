@@ -27,6 +27,18 @@ const STEPS: { k: string; who: 'AI' | '人'; t: string }[] = [
 type StepState = 'wait' | 'run' | 'done' | 'fail';
 
 const GUIDE = `<ol class="guide"><li><b>选一封询盘</b>点左上「中文 / English / 繁體」示例，或粘贴客户原文</li><li><b>看推荐</b>参数自动高亮，${PARTS.length} 个示例型号里挑 3 款，不符合的标红</li><li><b>工程师把关</b>选回复语言，勾「工程师已核对」后才能复制</li></ol>`;
+// 讲解卡：这个助手解决什么问题 / 节约什么成本 / 提高什么效率（不写无来源的百分比、金额、小时数）
+const WHY_COLS: { k: string; c: string; items: string[] }[] = [
+  { k: '解决什么问题', c: 'w1', items: ['客户问替代型号、参数够不够，销售答不上，只能转工程师', '工程师要翻选型表、逐项对参数、找规格书、写回复', '客户等得久，工程师总被打断'] },
+  { k: '节约什么成本', c: 'w2', items: ['工程师花在重复查询上的时间', '销售来回转问的沟通成本', '多语言回复的翻译与外包成本', '资深工程师的经验沉淀进型号库，人走了能力还在'] },
+  { k: '提高什么效率', c: 'w3', items: ['询盘到推荐草稿：从「等工程师有空」变成当场出', '销售可以第一时间回复客户', '工程师只做最后一步核对', '中 / 英 / 繁一次出稿'] },
+];
+const WHY = (close: boolean): string => `<div class="why">
+  <div class="why-h"><strong>这个助手解决什么问题</strong><small>先讲 30 秒，再点左上示例</small>${close ? '<button class="btn ghost sm" data-why-close>收起</button>' : ''}</div>
+  <div class="why-g">${WHY_COLS.map((w) => `<div class="why-c ${w.c}"><b>${esc(w.k)}</b><ul>${w.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>
+</div>`;
+const INTRO = WHY(false) + GUIDE;
+
 const LANGS: { id: Lang; label: string }[] = [{ id: 'zh', label: '简体' }, { id: 'en', label: 'English' }, { id: 'tw', label: '繁體' }];
 const KEY_COLOR: Record<ParamKey, string> = { L: 'k1', isat: 'k2', irms: 'k2', size: 'k3', height: 'k3', dcr: 'k4', aec: 'k5', temp: 'k6', ref: 'k7', biz: 'k8' };
 
@@ -40,6 +52,7 @@ app.innerHTML = `
   <div class="dh-r">
     <span class="flag-sample">示例数据 · 非真实厂商型号</span>
     <span class="flag-off"><i></i>本机运行 · 断网可用</span>
+    <button class="btn ghost" data-why aria-pressed="false">讲解</button>
     <button class="btn ghost" data-reset>重置</button>
   </div>
 </header>
@@ -59,7 +72,8 @@ app.innerHTML = `
   </section>
   <section class="col c-mid">
     <div class="sec-h"><b>3</b>推荐型号<small>在 ${PARTS.length} 个示例型号里筛选 · 品牌「${esc(BRAND)}」为虚构</small></div>
-    <div class="cards">${GUIDE}</div>
+    <div class="cards">${INTRO}</div>
+    <div class="why-ov" hidden>${WHY(true)}</div>
     <div class="sec-h"><b>4</b>关键参数对比<small><i class="lg ok"></i>符合 <i class="lg bad"></i>不符合 <i class="lg warn"></i>需确认</small></div>
     <div class="tbl-wrap"><table class="tbl"><tbody><tr><td class="empty">分析后显示：推荐 3 款 + 接近但不推荐的型号（不符合项标红）。</td></tr></tbody></table></div>
     <div class="rule"><b>怎么排的</b><span>① 硬条件全部符合在前</span><span>② 要求车规优先时，车规在前</span><span>③ DCR 低在前</span><span>④ 体积小在前</span><p>「不推荐」行是感值相同、但有一项不符合的型号，用来说明为什么没选它。DCR 显示「典型/最大」。规格书链接为占位，正式版接企业自己的规格书库。</p></div>
@@ -83,7 +97,7 @@ app.innerHTML = `
   <ol class="steps">${STEPS.map((s, i) => `<li data-s="${i}" class="wait"><b>${i + 1}</b><span>${esc(s.t)}</span><em class="${s.who === '人' ? 'h' : 'a'}">${s.who}</em></li>`).join('')}</ol>
   <div class="tl-sum">
     <p class="tl-now">尚未开始</p>
-    <p class="tl-cmp">原来 6 步都靠人：销售转工程师 → 查选型表 → 逐项比参数 → 找规格书 → 写回复 → 发送。现在 1–5 步由助手出草稿，人只做第 6 步把关；价格、交期仍由业务确认。<small>步骤按本演示流程统计；实际省多少时间，以企业试点实测为准。</small></p>
+    <p class="tl-cmp"><span><b>原来</b>销售 → 工程师 → 查表 → 对参数 → 找规格书 → 写回复，6 步靠人</span><span><b class="n">现在</b>AI 做前 5 步，人做第 6 步把关（价格、交期仍由业务确认）</span><small>企业试点时按：询盘响应时长、工程师被打断次数、人审通过率来验收。</small></p>
   </div>
 </footer>`;
 
@@ -201,7 +215,7 @@ function renderDraft(): void {
 function clearOutputs(): void {
   cur = null;
   params.innerHTML = '<p class="empty">点上面的示例询盘，或粘贴一封询盘后点「开始分析」。</p>';
-  cards.innerHTML = GUIDE;
+  cards.innerHTML = INTRO;
   tbl.innerHTML = '<tbody><tr><td class="empty">分析后显示：推荐 3 款 + 接近但不推荐的型号（不符合项标红）。</td></tr></tbody>';
   draftBox.value = ''; biz.innerHTML = '';
   ok.checked = false; ok.disabled = true; copyBtn.disabled = true; polishBtn.disabled = true;
@@ -314,6 +328,21 @@ tbl.addEventListener('click', (e) => {
   e.preventDefault();
   say(`${a.dataset.ds ?? ''} 的规格书链接为占位：正式版接企业自己的规格书库。`, 'info');
 });
+
+// 讲解卡：初始态在推荐区内显示；顶栏「讲解」随时打开/收起浮层
+const whyOv = $('.why-ov');
+const whyBtn = $<HTMLButtonElement>('[data-why]');
+function setWhy(on: boolean): void {
+  const inline = cards.querySelector<HTMLElement>('.why');
+  if (inline) { inline.hidden = !on; whyOv.hidden = true; } else whyOv.hidden = !on;
+  whyBtn.classList.toggle('on', on); whyBtn.setAttribute('aria-pressed', String(on)); whyBtn.textContent = on ? '收起讲解' : '讲解';
+}
+const whyOn = (): boolean => { const inline = cards.querySelector<HTMLElement>('.why'); return inline ? !inline.hidden : !whyOv.hidden; };
+whyBtn.addEventListener('click', () => setWhy(!whyOn()));
+whyOv.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-why-close]') || e.target === whyOv) setWhy(false); });
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !whyOv.hidden) setWhy(false); });
+new MutationObserver(() => { if (!cards.querySelector('.why')) { whyBtn.classList.remove('on'); whyBtn.textContent = '讲解'; whyBtn.setAttribute('aria-pressed', 'false'); } else if (!cards.querySelector<HTMLElement>('.why')?.hidden) { whyOv.hidden = true; whyBtn.classList.add('on'); whyBtn.textContent = '收起讲解'; whyBtn.setAttribute('aria-pressed', 'true'); } }).observe(cards, { childList: true });
+setWhy(true);
 
 setLang('zh');
 const pre = new URLSearchParams(location.search).get('ex');
