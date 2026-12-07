@@ -9,11 +9,16 @@ const QS = [
   { k: '先做哪一步？', hint: '1 个月试点，第一步先做什么' },
 ];
 const STORE = 'bootcamp-diag-v1';
+// 演示案例：现场没人愿意上台时，一键填入三栏，再点「生成诊断」（不写公司名、数字目标、价格）
+const CASES = [
+  { name: '替代料询问', a: ['每天回客户替代料询问', '有规格书和选型表，最后工程师确认', '先把规格书整理进去'] },
+  { name: '海外询报价', a: ['每天用英文回海外询价邮件、跟进报价', '有历史报价单和邮件模板，业务主管审核', '先把常见询价整理成模板'] },
+];
 let keyH: ((e: KeyboardEvent) => void) | null = null;
 
 export const s01d: Slide = {
   id: 'diag', title: '现场诊断', minutes: 5, scene: 'diag', recSeconds: 8,
-  notes: '请一位企业主现场回答三问，主讲点栏位直接打字记录（Esc 退出输入，翻页键恢复）。\n问完点「生成诊断」（或按 D），用 1 分钟读结果卡，再引导扫码登记。\n结果卡是本机规则生成的现场初步判断：不报价、不承诺效果。记录只存在这台电脑浏览器里；「清空记录」可擦掉。',
+  notes: '请一位企业主现场回答三问，主讲点栏位直接打字记录（Esc 退出输入，翻页键恢复）。\n若现场没人愿意上台：点「载入演示案例」（替代料询问）或「案例 2 · 询报价」，三栏自动填好，再点「生成诊断」演示一遍。\n问完点「生成诊断」（或按 D），用 1 分钟读结果卡，再引导扫码登记。\n结果卡是本机规则生成的现场初步判断：不报价、不承诺效果。记录只存在这台电脑浏览器里；「清空记录」可擦掉。',
   build(ctx) {
     const cols = QS.map((q, i) => `
       <div class="dg-col" data-a style="--d:${(0.3 + i * 0.18).toFixed(2)}s">
@@ -29,7 +34,7 @@ export const s01d: Slide = {
           <p class="lead" data-a style="--d:.25s">FDE 进企业第一天问的，就是这三件事。</p>
         </div>
         <div class="dg-body"><div class="dg-cols">${cols}</div><div class="dg-res" hidden></div></div>
-        <div class="dg-tools"><span class="dg-msg" aria-live="polite"></span><button class="dg-go" type="button" title="快捷键 D">生成诊断 <kbd>D</kbd></button><button class="dg-clear" type="button">清空记录</button></div>
+        <div class="dg-tools"><span class="dg-msg" aria-live="polite"></span><button class="dg-case" type="button" data-c="0" title="填入演示案例 1：替代料询问">载入演示案例</button><button class="dg-case alt" type="button" data-c="1" title="填入演示案例 2：海外询报价">案例 2 · 询报价</button><button class="dg-go" type="button" title="快捷键 D">生成诊断 <kbd>D</kbd></button><button class="dg-clear" type="button">清空记录</button></div>
       </div>`);
   },
   enter(root, ctx) {
@@ -41,7 +46,7 @@ export const s01d: Slide = {
     const hide = (): void => { res.hidden = true; res.innerHTML = ''; root.classList.remove('dg-showing'); };
     ins.forEach((t, i) => {
       t.value = saved[i] ?? '';
-      t.oninput = () => { msg.textContent = ''; try { localStorage.setItem(STORE, JSON.stringify(ins.map((x) => x.value))); } catch { /* 隐私模式忽略 */ } };
+      t.oninput = () => { msg.textContent = ''; msg.classList.remove('ok'); try { localStorage.setItem(STORE, JSON.stringify(ins.map((x) => x.value))); } catch { /* 隐私模式忽略 */ } };
       t.onkeydown = (e) => { if (e.key === 'Escape') { e.stopPropagation(); t.blur(); } };
     });
     hide(); msg.textContent = '';
@@ -50,11 +55,12 @@ export const s01d: Slide = {
       const [v0 = '', v1 = '', v2 = ''] = v;
       const miss = [0, 1].filter((i) => !v[i]);
       if (miss.length) {
+        msg.classList.remove('ok');
         msg.textContent = `先填写第 ${miss.map((i) => i + 1).join('、')} 栏，再生成诊断`;
         ins[miss[0] ?? 0]?.focus();
         return;
       }
-      msg.textContent = '';
+      msg.textContent = ''; msg.classList.remove('ok');
       const d = diagnose(v0, v1, v2);
       const verdictCls = d.verdict === '适合先试点' ? 'go' : 'wait';
       res.innerHTML = `
@@ -80,6 +86,17 @@ export const s01d: Slide = {
       $(res, '.dr-go').onclick = () => ctx.gotoId('need');
     };
     $(root, '.dg-go').onclick = run;
+    ($$(root, '.dg-case') as HTMLButtonElement[]).forEach((b) => {
+      b.onclick = () => {
+        const c = CASES[Number(b.dataset.c)];
+        if (!c) return;
+        ins.forEach((x, i) => { x.value = c.a[i] ?? ''; });
+        try { localStorage.setItem(STORE, JSON.stringify(ins.map((x) => x.value))); } catch { /* 隐私模式忽略 */ }
+        hide();
+        msg.textContent = `已载入演示案例：${c.name} → 点「生成诊断」`;
+        msg.classList.add('ok');
+      };
+    });
     $(root, '.dg-clear').onclick = () => {
       ins.forEach((x) => { x.value = ''; });
       hide(); msg.textContent = '';

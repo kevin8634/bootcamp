@@ -457,10 +457,14 @@
 .dg-in:focus { border-color: var(--gold); border-style: solid; }
 .dg-in::placeholder { color: var(--mute2); }
 .dg-tools { position: absolute; right: 90px; top: 84px; display: flex; align-items: center; gap: 14px; }
-.dg-msg { font-size: 20px; color: #FF9AA5; }
+.dg-msg { position: absolute; top: calc(100% + 10px); right: 0; white-space: nowrap; font-size: 20px; color: #FF9AA5; }
+.dg-tools > button { white-space: nowrap; flex: none; }
 .dg-msg:empty { display: none; }
 .dg-go { font: inherit; font-size: 24px; font-weight: 800; padding: 12px 26px; border-radius: 999px; border: 1px solid var(--gold); background: var(--gold); color: #0B1324; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 8px 30px rgba(255, 199, 44, 0.25); }
 .dg-go kbd { font: inherit; font-size: 15px; font-weight: 700; padding: 1px 8px; border-radius: 6px; background: rgba(11, 19, 36, 0.16); }
+.dg-msg.ok { color: var(--cyan); }
+.dg-case { font: inherit; font-size: 20px; font-weight: 700; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--cyan); background: rgba(12, 26, 56, 0.7); color: var(--cyan); cursor: pointer; white-space: nowrap; }
+.dg-case.alt { font-size: 17px; padding: 8px 16px; border-color: var(--glass-line); color: var(--mute); }
 .dg-clear { font-size: 16px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--glass-line); background: rgba(12, 26, 56, 0.6); color: var(--mute); cursor: pointer; }
 .preview .dg-tools, .preview .dg-res { display: none !important; }
 /* 诊断结果卡：覆盖三栏区域（只用 inset 定位，不用 transform，避免被 rise 动画覆盖） */
@@ -566,5 +570,6 @@
 .portrait .diag { padding: 100px 70px 130px; }
 .portrait .dg-cols { grid-template-columns: 1fr; gap: 18px; }
 .portrait .dg-tools { right: 70px; top: 26px; }
+.portrait .dg-msg { top: 50%; right: calc(100% + 14px); width: 270px; margin-top: -24px; white-space: normal; text-align: right; font-size: 17px; line-height: 1.4; }
 .portrait .dr-grid, .portrait .dr-foot { grid-template-columns: minmax(0, 1fr); }
 .portrait .dg-res { overflow: auto; }
