@@ -31,7 +31,6 @@ export function startDeck({ slides }: DeckOptions): void {
     <div class="hud-progress"><i></i></div>
     <div class="hud-btns">
       <button data-act="prev" title="上一屏 ←">‹</button>
-      <span class="hud-idx"></span>
       <button data-act="next" title="下一屏 →">›</button>
       <button data-act="presenter" title="讲者窗口 P">讲者</button>
       <button data-act="fs" title="全屏 F">全屏</button>
@@ -93,7 +92,7 @@ export function startDeck({ slides }: DeckOptions): void {
     sec.dataset.index = String(i);
     sec.appendChild(s.build(ctx));
     if (i > 0) {
-      sec.appendChild(el('footer', 'foot', `<img src="${asset('img/logo_mascots.png')}" alt="起士妙动" width="44" height="30"><span>${CAMP_NAME} · 第一期公开课</span><span class="pg">${String(i).padStart(2, '0')} / ${String(total - 1).padStart(2, '0')}</span>`));
+      sec.appendChild(el('footer', 'foot', `<img src="${asset('img/logo_mascots.png')}" alt="起士妙动" width="44" height="30"><span>${CAMP_NAME} · 第一期公开课</span><span class="pg" title="屏号＝讲者窗口编号＝数字键跳屏；封面为 00 不计">${String(i).padStart(2, '0')} / ${String(total - 1).padStart(2, '0')}</span>`));
     }
     stage.appendChild(sec);
     return sec;
@@ -143,7 +142,6 @@ export function startDeck({ slides }: DeckOptions): void {
     s.enter?.(sec, ctx);
     if (bg) bg.setScene(s.scene);
     if (s.scene === 'intro') { if (bg) bg.playIntro(); else wantIntro = true; }
-    (hud.querySelector('.hud-idx') as HTMLElement).textContent = `${n} / ${total - 1}`;
     (hud.querySelector('.hud-progress i') as HTMLElement).style.width = `${(n / (total - 1)) * 100}%`;
     if (!preview && !rec) history.replaceState(null, '', `#/${n}`);
     document.title = `${s.title} · ${CAMP_NAME}`;

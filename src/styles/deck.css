@@ -28,7 +28,8 @@ body {
   display: flex; align-items: center; gap: 14px; color: var(--mute2); font-size: 18px; letter-spacing: 0.04em;
 }
 .foot img { width: 44px; height: auto; }
-.foot .pg { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--mute); }
+/* 页码只此一处（v0.3.5）：紧跟活动名放左侧，右下角留给导航胶囊，避免叠字。00 = 封面不计，01–16 与讲者窗口编号、数字键一致 */
+.foot .pg { margin-left: 10px; padding-left: 18px; border-left: 1px solid var(--glass-line); font-variant-numeric: tabular-nums; color: var(--mute); }
 .portrait .foot { left: 60px; right: 60px; bottom: 34px; }
 
 /* 控件 */
@@ -40,8 +41,9 @@ body {
 .hud-btns button { background: transparent; border: 0; color: var(--ink); font-size: 14px; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
 .hud-btns button:hover { background: rgba(110, 200, 255, 0.15); }
 .hud-btns button[data-act='prev'], .hud-btns button[data-act='next'] { font-size: 22px; line-height: 1; }
-.hud-idx { color: var(--mute); font-size: 13px; min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; }
 .hud-help { color: var(--mute2); font-size: 12px; }
+/* 手机等窄屏：快捷键提示无意义且会把胶囊顶到页脚页码上，隐藏；胶囊收紧（v0.3.5） */
+@media (max-width: 700px) { .hud { right: 10px; bottom: 10px; } .hud-help { display: none; } .hud-btns { padding: 3px 4px; gap: 2px; } .hud-btns button { padding: 4px 9px; font-size: 13px; } }
 .rec .hud, .preview .hud { display: none !important; }
 .rec, .rec * { cursor: none !important; }
 
