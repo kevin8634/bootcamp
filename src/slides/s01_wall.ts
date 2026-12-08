@@ -23,7 +23,7 @@ const timers = new Timers();
 let angle = 0;
 
 export const s01: Slide = {
-  id: 'wall', title: '我们用 AI 真做出来的', minutes: 15, scene: 'wall', recSeconds: 10,
+  id: 'wall', title: '我们用 AI 真做出来的', minutes: 12, scene: 'wall', recSeconds: 10,
   notes: '先放起士妙动宣传片（点第一张卡，全屏带声音）。\n然后逐张点开：FDE、MV 连播（2 分钟）、AI 电影级短片、《暗夜入侵》白模预演→成片、AI 游戏开发；最后一张「企业 AI 赋能方案」跳到 FDE 段。\n要点：今天看到的每个画面，都是团队用 AI 真做出来的项目，不是素材网的图。\n鼠标停在环上会暂停旋转。',
   build(ctx: Ctx) {
     const n = WORKS.length;
@@ -37,7 +37,7 @@ export const s01: Slide = {
     const root = frag(`
       <div class="wall">
         <div class="wall-head">
-          <div class="eyebrow" data-a style="--d:.05s">PART 1 · 开场 · 真实作品 · 15 分钟</div>
+          <div class="eyebrow" data-a style="--d:.05s">PART 1 · 开场 · 真实作品 · 12 分钟</div>
           <h1 class="h1" data-a style="--d:.15s">我们用 AI <em>真做出来的</em></h1>
           <p class="lead" data-a style="--d:.3s">下面每一个画面，都是我们团队用 AI 真做出来的项目。点开任意一张，全屏播放。</p>
         </div>

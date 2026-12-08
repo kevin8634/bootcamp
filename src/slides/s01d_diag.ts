@@ -17,7 +17,7 @@ const CASES = [
 let keyH: ((e: KeyboardEvent) => void) | null = null;
 
 export const s01d: Slide = {
-  id: 'diag', title: '现场诊断', minutes: 5, scene: 'diag', recSeconds: 8,
+  id: 'diag', title: '现场诊断', minutes: 8, scene: 'diag', recSeconds: 8,
   notes: '请一位企业主现场回答三问，主讲点栏位直接打字记录（Esc 退出输入，翻页键恢复）。\n若现场没人愿意上台：点「载入演示案例」（替代料询问）或「案例 2 · 询报价」，三栏自动填好，再点「生成诊断」演示一遍。\n问完点「生成诊断」（或按 D），用 1 分钟读结果卡，再引导扫码登记。\n结果卡是本机规则生成的现场初步判断：不报价、不承诺效果。记录只存在这台电脑浏览器里；「清空记录」可擦掉。',
   build(ctx) {
     const cols = QS.map((q, i) => `
@@ -29,7 +29,7 @@ export const s01d: Slide = {
     return frag(`
       <div class="diag">
         <div class="dg-head">
-          <div class="eyebrow" data-a style="--d:.05s">PART 5 · 方向 D · FDE · 现场诊断 · 5 分钟</div>
+          <div class="eyebrow" data-a style="--d:.05s">PART 6 · 给企业 · 现场诊断 · 8 分钟</div>
           <h1 class="h1 sm" data-a style="--d:.15s">现场诊断：<em>三个问题</em></h1>
           <p class="lead" data-a style="--d:.25s">FDE 进企业第一天问的，就是这三件事。</p>
         </div>

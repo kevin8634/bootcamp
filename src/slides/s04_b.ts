@@ -14,14 +14,14 @@ const CLIPS: Clip[] = [
 const timers = new Timers();
 
 export const s04: Slide = {
-  id: 'dirB', title: '方向 B · AI 视频、短视频与数字人', minutes: 25, scene: 'B', recSeconds: 10,
+  id: 'dirB', title: '方向 B · AI 视频、短视频与数字人', minutes: 20, scene: 'B', recSeconds: 10,
   notes: '鼠标停在下方胶片上，大屏就切到那支片子（静音）。点大屏可全屏带声音播放。\n现场拆解：起士妙动宣传片从一句创意到成片的五步。\n提醒：AI 漫剧低端承制在打价格战，有价值的是导演 / 分镜 / 叙事能力和企业营销视频。不要说「零基础接单月入过万」。',
   build(ctx) {
     const cells = [...CLIPS, ...CLIPS].map((c, i) => `
       <div class="fcell" data-i="${i % CLIPS.length}"><img src="${asset(c.poster)}" alt="${esc(c.title)}" loading="lazy" width="320" height="180"><span>${esc(c.title)}</span></div>`).join('');
     const root = frag(`
       <div class="dir split">
-        ${dirText(d, { eyebrow: 'PART 3 · 方向 B · 合作讲师 · 25 分钟', badge: '合作讲师主讲' })}
+        ${dirText(d, { eyebrow: 'PART 4 · 给想转行的人 · 方向 B · 合作讲师 · 20 分钟', badge: '合作讲师主讲' })}
         <div class="dir-vis">
           <div class="monitor" data-a style="--d:.3s">
             <video class="mon-v" data-auto muted loop playsinline preload="none" src="${asset(CLIPS[0]!.src)}" poster="${asset(CLIPS[0]!.poster)}"></video>

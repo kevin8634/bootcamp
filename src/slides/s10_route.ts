@@ -4,7 +4,7 @@ import { CAMP_NAME } from '../data/brand';
 import { asset, esc, frag } from '../lib/util';
 
 export const s10: Slide = {
-  id: 'route', title: '第一步怎么走', minutes: 15, scene: 'route', recSeconds: 12,
+  id: 'route', title: '第一步怎么走', minutes: 10, scene: 'route', recSeconds: 12,
   notes: '四颗星连成一条航线：每个方向给一个「明天就能开始」的第一步。\n最后定格海报：一句话收尾「我们帮企业把 AI 用进业务，再把能接手的人培养出来」；宣布彩蛋：参会即免费领取 AI 自动剪辑课。\n答疑。',
   build() {
     const pts = [[250, 330], [700, 230], [1150, 330], [1600, 230]];
@@ -17,7 +17,7 @@ export const s10: Slide = {
     return frag(`
       <div class="route">
         <div class="route-head">
-          <div class="eyebrow" data-a style="--d:.05s">PART 8 · 第一步 + 答疑 · 15 分钟</div>
+          <div class="eyebrow" data-a style="--d:.05s">PART 9 · 第一步 · 10 分钟</div>
           <h1 class="h1 sm" data-a style="--d:.15s">第一步<em>怎么走</em>？</h1>
         </div>
         <div class="route-map">

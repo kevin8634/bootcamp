@@ -14,7 +14,7 @@ export function voteUrl(): string {
 }
 
 export const s09: Slide = {
-  id: 'vote', title: '哪个方向适合我', minutes: 10, scene: 'vote', recSeconds: 10,
+  id: 'vote', title: '哪个方向适合我', minutes: 8, scene: 'vote', recSeconds: 10,
   notes: '请大家扫码：手机上 4 道题自测，然后投一票。\n右边四颗星球（A AIGC 视觉 · B AI 视频与数字人 · C AI 产品开发 · D FDE）随票数实时变亮、变大；票数越多越亮。\n边等投票边念 4 道题，让大家对号入座。\n投票结果决定第一批正式课教什么。',
   build() {
     const planets = DIRECTIONS.map((d) => `
@@ -27,7 +27,7 @@ export const s09: Slide = {
     return frag(`
       <div class="vote">
         <div class="vote-left">
-          <div class="eyebrow" data-a style="--d:.05s">PART 7 · 方向投票 · 10 分钟</div>
+          <div class="eyebrow" data-a style="--d:.05s">PART 8 · 方向投票 · 8 分钟</div>
           <h1 class="h1 sm" data-a style="--d:.15s">哪个方向<em>适合我</em>？</h1>
           <div class="qr-card" data-a style="--d:.3s">
             <canvas class="qr" width="360" height="360"></canvas>

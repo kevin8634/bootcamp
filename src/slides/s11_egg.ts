@@ -5,7 +5,7 @@ import { $, asset, frag } from '../lib/util';
 export function filmUrl(): string { return new URL(asset('openfilm.html'), location.href).href; }
 
 export const s11: Slide = {
-  id: 'egg', title: '彩蛋 · AI 剪的片子', minutes: 3, scene: 'route', recSeconds: 12,
+  id: 'egg', title: '彩蛋 · AI 剪的片子', minutes: 4, scene: 'route', recSeconds: 12,
   notes: '彩蛋：这支 1 分钟的片子，选片、卡点、字幕、调色、配乐都是 AI 做的。\n点画面全屏有声播放。\n下面扫码：手机打开 OpenFilm 安装和使用教程。在豆包（工作任务·本地电脑）、腾讯 WorkBuddy 或 DeepSeek 的 DSH 里说一句「帮我安装 OpenFilm 这个 Skill」就能装好。\nOpenFilm 开源免费（MIT）；电脑需要 Node 22.2+ 和 ffmpeg，AI 助手会帮你装。',
   build() {
     return frag(`

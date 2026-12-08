@@ -13,14 +13,14 @@ const timers = new Timers();
 interface Mote { born: number; label: string; y0: number; lane: number; kind: 'in' | 'out' }
 
 export const s07: Slide = {
-  id: 'dirE', title: 'FDE · 企业 AI 实施顾问', minutes: 8, scene: 'E', recSeconds: 10,
+  id: 'dirE', title: 'FDE · 企业 AI 实施顾问', minutes: 7, scene: 'E', recSeconds: 10,
   notes: 'FDE = 前线部署工程师：进企业现场，把业务需求做成能用的 AI。\n左下小屏是第 2 页那支「FDE 企业 AI 驻场服务」视频（静音循环），点开全屏带声音。\n中间的「文档球」：左边企业的零散资料（青色）被吸进去，右边吐出成品（金色）。\n下方是起士妙动企业 AI 赋能方案的四步：诊断 → 试点 → 培训 → 推广。不做大而全的转型，先挑一个流程，做 1 个月试点。\n数据：零售企业最想先用 AI 做营销内容、知识库、智能客服。\n提醒：要讲清风险——尾款难收、不要变成「AI 总裁班」式空讲。',
   build(ctx) {
     const steps = STEPS.map((s, i) => `<div class="estep" data-a style="--d:${(0.9 + i * 0.15).toFixed(2)}s"><b>${i + 1}</b><div><strong>${esc(s[0] ?? '')}</strong><span>${esc(s[1] ?? '')}</span></div></div>`).join('');
     const root = frag(`
       <div class="dir split">
         ${dirText(d, {
-          eyebrow: 'PART 5 · 企业需要的人 · 方向 D · FDE · 8 分钟', tagLabel: '方向 D · FDE', name: '企业 AI 实施顾问',
+          eyebrow: 'PART 2 · 给企业 · 方向 D · FDE · 7 分钟', tagLabel: '方向 D · FDE', name: '企业 AI 实施顾问',
           lines: ['进场看业务，把需求「翻译」成能用的 AI 工具。', '先挑一个流程做试点，再带员工上手、持续运维。'],
           jobs: 'AI 实施顾问（FDE） · AI 训练师 · 内部 AI 负责人',
         })}

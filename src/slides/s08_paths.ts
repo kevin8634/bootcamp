@@ -4,7 +4,7 @@ import { esc, frag } from '../lib/util';
 import { src } from './common';
 
 export const s08: Slide = {
-  id: 'paths', title: '企业到底在招什么人', minutes: 8, scene: 'paths', recSeconds: 12,
+  id: 'paths', title: '企业到底在招什么人', minutes: 7, scene: 'paths', recSeconds: 12,
   notes: '三条光轨从「你」分叉：找工作 / 接单 / 一人公司。每条讲：适合谁、数据、现实提醒。\n对企业讲：三种用人方式——招人、外包项目、送员工来学——各自适合什么阶段。\n要点：企业看作品，不只看证书；需要的人可由训练营定向培养。\n台青相关：深圳 2026 年面向台青的实习 / 就业岗位，和「同等适用港澳青年政策」。',
   build(ctx) {
     const P = ctx.portrait;
@@ -24,7 +24,7 @@ export const s08: Slide = {
       <div class="paths">
         <div class="paths-head">
           <div>
-            <div class="eyebrow" data-a style="--d:.05s">PART 6 · 三条路 · 8 分钟</div>
+            <div class="eyebrow" data-a style="--d:.05s">PART 7 · 给想转行的人 · 企业在招什么人 · 7 分钟</div>
             <h1 class="h1 sm" data-a style="--d:.15s">企业到底在<em>招什么人</em>？</h1>
             <p class="lead" data-a style="--d:.3s">对个人是三条出路，对企业是三种用人方式：招人 · 外包项目 · 送员工来学。</p>
           </div>

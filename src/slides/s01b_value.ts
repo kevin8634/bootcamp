@@ -18,7 +18,7 @@ export const s01b: Slide = {
     return frag(`
       <div class="value">
         <div class="value-head">
-          <div class="eyebrow" data-a style="--d:.05s">PART 1 · 开场 · 企业价值 · 18 分钟</div>
+          <div class="eyebrow" data-a style="--d:.05s">PART 1 · 给企业 · AI 能带来什么 · 18 分钟</div>
           <h1 class="h1 sm" data-a style="--d:.15s">AI 现在能给企业<em>带来什么</em>？</h1>
           <p class="lead" data-a style="--d:.25s">零售企业最想先用 AI 做的四件事 ${src(ENT_SRC)}</p>
         </div>

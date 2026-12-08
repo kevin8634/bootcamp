@@ -7,12 +7,12 @@ const d = dirById('A');
 const timers = new Timers();
 
 export const s03: Slide = {
-  id: 'dirA', title: '方向 A · AIGC 视觉与 ComfyUI', minutes: 25, scene: 'A', recSeconds: 10,
+  id: 'dirA', title: '方向 A · AIGC 视觉与 ComfyUI', minutes: 20, scene: 'A', recSeconds: 10,
   notes: '拖动中间滑杆：左边是 AI 过程（线稿 / 结构），右边是成品商业视觉。\n右下角小屏是 AIGC 视觉作品连播（ComfyUI 工作流、纹样设计等，1 分 19 秒），点开全屏带声音。\n现场演示：10 分钟出一张电商主图 + 一套能反复用的出图工作流。\n提醒：纯「出图」岗在被压价，要会工作流、角色一致性和商业交付规范。',
   build(ctx) {
     const root = frag(`
       <div class="dir split">
-        ${dirText(d, { eyebrow: 'PART 3 · 方向 A · 合作讲师 · 25 分钟', badge: '合作讲师主讲' })}
+        ${dirText(d, { eyebrow: 'PART 4 · 给想转行的人 · 方向 A · 合作讲师 · 20 分钟', badge: '合作讲师主讲' })}
         <div class="dir-vis">
           <div class="compare" data-a style="--d:.3s">
             <img class="cmp-final" src="${asset('img/a_final.webp')}" alt="商业视觉成品" width="1312" height="816">

@@ -18,7 +18,7 @@ function cityPanel(i: number): string {
 }
 
 export const s02: Slide = {
-  id: 'map', title: '人才缺口在哪一层', minutes: 10, scene: 'map', recSeconds: 12,
+  id: 'map', title: '人才缺口在哪一层', minutes: 8, scene: 'map', recSeconds: 12,
   notes: '先讲左边城市星图：北上广深杭依次点亮，是 AI 岗位的存量核心；合肥、成都、苏州是增速最快的增量城市。点任一城市看数据。\n再讲右边三层：重心已经从「造模型」转向「用模型」，应用开发占新发 AI 岗位六成，FDE 增速第一。\n湾区机会：硬件终端、电商、游戏、出海、企业服务。\n所有数字都标了来源；口径不同的数字不要横比。',
   build() {
     const sz = CITIES.find((c) => c.name === '深圳');
@@ -39,7 +39,7 @@ export const s02: Slide = {
     return frag(`
       <div class="map split">
         <div class="map-left">
-          <div class="eyebrow" data-a style="--d:.05s">PART 2 · 人才缺口 · 10 分钟</div>
+          <div class="eyebrow" data-a style="--d:.05s">PART 3 · 人才缺口 · 8 分钟</div>
           <h1 class="h1 sm" data-a style="--d:.15s">人才缺口在<em>哪一层</em>？</h1>
           <svg class="starmap" viewBox="-40 -20 ${MW + 80} ${MH + 40}" width="${MW + 80}" height="${MH + 40}" aria-label="城市星图（示意位置）">
             <g class="grid">${grid}</g>

@@ -23,10 +23,11 @@ import { s11 } from './s11_egg';
 // v0.3.2：+ s01e 企业可以先做的四件事（闭环后、诊断前）、s08c 核心竞争力（三条路后、投票前），共 17 屏
 // 键 = 文件前缀，讲者备注（data/notes.ts、event/speaker_notes.json）按这个键对应
 const ORDER: [string, Slide][] = [
-  ['s00', s00], ['s01b', s01b], ['s01', s01], ['s02', s02],
-  ['s03', s03], ['s04', s04], ['s04b', s04b],
-  ['s05cd', s05cd],
-  ['s07', s07], ['s01c', s01c], ['s01e', s01e], ['s01d', s01d], ['s08b', s08b],
+  // v0.4.7（2026-12-09）：企业内容前置 + 穿插——FDE、闭环、四件事移到茶歇前；诊断、登记在产品开发之后
+  ['s00', s00], ['s01b', s01b], ['s01', s01],
+  ['s07', s07], ['s01c', s01c], ['s01e', s01e],
+  ['s02', s02], ['s03', s03], ['s04', s04], ['s04b', s04b],
+  ['s05cd', s05cd], ['s01d', s01d], ['s08b', s08b],
   ['s08', s08], ['s08c', s08c], ['s09', s09], ['s10', s10], ['s11', s11],
 ];
 export const SLIDES: Slide[] = ORDER.map(([key, s]) => { s.key = key; return s; });

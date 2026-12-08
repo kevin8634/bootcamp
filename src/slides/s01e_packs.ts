@@ -17,7 +17,7 @@ export const s01e: Slide = {
     return frag(`
       <div class="packs">
         <div class="pk-head">
-          <div class="eyebrow" data-a style="--d:.05s">PART 5 · 方向 D · FDE · 先做的四件事 · 4 分钟</div>
+          <div class="eyebrow" data-a style="--d:.05s">PART 2 · 给企业 · 先做的四件事 · 4 分钟</div>
           <h1 class="h1 sm" data-a style="--d:.15s">企业可以<em>先做的四件事</em></h1>
           <p class="lead" data-a style="--d:.25s">四个标准化产品包：挑一件，先诊断，再做 1 个月试点。</p>
         </div>

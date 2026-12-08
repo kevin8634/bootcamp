@@ -42,7 +42,7 @@ export const s05cd: Slide = {
     const root = frag(`
       <div class="product">
         <div class="pr-head">
-          <div class="eyebrow" data-a style="--d:.05s">PART 4 · 企业需要的人 · 方向 C · AI 产品开发 · 25 分钟</div>
+          <div class="eyebrow" data-a style="--d:.05s">PART 5 · 企业需要的人 · 方向 C · AI 产品开发 · 25 分钟</div>
           <h1 class="h1 sm" data-a style="--d:.15s">一个小团队，用 AI 做出<em>能上线的产品</em></h1>
         </div>
         <div class="pr-works">
