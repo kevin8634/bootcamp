@@ -4,10 +4,12 @@ import { $, $$, asset, esc, frag, Timers } from '../lib/util';
 import { dirText } from './common';
 
 const d = dirById('B');
-interface Clip { title: string; src: string; poster: string; vertical?: boolean }
+interface Clip { title: string; src: string; poster: string; vertical?: boolean; contain?: boolean }
 const CLIPS: Clip[] = [
   { title: '起士妙动企业宣传片', src: 'media/promo.mp4', poster: 'media/promo.jpg' },
   { title: 'AI MV 连播', src: 'media/mv.mp4', poster: 'media/mv.jpg' },
+  { title: 'AI 电影级短片', src: 'media/aifilm.mp4', poster: 'media/aifilm.jpg' },
+  { title: '《暗夜入侵》白模预演→成片', src: 'media/night.mp4', poster: 'media/night.jpg', contain: true },
   { title: 'AI 短视频 · 双鼠 IP', src: 'media/shortvideo.mp4', poster: 'media/shortvideo.jpg' },
   { title: 'LibTV 分镜工作台', src: 'media/libtv.mp4', poster: 'media/libtv.jpg', vertical: true },
   { title: '网站开发宣传段落', src: 'media/web.mp4', poster: 'media/web.jpg' },
@@ -50,7 +52,7 @@ export const s04: Slide = {
       if (i === curI && v.getAttribute('src')) return;
       const c = CLIPS[i]; if (!c) return;
       curI = i; mon.dataset.i = String(i);
-      mon.classList.toggle('vert', !!c.vertical);
+      mon.classList.toggle('vert', !!(c.vertical || c.contain));
       v.poster = asset(c.poster); v.src = asset(c.src); v.muted = true; void v.play().catch(() => undefined);
       cap.textContent = c.title;
       cells.forEach((x) => x.classList.toggle('on', Number(x.dataset.i) === i));

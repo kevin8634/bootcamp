@@ -6,6 +6,8 @@ const WORKS: Work[] = [
   { title: '起士妙动企业宣传片', tag: 'AI 视频', poster: 'media/promo.jpg', media: { kind: 'video', src: 'media/promo.mp4', poster: 'media/promo.jpg', title: '起士妙动企业宣传片' } },
   { title: 'FDE 企业 AI 驻场服务', tag: '企业落地', poster: 'media/fde.jpg', media: { kind: 'video', src: 'media/fde.mp4', poster: 'media/fde.jpg', title: 'FDE 企业 AI 驻场服务介绍' } },
   { title: 'MV《星海问道》《一光日》', tag: 'AI MV', poster: 'media/mv.jpg', media: { kind: 'video', src: 'media/mv.mp4', poster: 'media/mv.jpg', title: 'AI MV 连播：深空 2.0 主题曲《星海问道》+《一光日》（各 1 分钟）' } },
+  { title: 'AI 电影级短片', tag: 'AI 视频', poster: 'media/aifilm.jpg', media: { kind: 'video', src: 'media/aifilm.mp4', poster: 'media/aifilm.jpg', title: 'AI 电影级短片' } },
+  { title: '《暗夜入侵》白模预演→成片', tag: 'AI 视频', poster: 'media/night.jpg', media: { kind: 'video', src: 'media/night.mp4', poster: 'media/night.jpg', title: '《暗夜入侵》：路线图 + 白模预演 → AI 成片' } },
   { title: 'AI 游戏开发', tag: 'AI 游戏', poster: 'media/game.jpg', media: { kind: 'video', src: 'media/game.mp4', poster: 'media/game.jpg', title: 'AI 游戏开发' } },
   { title: '企业 AI 赋能方案', tag: '企业落地', poster: 'img/e_office.webp', goto: 'dirE' }, // 跳到 FDE（方向 D）段第一屏；屏 id 沿用 dirE，按 id 跳，不怕顺序调整
 ];
@@ -22,7 +24,7 @@ let angle = 0;
 
 export const s01: Slide = {
   id: 'wall', title: '我们用 AI 真做出来的', minutes: 15, scene: 'wall', recSeconds: 10,
-  notes: '先放起士妙动宣传片（点第一张卡，全屏带声音）。\n然后逐张点开：FDE、MV 连播（2 分钟）、AI 游戏开发；最后一张「企业 AI 赋能方案」跳到 FDE 段。\n要点：今天看到的每个画面，都是团队用 AI 真做出来的项目，不是素材网的图。\n鼠标停在环上会暂停旋转。',
+  notes: '先放起士妙动宣传片（点第一张卡，全屏带声音）。\n然后逐张点开：FDE、MV 连播（2 分钟）、AI 电影级短片、《暗夜入侵》白模预演→成片、AI 游戏开发；最后一张「企业 AI 赋能方案」跳到 FDE 段。\n要点：今天看到的每个画面，都是团队用 AI 真做出来的项目，不是素材网的图。\n鼠标停在环上会暂停旋转。',
   build(ctx: Ctx) {
     const n = WORKS.length;
     const cards = WORKS.map((w, i) => `
