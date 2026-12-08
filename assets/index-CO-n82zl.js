@@ -1,6 +1,6 @@
-import{f as x,e as o,a as m,T as O,$ as j,d as $,c as xs}from"./util-C1LVfLlh.js";import{C as $s,_ as ys}from"./brand-sDV137zi.js";import{d as Y,a as bs,Q as Is}from"./directions-DZeF9G9g.js";import{c as ws}from"./needs-HKFu94_H.js";const ks="bootcamp-deck-v1";function yt(t){if(typeof BroadcastChannel>"u")return null;const a=new BroadcastChannel(ks);return a.addEventListener("message",e=>{const s=e.data;s&&(s.type==="state"||s.type==="cmd")&&t(s)}),a}const J=["开场 · 企业价值","人才缺口","方向 A · B","下午茶","C · AI 产品开发","D · FDE 企业落地 · 四件事","三条路 · 核心竞争力","投票","第一步"],Es={id:"intro",title:"片头",minutes:2,scene:"intro",recSeconds:8,notes:`7 秒片头自动播放：一句话「把 AI 用进业务」化成粒子，再炸开成星空。
+import{f as I,e as o,a as m,T as O,$ as j,d as $,c as Is}from"./util-BU6Xx91C.js";import{C as $s,_ as ys}from"./brand-sDV137zi.js";import{d as Y,a as bs,Q as xs}from"./directions-C9dQ6dw9.js";import{c as ks}from"./needs-HKFu94_H.js";const ws="bootcamp-deck-v1";function yt(t){if(typeof BroadcastChannel>"u")return null;const a=new BroadcastChannel(ws);return a.addEventListener("message",e=>{const s=e.data;s&&(s.type==="state"||s.type==="cmd")&&t(s)}),a}const J=["开场 · 企业价值","人才缺口","方向 A · B","下午茶","C · AI 产品开发","D · FDE 企业落地 · 四件事","三条路 · 核心竞争力","投票","第一步"],Es={id:"intro",title:"片头",minutes:2,scene:"intro",recSeconds:8,notes:`7 秒片头自动播放：一句话「把 AI 用进业务」化成粒子，再炸开成星空。
 片头结束后停在标题页，暖场、介绍讲师与今天的流程：开场（AI 能给企业带来什么 + 真实作品）→ 人才缺口 → 方向 A、B（合作讲师）→ 下午茶 → 方向 C · AI 产品开发 → 方向 D · FDE 企业落地（含企业可以先做的四件事）→ 三条路 → AI 时代的核心竞争力 → 投票 → 第一步。
-按 → 进入第 1 屏。`,build(){return x(`
+按 → 进入第 1 屏。`,build(){return I(`
     <div class="intro">
       <div class="intro-fallback">把 AI 用进业务</div>
       <div class="intro-title">
@@ -12,7 +12,7 @@ import{f as x,e as o,a as m,T as O,$ as j,d as $,c as xs}from"./util-C1LVfLlh.js
       </div>
       <div class="intro-brand"><img src="${m("img/logo.png")}" alt="起士妙动 CHEESE MOVE" width="120" height="109"><span>出品 · 起士妙动 CHEESE MOVE</span></div>
       <div class="intro-hint">按 → 开始</div>
-    </div>`)}},L="中国百货商业协会 2026-08 [35]",Cs=[{k:"营销内容生成",v:"73%",gain:"海报、主图、短视频批量出，按品牌规范统一风格",ours:"起士妙动宣传片 · MV · 双鼠 IP 短视频"},{k:"办公知识库 / 员工助手",v:"65%",gain:"制度、产品手册、FAQ 一问就答，新人上手更快",ours:"知识库问答助手，可做 1 个月试点"},{k:"智能客服 / 导购",v:"62%",gain:"7×24 回复常见问题，答不了再转人工",ours:"带权限与人工兜底的客服智能体"},{k:"数据问答 / 自动报表",v:"约 50%",gain:"周报、日报自动出，用说话的方式查数据",ours:"流程自动化智能体，对接表格与飞书 / 企微"}],Fs=[{text:"85% 希望 AI 嵌入现有业务系统，而不是另起一套",src:L},{text:"62% 想要能自主调用工具的智能体",src:L},{text:"59% 偏好「先试用、达标再采购」",src:L},{text:"61% 要求 6 个月内见效",src:L}],Ss=["没有数据基础的经营决策","不经人工确认就执行的高风险操作","需要专业资质判断的决策，仍要人来把关"],Ps=[{text:"85% 的零售企业缺少清晰、可量化的 AI 场景",src:L},{text:"62% 数据基础薄弱",src:L}],X=[{k:"场景诊断",v:"访谈与流程梳理，找出 1–3 个最痛、可量化的场景"},{k:"1 个月试点",v:"选一个场景做出能用的工具，用数据说话"},{k:"推广与制度",v:"扩到更多部门，定使用规范与数据权限"},{k:"培养接手的人",v:"高管工作坊、员工训练营、内部 AI 负责人"},{k:"运维陪跑",v:"按月维护、评测、升级，迭代新场景"}],js=[{id:"P1",k:"技术选型 / FAE 助手",v:"客户问替代型号、参数够不够，销售不用每次转工程师",demo:!0},{id:"P2",k:"文档与认证助手",v:"规格书、认证与审核材料、客户问卷（RoHS / REACH 等）自动整理与填写"},{id:"P3",k:"多语言询报价与客户沟通",v:"中 / 英 / 繁 / 越南语邮件、报价草稿、跟进"},{id:"P4",k:"AIGC 内容工厂",v:"电商主图、详情页、短视频、海外 listing"}],Ts=["数据留在境内","AI 起草、人来确认","先诊断再试点","看业务指标验收"];function Z(t,a={}){const e=t.chips.map((s,d)=>`<span class="chip" data-a style="--d:${(1.1+d*.12).toFixed(2)}s">${o(s)}</span>${d<t.chips.length-1?'<i class="arr" data-a style="--d:'+(1.15+d*.12).toFixed(2)+'s">→</i>':""}`).join("");return`
+    </div>`)}},R="中国百货商业协会 2026-08 [35]",Cs=[{k:"营销内容生成",v:"73%",gain:"海报、主图、短视频批量出，按品牌规范统一风格",ours:"起士妙动宣传片 · MV · 双鼠 IP 短视频"},{k:"办公知识库 / 员工助手",v:"65%",gain:"制度、产品手册、FAQ 一问就答，新人上手更快",ours:"知识库问答助手，可做 1 个月试点"},{k:"智能客服 / 导购",v:"62%",gain:"7×24 回复常见问题，答不了再转人工",ours:"带权限与人工兜底的客服智能体"},{k:"数据问答 / 自动报表",v:"约 50%",gain:"周报、日报自动出，用说话的方式查数据",ours:"流程自动化智能体，对接表格与飞书 / 企微"}],Fs=[{text:"85% 希望 AI 嵌入现有业务系统，而不是另起一套",src:R},{text:"62% 想要能自主调用工具的智能体",src:R},{text:"59% 偏好「先试用、达标再采购」",src:R},{text:"61% 要求 6 个月内见效",src:R}],Ss=["没有数据基础的经营决策","不经人工确认就执行的高风险操作","需要专业资质判断的决策，仍要人来把关"],Ps=[{text:"85% 的零售企业缺少清晰、可量化的 AI 场景",src:R},{text:"62% 数据基础薄弱",src:R}],X=[{k:"场景诊断",v:"访谈与流程梳理，找出 1–3 个最痛、可量化的场景"},{k:"1 个月试点",v:"选一个场景做出能用的工具，用数据说话"},{k:"推广与制度",v:"扩到更多部门，定使用规范与数据权限"},{k:"培养接手的人",v:"高管工作坊、员工训练营、内部 AI 负责人"},{k:"运维陪跑",v:"按月维护、评测、升级，迭代新场景"}],js=[{id:"P1",k:"技术选型 / FAE 助手",v:"客户问替代型号、参数够不够，销售不用每次转工程师",demo:!0},{id:"P2",k:"文档与认证助手",v:"规格书、认证与审核材料、客户问卷（RoHS / REACH 等）自动整理与填写"},{id:"P3",k:"多语言询报价与客户沟通",v:"中 / 英 / 繁 / 越南语邮件、报价草稿、跟进"},{id:"P4",k:"AIGC 内容工厂",v:"电商主图、详情页、短视频、海外 listing"}],Ts=["数据留在境内","AI 起草、人来确认","先诊断再试点","看业务指标验收"];function Z(t,a={}){const e=t.chips.map((s,d)=>`<span class="chip" data-a style="--d:${(1.1+d*.12).toFixed(2)}s">${o(s)}</span>${d<t.chips.length-1?'<i class="arr" data-a style="--d:'+(1.15+d*.12).toFixed(2)+'s">→</i>':""}`).join("");return`
   <div class="dir-text">
     <div class="eyebrow" data-a style="--d:.05s">${o(a.eyebrow??`企业需要的人 · 方向 ${t.id}`)}</div>
     <div class="tag-row" data-a style="--d:.12s"><div class="tag">${o(a.tagLabel??`方向 ${t.id}`)}<b>｜</b>${o(a.name??t.name)}</div>${a.badge?`<span class="badge">${o(a.badge)}</span>`:""}</div>
@@ -27,12 +27,12 @@ import{f as x,e as o,a as m,T as O,$ as j,d as $,c as xs}from"./util-C1LVfLlh.js
         <div class="vc-top"><span class="vc-k">${o(s.k)}</span><b class="vc-v">${o(s.v)}</b></div>
         <p class="vc-gain">${o(s.gain)}</p>
         <p class="vc-ours"><em>我们能做</em>${o(s.ours)}</p>
-      </div>`).join(""),a=Fs.map((s,d)=>`<li data-a style="--d:${(1.2+d*.15).toFixed(2)}s">${o(s.text)}</li>`).join(""),e=Ss.map(s=>`<span>${o(s)}</span>`).join("");return x(`
+      </div>`).join(""),a=Fs.map((s,d)=>`<li data-a style="--d:${(1.2+d*.15).toFixed(2)}s">${o(s.text)}</li>`).join(""),e=Ss.map(s=>`<span>${o(s)}</span>`).join("");return I(`
       <div class="value">
         <div class="value-head">
           <div class="eyebrow" data-a style="--d:.05s">PART 1 · 开场 · 企业价值 · 18 分钟</div>
           <h1 class="h1 sm" data-a style="--d:.15s">AI 现在能给企业<em>带来什么</em>？</h1>
-          <p class="lead" data-a style="--d:.25s">零售企业最想先用 AI 做的四件事 ${F(L)}</p>
+          <p class="lead" data-a style="--d:.25s">零售企业最想先用 AI 做的四件事 ${F(R)}</p>
         </div>
         <div class="vgrid">${t}</div>
         <div class="vside">
@@ -40,8 +40,8 @@ import{f as x,e as o,a as m,T as O,$ as j,d as $,c as xs}from"./util-C1LVfLlh.js
           <ul class="vs-list">${a}</ul>
           <div class="vs-no" data-a style="--d:1.9s"><small>现在还做不好的</small>${e}</div>
         </div>
-      </div>`)}},G=[{title:"起士妙动宣传片",tag:"AI 视频",poster:"media/promo.jpg",media:{kind:"video",src:"media/promo.mp4",poster:"media/promo.jpg",title:"起士妙动宣传片（片段）"}},{title:"MV《One Light》",tag:"AI MV",poster:"img/mv1.webp",media:{kind:"video",src:"media/mv.mp4",poster:"media/mv.jpg",title:"MV《One Light》（片段）"}},{title:"《暗岩秘典》浏览器 3D 游戏",tag:"AI 游戏",poster:"img/game1.webp",media:{kind:"video",src:"media/game.mp4",poster:"media/game.jpg",title:"《暗岩秘典》实机画面"}},{title:"暗岩传说 · UE",tag:"AI 游戏",poster:"media/ue.jpg",media:{kind:"video",src:"media/ue.mp4",poster:"media/ue.jpg",title:"暗岩传说 · UE 画面",vertical:!0}},{title:"创世计划 · 七个学习世界",tag:"AI 网站",poster:"img/starhelm.webp",media:{kind:"iframe",src:"https://kevin8634.github.io/",fallback:"media/genesis.mp4",poster:"media/genesis.jpg",title:"创世计划 · kevin8634.github.io"}},{title:"AI 短视频 · 双鼠 IP",tag:"AI 视频",poster:"media/shortvideo.jpg",media:{kind:"video",src:"media/shortvideo.mp4",poster:"media/shortvideo.jpg",title:"AI 短视频创作（ComfyUI / LibTV 工作流）"}},{title:"《暗岩秘典》AI 游戏创作课",tag:"AI 教学",poster:"img/edu1.webp",media:{kind:"video",src:"media/course.mp4",poster:"media/course.jpg",title:"《暗岩秘典》AI 游戏创作课",vertical:!0}},{title:"企业 AI 赋能方案",tag:"企业落地",poster:"img/e_office.webp",goto:"dirE"}],Ls=t=>({...t,src:t.kind==="iframe"?t.src:m(t.src),poster:t.poster?m(t.poster):void 0,fallback:t.fallback?m(t.fallback):void 0}),ss=new O;let V=0;const Rs={id:"wall",title:"我们用 AI 真做出来的",minutes:15,scene:"wall",recSeconds:10,notes:`先放起士妙动宣传片（点第一张卡，全屏带声音）。
-然后逐张点开：MV、暗岩秘典、UE、创世计划（联网时现场打开，断网自动换录屏）。
+      </div>`)}},G=[{title:"起士妙动企业宣传片",tag:"AI 视频",poster:"media/promo.jpg",media:{kind:"video",src:"media/promo.mp4",poster:"media/promo.jpg",title:"起士妙动企业宣传片"}},{title:"FDE 企业 AI 驻场服务",tag:"企业落地",poster:"media/fde.jpg",media:{kind:"video",src:"media/fde.mp4",poster:"media/fde.jpg",title:"FDE 企业 AI 驻场服务介绍"}},{title:"MV《星海问道》《一光日》",tag:"AI MV",poster:"media/mv.jpg",media:{kind:"video",src:"media/mv.mp4",poster:"media/mv.jpg",title:"AI MV 连播：深空 2.0 主题曲《星海问道》+《一光日》（各 1 分钟）"}},{title:"AI 游戏开发",tag:"AI 游戏",poster:"media/game.jpg",media:{kind:"video",src:"media/game.mp4",poster:"media/game.jpg",title:"AI 游戏开发"}},{title:"暗岩传说 · UE",tag:"AI 游戏",poster:"media/ue.jpg",media:{kind:"video",src:"media/ue.mp4",poster:"media/ue.jpg",title:"暗岩传说 · UE 画面",vertical:!0}},{title:"创世计划 · 七个学习世界",tag:"AI 网站",poster:"img/starhelm.webp",media:{kind:"iframe",src:"https://kevin8634.github.io/",fallback:"media/genesis.mp4",poster:"media/genesis.jpg",title:"创世计划 · kevin8634.github.io"}},{title:"AI 短视频 · 双鼠 IP",tag:"AI 视频",poster:"media/shortvideo.jpg",media:{kind:"video",src:"media/shortvideo.mp4",poster:"media/shortvideo.jpg",title:"AI 短视频创作（ComfyUI / LibTV 工作流）"}},{title:"《暗岩秘典》AI 游戏创作课",tag:"AI 教学",poster:"img/edu1.webp",media:{kind:"video",src:"media/course.mp4",poster:"media/course.jpg",title:"《暗岩秘典》AI 游戏创作课",vertical:!0}},{title:"企业 AI 赋能方案",tag:"企业落地",poster:"img/e_office.webp",goto:"dirE"}],Rs=t=>({...t,src:t.kind==="iframe"?t.src:m(t.src),poster:t.poster?m(t.poster):void 0,fallback:t.fallback?m(t.fallback):void 0}),ss=new O;let V=0;const Ls={id:"wall",title:"我们用 AI 真做出来的",minutes:15,scene:"wall",recSeconds:10,notes:`先放起士妙动宣传片（点第一张卡，全屏带声音）。
+然后逐张点开：FDE、MV 连播（2 分钟）、AI 游戏开发、UE、创世计划（联网时现场打开，断网自动换录屏）。
 要点：今天看到的每个画面，都是团队用 AI 真做出来的项目，不是素材网的图。
 鼠标停在环上会暂停旋转。`,build(t){const a=G.length,e=G.map((d,l)=>`
       <button class="wcard" data-i="${l}" style="--i:${l};--n:${a}">
@@ -49,7 +49,7 @@ import{f as x,e as o,a as m,T as O,$ as j,d as $,c as xs}from"./util-C1LVfLlh.js
         <span class="wtag">${o(d.tag)}</span>
         <span class="wtitle">${o(d.title)}</span>
         <span class="wplay">${d.goto!==void 0?"查看 →":"▶"}</span>
-      </button>`).join(""),s=x(`
+      </button>`).join(""),s=I(`
       <div class="wall">
         <div class="wall-head">
           <div class="eyebrow" data-a style="--d:.05s">PART 1 · 开场 · 真实作品 · 15 分钟</div>
@@ -57,10 +57,10 @@ import{f as x,e as o,a as m,T as O,$ as j,d as $,c as xs}from"./util-C1LVfLlh.js
           <p class="lead" data-a style="--d:.3s">下面每一个画面，都是我们团队用 AI 真做出来的项目。点开任意一张，全屏播放。</p>
         </div>
         <div class="ring-wrap"><div class="ring">${e}</div></div>
-      </div>`);return j(s,".wcard").forEach(d=>d.addEventListener("click",()=>{const l=G[Number(d.dataset.i)];l&&(l.goto!==void 0?t.gotoId(l.goto):l.media&&t.openMedia(Ls(l.media)))})),s},enter(t,a){const e=t.querySelector(".ring"),s=j(t,".wcard");let d=!1;e.onmouseenter=()=>{d=!0},e.onmouseleave=()=>{d=!1};const l=a.portrait?300:700,p=s.length;let n=performance.now();V=-18,ss.loop(i=>{const c=Math.min(.05,(i-n)/1e3);n=i,d||(V+=c*(a.rec?9:6)),s.forEach((r,y)=>{const f=(y/p*360+V)*Math.PI/180,b=Math.sin(f)*l,w=(Math.cos(f)-1)*(a.portrait?520:760),v=(Math.cos(f)+1)/2;r.style.transform=`translate(-50%,-50%) translate3d(${b.toFixed(1)}px,${((1-v)*-60).toFixed(1)}px,${w.toFixed(1)}px) rotateY(${(-Math.sin(f)*24).toFixed(1)}deg)`,r.style.zIndex=String(Math.round(v*100)),r.style.opacity=(.35+v*.65).toFixed(3),r.style.filter=`brightness(${(.45+v*.6).toFixed(3)})`})})},leave(){ss.clear()}},Ds={id:"loop",title:"企业怎么落地：我们的闭环",minutes:6,scene:"loop",recSeconds:12,notes:`先讲为什么企业自己做不起来：缺清晰可量化的场景、数据基础薄弱，需要有人进场「翻译」需求（这就是 FDE，前线部署工程师）。
+      </div>`);return j(s,".wcard").forEach(d=>d.addEventListener("click",()=>{const l=G[Number(d.dataset.i)];l&&(l.goto!==void 0?t.gotoId(l.goto):l.media&&t.openMedia(Rs(l.media)))})),s},enter(t,a){const e=t.querySelector(".ring"),s=j(t,".wcard");let d=!1;e.onmouseenter=()=>{d=!0},e.onmouseleave=()=>{d=!1};const l=a.portrait?300:700,p=s.length;let n=performance.now();V=-18,ss.loop(i=>{const c=Math.min(.05,(i-n)/1e3);n=i,d||(V+=c*(a.rec?9:6)),s.forEach((r,y)=>{const f=(y/p*360+V)*Math.PI/180,b=Math.sin(f)*l,k=(Math.cos(f)-1)*(a.portrait?520:760),v=(Math.cos(f)+1)/2;r.style.transform=`translate(-50%,-50%) translate3d(${b.toFixed(1)}px,${((1-v)*-60).toFixed(1)}px,${k.toFixed(1)}px) rotateY(${(-Math.sin(f)*24).toFixed(1)}deg)`,r.style.zIndex=String(Math.round(v*100)),r.style.opacity=(.35+v*.65).toFixed(3),r.style.filter=`brightness(${(.45+v*.6).toFixed(3)})`})})},leave(){ss.clear()}},Ds={id:"loop",title:"企业怎么落地：我们的闭环",minutes:6,scene:"loop",recSeconds:12,notes:`先讲为什么企业自己做不起来：缺清晰可量化的场景、数据基础薄弱，需要有人进场「翻译」需求（这就是 FDE，前线部署工程师）。
 再讲闭环五步：诊断 → 1 个月试点 → 推广 → 培养接手的人 → 运维陪跑。重点是第 4 步：我们不只帮你做，还帮你培养以后能维护的人。
 右下是正在进行的案例：首个 FDE 客户 12 月启动调研。客户名称未获同意前不要说。
-一句话：我们帮企业把 AI 用进业务，再把能接手的人培养出来。`,build(){const t=X.length,a=268,e=360,s=360,d=X.map((p,n)=>{const i=(-90+n*360/t)*Math.PI/180,c=e+Math.cos(i)*a,r=s+Math.sin(i)*a;return`<div class="lnode${n===3?" gold":""}" data-a style="left:${c.toFixed(0)}px;top:${r.toFixed(0)}px;--d:${(.5+n*.3).toFixed(2)}s"><b>${n+1}</b><strong>${o(p.k)}</strong><span>${o(p.v)}</span></div>`}).join(""),l=Ps.map(p=>`<p>${o(p.text)}${F(p.src)}</p>`).join("");return x(`
+一句话：我们帮企业把 AI 用进业务，再把能接手的人培养出来。`,build(){const t=X.length,a=268,e=360,s=360,d=X.map((p,n)=>{const i=(-90+n*360/t)*Math.PI/180,c=e+Math.cos(i)*a,r=s+Math.sin(i)*a;return`<div class="lnode${n===3?" gold":""}" data-a style="left:${c.toFixed(0)}px;top:${r.toFixed(0)}px;--d:${(.5+n*.3).toFixed(2)}s"><b>${n+1}</b><strong>${o(p.k)}</strong><span>${o(p.v)}</span></div>`}).join(""),l=Ps.map(p=>`<p>${o(p.text)}${F(p.src)}</p>`).join("");return I(`
       <div class="loop split">
         <div class="loop-left">
           <div class="eyebrow" data-a style="--d:.05s">PART 5 · 方向 D · FDE · 落地闭环 · 6 分钟</div>
@@ -77,7 +77,7 @@ import{f as x,e as o,a as m,T as O,$ as j,d as $,c as xs}from"./util-C1LVfLlh.js
           <div class="loop-core" data-a style="--d:.3s"><small>起士妙动 × 训练营</small><strong>企业场景</strong><i>⇆</i><strong>人才供给</strong></div>
           ${d}
         </div>
-      </div>`)}},N=t=>t.map(a=>/^[A-Za-z]+$/.test(a)?new RegExp(`(^|[^A-Za-z])${a}([^A-Za-z]|$)`,"i"):new RegExp(a,"i")),Os=[{id:"P1",name:"技术选型 / FAE 助手",desc:"AI 读询盘、查型号库、起草推荐与回复；工程师最后核对。",step:"先把规格书和选型表整理进型号库",metrics:["询盘响应时长","工程师被打断次数","人审通过率"],kw:N(["选型","替代","参数","FAE","技术问答"])},{id:"P2",name:"文档与认证助手",desc:"AI 从资料库找文件、预填问卷与审核材料；负责人确认后提交。",step:"先把常用认证文件和历史问卷整理成资料库",metrics:["文件准备工时","退回补件次数","人审通过率"],kw:N(["规格书","认证","UL","RoHS","问卷","审核","承认书"])},{id:"P3",name:"多语言询报价与客户沟通",desc:"AI 起草多语言邮件、报价草稿与跟进提醒；价格由业务确认。",step:"先把常用询报价邮件整理成模板和话术库",metrics:["询盘首次回复时长","跟进遗漏次数","人审通过率"],kw:N(["询价","报价","邮件","英文","越南","翻译","跟进"])},{id:"P4",name:"AIGC 内容工厂",desc:"AI 按卖点批量出主图、详情页、短视频初稿；运营挑选和修改。",step:"先挑一组商品，把卖点和素材整理成标准资料",metrics:["素材出稿时长","返工次数","人审通过率"],kw:N(["主图","详情页","短视频","listing","电商","内容"])}],ts={id:"G",name:"通用流程助手（客服 / 内部问答 / 报表整理）",desc:"AI 按资料回答常见问题、整理报表初稿；负责人抽查确认。",step:"先把最常被问的问题和标准答案整理成一份清单",metrics:["问题处理时长","重复提问次数","人审通过率"],kw:[]},Ns=[{k:"有资料可学",words:["资料","文档","表","记录","规格书","历史"]},{k:"规则清楚",words:["规则","标准","流程","模板","固定","选型表","选型指南","对照表","替代表","参数表"]},{k:"有人把关",words:["审核","确认","工程师","主管","把关"]}];function _s(t,a,e){const s=Os.map((v,A)=>({s:v,i:A,n:v.kw.filter(E=>E.test(t)).length})).filter(v=>v.n>0);s.sort((v,A)=>A.n-v.n||v.i-A.i);const d=s.length?s.slice(0,2).map(v=>v.s):[ts],l=v=>{let A=a.indexOf(v);for(;A>=0;){if(!/(没有|没|无|缺|不)[^，。,；;]{0,2}$/.test(a.slice(Math.max(0,A-4),A)))return!0;A=a.indexOf(v,A+1)}return!1},p=Ns.map(v=>{const A=[...v.words].sort((E,I)=>I.length-E.length).find(l)??null;return{k:v.k,ok:A!==null,hit:A}}),n=p[0]?.ok??!1,i=p[1]?.ok??!1,c=p[2]?.ok??!1;let r,y;n?i?(r="适合先试点",y=c?"资料、规则、把关人都在，可以挑这件事做 1 个月试点。":"资料和规则都在；试点前先定好由谁来最后确认。"):(r="先理清规则",y="资料有了，先把判断规则写清楚（哪些是硬条件、什么情况转人工），再开始试点。"):(r="先补资料",y="AI 要有东西可学：先把散在各处的文件、表格、历史记录收拢起来。");const f=d[0]??ts,b=e.trim(),w=[];for(const v of[...f.metrics.slice(0,2),...d[1]?.metrics??[],...f.metrics])!w.includes(v)&&w.length<3&&w.push(v);return{scenes:d,fit:p,verdict:r,verdictNote:y,step:b||f.step,stepFromUser:!!b,metrics:w}}const Us=[{k:"哪件事最花时间？",hint:"每天、每周重复做，最占人力的一件事"},{k:"能不能交给 AI？",hint:"有没有资料可学、规则清不清楚、出错谁把关"},{k:"先做哪一步？",hint:"1 个月试点，第一步先做什么"}],_="bootcamp-diag-v1",Bs=[{name:"替代料询问",a:["每天回客户替代料询问","有规格书和选型表，最后工程师确认","先把规格书整理进去"]},{name:"海外询报价",a:["每天用英文回海外询价邮件、跟进报价","有历史报价单和邮件模板，业务主管审核","先把常见询价整理成模板"]}];let P=null;const Hs={id:"diag",title:"现场诊断",minutes:5,scene:"diag",recSeconds:8,notes:`请一位企业主现场回答三问，主讲点栏位直接打字记录（Esc 退出输入，翻页键恢复）。
+      </div>`)}},N=t=>t.map(a=>/^[A-Za-z]+$/.test(a)?new RegExp(`(^|[^A-Za-z])${a}([^A-Za-z]|$)`,"i"):new RegExp(a,"i")),Os=[{id:"P1",name:"技术选型 / FAE 助手",desc:"AI 读询盘、查型号库、起草推荐与回复；工程师最后核对。",step:"先把规格书和选型表整理进型号库",metrics:["询盘响应时长","工程师被打断次数","人审通过率"],kw:N(["选型","替代","参数","FAE","技术问答"])},{id:"P2",name:"文档与认证助手",desc:"AI 从资料库找文件、预填问卷与审核材料；负责人确认后提交。",step:"先把常用认证文件和历史问卷整理成资料库",metrics:["文件准备工时","退回补件次数","人审通过率"],kw:N(["规格书","认证","UL","RoHS","问卷","审核","承认书"])},{id:"P3",name:"多语言询报价与客户沟通",desc:"AI 起草多语言邮件、报价草稿与跟进提醒；价格由业务确认。",step:"先把常用询报价邮件整理成模板和话术库",metrics:["询盘首次回复时长","跟进遗漏次数","人审通过率"],kw:N(["询价","报价","邮件","英文","越南","翻译","跟进"])},{id:"P4",name:"AIGC 内容工厂",desc:"AI 按卖点批量出主图、详情页、短视频初稿；运营挑选和修改。",step:"先挑一组商品，把卖点和素材整理成标准资料",metrics:["素材出稿时长","返工次数","人审通过率"],kw:N(["主图","详情页","短视频","listing","电商","内容"])}],ts={id:"G",name:"通用流程助手（客服 / 内部问答 / 报表整理）",desc:"AI 按资料回答常见问题、整理报表初稿；负责人抽查确认。",step:"先把最常被问的问题和标准答案整理成一份清单",metrics:["问题处理时长","重复提问次数","人审通过率"],kw:[]},Ns=[{k:"有资料可学",words:["资料","文档","表","记录","规格书","历史"]},{k:"规则清楚",words:["规则","标准","流程","模板","固定","选型表","选型指南","对照表","替代表","参数表"]},{k:"有人把关",words:["审核","确认","工程师","主管","把关"]}];function _s(t,a,e){const s=Os.map((v,A)=>({s:v,i:A,n:v.kw.filter(E=>E.test(t)).length})).filter(v=>v.n>0);s.sort((v,A)=>A.n-v.n||v.i-A.i);const d=s.length?s.slice(0,2).map(v=>v.s):[ts],l=v=>{let A=a.indexOf(v);for(;A>=0;){if(!/(没有|没|无|缺|不)[^，。,；;]{0,2}$/.test(a.slice(Math.max(0,A-4),A)))return!0;A=a.indexOf(v,A+1)}return!1},p=Ns.map(v=>{const A=[...v.words].sort((E,x)=>x.length-E.length).find(l)??null;return{k:v.k,ok:A!==null,hit:A}}),n=p[0]?.ok??!1,i=p[1]?.ok??!1,c=p[2]?.ok??!1;let r,y;n?i?(r="适合先试点",y=c?"资料、规则、把关人都在，可以挑这件事做 1 个月试点。":"资料和规则都在；试点前先定好由谁来最后确认。"):(r="先理清规则",y="资料有了，先把判断规则写清楚（哪些是硬条件、什么情况转人工），再开始试点。"):(r="先补资料",y="AI 要有东西可学：先把散在各处的文件、表格、历史记录收拢起来。");const f=d[0]??ts,b=e.trim(),k=[];for(const v of[...f.metrics.slice(0,2),...d[1]?.metrics??[],...f.metrics])!k.includes(v)&&k.length<3&&k.push(v);return{scenes:d,fit:p,verdict:r,verdictNote:y,step:b||f.step,stepFromUser:!!b,metrics:k}}const Us=[{k:"哪件事最花时间？",hint:"每天、每周重复做，最占人力的一件事"},{k:"能不能交给 AI？",hint:"有没有资料可学、规则清不清楚、出错谁把关"},{k:"先做哪一步？",hint:"1 个月试点，第一步先做什么"}],_="bootcamp-diag-v1",Bs=[{name:"替代料询问",a:["每天回客户替代料询问","有规格书和选型表，最后工程师确认","先把规格书整理进去"]},{name:"海外询报价",a:["每天用英文回海外询价邮件、跟进报价","有历史报价单和邮件模板，业务主管审核","先把常见询价整理成模板"]}];let P=null;const Hs={id:"diag",title:"现场诊断",minutes:5,scene:"diag",recSeconds:8,notes:`请一位企业主现场回答三问，主讲点栏位直接打字记录（Esc 退出输入，翻页键恢复）。
 若现场没人愿意上台：点「载入演示案例」（替代料询问）或「案例 2 · 询报价」，三栏自动填好，再点「生成诊断」演示一遍。
 问完点「生成诊断」（或按 D），用 1 分钟读结果卡，再引导扫码登记。
 结果卡是本机规则生成的现场初步判断：不报价、不承诺效果。记录只存在这台电脑浏览器里；「清空记录」可擦掉。`,build(t){const a=Us.map((e,s)=>`
@@ -85,7 +85,7 @@ import{f as x,e as o,a as m,T as O,$ as j,d as $,c as xs}from"./util-C1LVfLlh.js
         <div class="dg-q"><b>${s+1}</b><strong>${o(e.k)}</strong></div>
         <p class="dg-hint">${o(e.hint)}</p>
         <textarea class="dg-in" data-i="${s}" placeholder="现场记录…" spellcheck="false" ${t.preview?'readonly tabindex="-1"':""}></textarea>
-      </div>`).join("");return x(`
+      </div>`).join("");return I(`
       <div class="diag">
         <div class="dg-head">
           <div class="eyebrow" data-a style="--d:.05s">PART 5 · 方向 D · FDE · 现场诊断 · 5 分钟</div>
@@ -94,7 +94,7 @@ import{f as x,e as o,a as m,T as O,$ as j,d as $,c as xs}from"./util-C1LVfLlh.js
         </div>
         <div class="dg-body"><div class="dg-cols">${a}</div><div class="dg-res" hidden></div></div>
         <div class="dg-tools"><span class="dg-msg" aria-live="polite"></span><button class="dg-case" type="button" data-c="0" title="填入演示案例 1：替代料询问">载入演示案例</button><button class="dg-case alt" type="button" data-c="1" title="填入演示案例 2：海外询报价">案例 2 · 询报价</button><button class="dg-go" type="button" title="快捷键 D">生成诊断 <kbd>D</kbd></button><button class="dg-clear" type="button">清空记录</button></div>
-      </div>`)},enter(t,a){const e=j(t,".dg-in"),s=$(t,".dg-res"),d=$(t,".dg-msg");let l=[];try{l=JSON.parse(localStorage.getItem(_)??"[]")}catch{l=[]}const p=()=>{s.hidden=!0,s.innerHTML="",t.classList.remove("dg-showing")};e.forEach((i,c)=>{i.value=l[c]??"",i.oninput=()=>{d.textContent="",d.classList.remove("ok");try{localStorage.setItem(_,JSON.stringify(e.map(r=>r.value)))}catch{}},i.onkeydown=r=>{r.key==="Escape"&&(r.stopPropagation(),i.blur())}}),p(),d.textContent="";const n=()=>{const i=e.map(v=>v.value.trim()),[c="",r="",y=""]=i,f=[0,1].filter(v=>!i[v]);if(f.length){d.classList.remove("ok"),d.textContent=`先填写第 ${f.map(v=>v+1).join("、")} 栏，再生成诊断`,e[f[0]??0]?.focus();return}d.textContent="",d.classList.remove("ok");const b=_s(c,r,y),w=b.verdict==="适合先试点"?"go":"wait";s.innerHTML=`
+      </div>`)},enter(t,a){const e=j(t,".dg-in"),s=$(t,".dg-res"),d=$(t,".dg-msg");let l=[];try{l=JSON.parse(localStorage.getItem(_)??"[]")}catch{l=[]}const p=()=>{s.hidden=!0,s.innerHTML="",t.classList.remove("dg-showing")};e.forEach((i,c)=>{i.value=l[c]??"",i.oninput=()=>{d.textContent="",d.classList.remove("ok");try{localStorage.setItem(_,JSON.stringify(e.map(r=>r.value)))}catch{}},i.onkeydown=r=>{r.key==="Escape"&&(r.stopPropagation(),i.blur())}}),p(),d.textContent="";const n=()=>{const i=e.map(v=>v.value.trim()),[c="",r="",y=""]=i,f=[0,1].filter(v=>!i[v]);if(f.length){d.classList.remove("ok"),d.textContent=`先填写第 ${f.map(v=>v+1).join("、")} 栏，再生成诊断`,e[f[0]??0]?.focus();return}d.textContent="",d.classList.remove("ok");const b=_s(c,r,y),k=b.verdict==="适合先试点"?"go":"wait";s.innerHTML=`
         <div class="dr-head" data-a style="--d:0s"><strong>初步诊断</strong><span class="dr-flag">现场初步判断，需面谈确认</span><button class="dr-close" type="button">返回三问</button></div>
         <div class="dr-grid">
           <div class="dr-box" data-a style="--d:.08s"><h3><b>1</b>场景归类</h3>
@@ -103,7 +103,7 @@ import{f as x,e as o,a as m,T as O,$ as j,d as $,c as xs}from"./util-C1LVfLlh.js
             <p class="dr-src">依据第 1 栏：「${o(c.slice(0,40))}${c.length>40?"…":""}」</p></div>
           <div class="dr-box" data-a style="--d:.16s"><h3><b>2</b>AI 适合度</h3>
             <ul class="dr-fit">${b.fit.map(v=>`<li class="${v.ok?"ok":"tbd"}"><i>${v.ok?"✓":"?"}</i><span>${o(v.k)}</span><small>${v.ok?"提到「"+o(v.hit??"")+"」":"待确认"}</small></li>`).join("")}</ul>
-            <p class="dr-verdict ${w}"><strong>${o(b.verdict)}</strong>${o(b.verdictNote)}</p></div>
+            <p class="dr-verdict ${k}"><strong>${o(b.verdict)}</strong>${o(b.verdictNote)}</p></div>
           <div class="dr-box gold" data-a style="--d:.24s"><h3><b>3</b>建议的 1 个月试点</h3>
             <p class="dr-step"><small>第一步${b.stepFromUser?"（企业主原话）":"（建议）"}</small>${o(b.step)}</p>
             <ol class="dr-plan"><li><b>第 1 周</b>整理资料、写清规则</li><li><b>第 2–3 周</b>AI 起草、人来确认，边用边调</li><li><b>第 4 周</b>按下面的指标复盘，决定扩不扩</li></ol></div>
@@ -118,7 +118,7 @@ P1 就是刚才演示的选型助手，可点卡上「打开演示」。
         <div class="pk-top"><b>${o(e.id)}</b>${e.demo?`<a class="pk-demo" href="${m("demo.html")}" target="_blank" rel="noopener">刚才演示的就是这个 ↗</a>`:""}</div>
         <strong>${o(e.k)}</strong>
         <p>${o(e.v)}</p>
-      </div>`).join(""),a=Ts.map(e=>`<span>${o(e)}</span>`).join("<i>·</i>");return x(`
+      </div>`).join(""),a=Ts.map(e=>`<span>${o(e)}</span>`).join("<i>·</i>");return I(`
       <div class="packs">
         <div class="pk-head">
           <div class="eyebrow" data-a style="--d:.05s">PART 5 · 方向 D · FDE · 先做的四件事 · 4 分钟</div>
@@ -137,7 +137,7 @@ P1 就是刚才演示的选型助手，可点卡上「打开演示」。
       </g>`).join(""),p=z.rows.map((n,i)=>`
       <div class="layer${n.gold?" gold":""}" data-a style="--d:${(.5+i*.25).toFixed(2)}s">
         <div class="lk">${o(n.k)}</div><div class="lv">${o(n.v)}</div><div class="ln">${o(n.note)}</div>
-      </div>`).join("");return x(`
+      </div>`).join("");return I(`
       <div class="map split">
         <div class="map-left">
           <div class="eyebrow" data-a style="--d:.05s">PART 2 · 人才缺口 · 10 分钟</div>
@@ -160,7 +160,7 @@ P1 就是刚才演示的选型助手，可点卡上「打开演示」。
       </div>`)},enter(t,a){const e=t.querySelector(".city-panel"),s=j(t,".city"),d=n=>{s.forEach(i=>i.classList.toggle("sel",Number(i.dataset.i)===n)),e.classList.remove("swap"),e.offsetWidth,e.classList.add("swap"),e.innerHTML=ls(n)};s.forEach(n=>{n.onclick=()=>{W.clear(),d(Number(n.dataset.i))}}),d(4);const l=[4,0,1,3,2,5,6];let p=0;W.every(a.rec?1600:4500,()=>{p=(p+1)%l.length,d(l[p]??4)})},leave(){W.clear()}},cs=Y("A"),rs=new O,Qs={id:"dirA",title:"方向 A · AIGC 视觉与 ComfyUI",minutes:25,scene:"A",recSeconds:10,notes:`拖动中间滑杆：左边是 AI 过程（线稿 / 结构），右边是成品商业视觉。
 右下角小屏是 ComfyUI 工作流界面。
 现场演示：10 分钟出一张电商主图 + 一套能反复用的出图工作流。
-提醒：纯「出图」岗在被压价，要会工作流、角色一致性和商业交付规范。`,build(){return x(`
+提醒：纯「出图」岗在被压价，要会工作流、角色一致性和商业交付规范。`,build(){return I(`
       <div class="dir split">
         ${Z(cs,{eyebrow:"PART 3 · 方向 A · 合作讲师 · 25 分钟",badge:"合作讲师主讲"})}
         <div class="dir-vis">
@@ -173,10 +173,10 @@ P1 就是刚才演示的选型助手，可点卡上「打开演示」。
           <div class="phone a-phone" data-a style="--d:.8s"><video data-auto src="${m("media/comfy.mp4")}" poster="${m("media/comfy.jpg")}" muted loop playsinline preload="none"></video><span>ComfyUI 工作流</span></div>
           <p class="live" data-a style="--d:1s">${cs.live}</p>
         </div>
-      </div>`)},enter(t,a){const e=t.querySelector(".compare"),s=c=>{e.style.setProperty("--p",(xs(c,0,1)*100).toFixed(2)+"%")};let d=!1,l=!0;const p=c=>{const r=e.getBoundingClientRect();s((c.clientX-r.left)/r.width)};e.onpointerdown=c=>{d=!0,l=!1,e.setPointerCapture(c.pointerId),p(c)},e.onpointermove=c=>{d&&p(c)},e.onpointerup=()=>{d=!1},s(1);const n=performance.now(),i=a.rec?7e3:4200;rs.loop(c=>{if(!l)return!1;const r=(c-n)/i;if(r>=1)return s(.5),!1;const y=r<.15?1:r<.6?1-(r-.15)/.45:(r-.6)/.4*.5;return s(.02+y*.96*(r<.6,1)),!0})},leave(){rs.clear()}},vs=Y("B"),C=[{title:"起士妙动宣传片",src:"media/promo.mp4",poster:"media/promo.jpg"},{title:"MV《One Light》",src:"media/mv.mp4",poster:"media/mv.jpg"},{title:"AI 短视频 · 双鼠 IP",src:"media/shortvideo.mp4",poster:"media/shortvideo.jpg"},{title:"LibTV 分镜工作台",src:"media/libtv.mp4",poster:"media/libtv.jpg",vertical:!0},{title:"网站开发宣传段落",src:"media/web.mp4",poster:"media/web.jpg"},{title:"《暗岩秘典》课程片",src:"media/course.mp4",poster:"media/course.jpg",vertical:!0}],ps=new O,Ys={id:"dirB",title:"方向 B · AI 视频、短视频与数字人",minutes:25,scene:"B",recSeconds:10,notes:`鼠标停在下方胶片上，大屏就切到那支片子（静音）。点大屏可全屏带声音播放。
+      </div>`)},enter(t,a){const e=t.querySelector(".compare"),s=c=>{e.style.setProperty("--p",(Is(c,0,1)*100).toFixed(2)+"%")};let d=!1,l=!0;const p=c=>{const r=e.getBoundingClientRect();s((c.clientX-r.left)/r.width)};e.onpointerdown=c=>{d=!0,l=!1,e.setPointerCapture(c.pointerId),p(c)},e.onpointermove=c=>{d&&p(c)},e.onpointerup=()=>{d=!1},s(1);const n=performance.now(),i=a.rec?7e3:4200;rs.loop(c=>{if(!l)return!1;const r=(c-n)/i;if(r>=1)return s(.5),!1;const y=r<.15?1:r<.6?1-(r-.15)/.45:(r-.6)/.4*.5;return s(.02+y*.96*(r<.6,1)),!0})},leave(){rs.clear()}},vs=Y("B"),C=[{title:"起士妙动企业宣传片",src:"media/promo.mp4",poster:"media/promo.jpg"},{title:"AI MV 连播",src:"media/mv.mp4",poster:"media/mv.jpg"},{title:"AI 短视频 · 双鼠 IP",src:"media/shortvideo.mp4",poster:"media/shortvideo.jpg"},{title:"LibTV 分镜工作台",src:"media/libtv.mp4",poster:"media/libtv.jpg",vertical:!0},{title:"网站开发宣传段落",src:"media/web.mp4",poster:"media/web.jpg"},{title:"《暗岩秘典》课程片",src:"media/course.mp4",poster:"media/course.jpg",vertical:!0}],ps=new O,Ys={id:"dirB",title:"方向 B · AI 视频、短视频与数字人",minutes:25,scene:"B",recSeconds:10,notes:`鼠标停在下方胶片上，大屏就切到那支片子（静音）。点大屏可全屏带声音播放。
 现场拆解：起士妙动宣传片从一句创意到成片的五步。
 提醒：AI 漫剧低端承制在打价格战，有价值的是导演 / 分镜 / 叙事能力和企业营销视频。不要说「零基础接单月入过万」。`,build(t){const a=[...C,...C].map((d,l)=>`
-      <div class="fcell" data-i="${l%C.length}"><img src="${m(d.poster)}" alt="${o(d.title)}" loading="lazy" width="320" height="180"><span>${o(d.title)}</span></div>`).join(""),e=x(`
+      <div class="fcell" data-i="${l%C.length}"><img src="${m(d.poster)}" alt="${o(d.title)}" loading="lazy" width="320" height="180"><span>${o(d.title)}</span></div>`).join(""),e=I(`
       <div class="dir split">
         ${Z(vs,{eyebrow:"PART 3 · 方向 B · 合作讲师 · 25 分钟",badge:"合作讲师主讲"})}
         <div class="dir-vis">
@@ -187,8 +187,8 @@ P1 就是刚才演示的选型助手，可点卡上「打开演示」。
           <p class="live" data-a style="--d:1s">${vs.live}</p>
         </div>
         <div class="filmstrip" data-a style="--d:.7s"><div class="ftrack">${a}</div></div>
-      </div>`),s=$(e,".monitor");return s.addEventListener("click",()=>{const d=Number(s.dataset.i??0),l=C[d];l&&t.openMedia({kind:"video",src:m(l.src),poster:m(l.poster),title:l.title,vertical:l.vertical})}),e},enter(t,a){const e=$(t,".monitor"),s=$(t,".mon-v"),d=$(t,".mon-cap span"),l=j(t,".fcell");let p=0;const n=i=>{if(i===p&&s.getAttribute("src"))return;const c=C[i];c&&(p=i,e.dataset.i=String(i),e.classList.toggle("vert",!!c.vertical),s.poster=m(c.poster),s.src=m(c.src),s.muted=!0,s.play().catch(()=>{}),d.textContent=c.title,l.forEach(r=>r.classList.toggle("on",Number(r.dataset.i)===i)))};if(e.dataset.i="0",l.forEach(i=>{i.onmouseenter=()=>n(Number(i.dataset.i)),i.onclick=()=>n(Number(i.dataset.i))}),l.forEach(i=>i.classList.toggle("on",Number(i.dataset.i)===0)),a.rec){let i=0;ps.every(2500,()=>{i=(i+1)%C.length,n(i)})}},leave(){ps.clear()}},Zs=[{img:"media/promo.jpg",t:"起士妙动宣传片"},{img:"img/mv1.webp",t:"MV《One Light》"},{img:"img/game1.webp",t:"《暗岩秘典》浏览器 3D 游戏"},{img:"img/starhelm.webp",t:"创世计划 · 七个学习世界"},{img:"media/shortvideo.jpg",t:"AI 短视频 · 双鼠 IP"},{img:"media/ue.jpg",t:"暗岩传说 · UE"}],ms=new O,Js={id:"tea",title:"下午茶 15:50–16:20",minutes:30,scene:"tea",recSeconds:8,isBreak:!0,notes:`茶歇等待屏，作品循环播放（无声）。
-16:15 提醒大家回座，16:20 接 AI 产品开发。`,build(){const t=Zs.map((a,e)=>`<figure class="tea-f${e===0?" on":""}"><img src="${m(a.img)}" alt="${o(a.t)}" loading="lazy" width="1280" height="720"><figcaption>${o(a.t)}</figcaption></figure>`).join("");return x(`
+      </div>`),s=$(e,".monitor");return s.addEventListener("click",()=>{const d=Number(s.dataset.i??0),l=C[d];l&&t.openMedia({kind:"video",src:m(l.src),poster:m(l.poster),title:l.title,vertical:l.vertical})}),e},enter(t,a){const e=$(t,".monitor"),s=$(t,".mon-v"),d=$(t,".mon-cap span"),l=j(t,".fcell");let p=0;const n=i=>{if(i===p&&s.getAttribute("src"))return;const c=C[i];c&&(p=i,e.dataset.i=String(i),e.classList.toggle("vert",!!c.vertical),s.poster=m(c.poster),s.src=m(c.src),s.muted=!0,s.play().catch(()=>{}),d.textContent=c.title,l.forEach(r=>r.classList.toggle("on",Number(r.dataset.i)===i)))};if(e.dataset.i="0",l.forEach(i=>{i.onmouseenter=()=>n(Number(i.dataset.i)),i.onclick=()=>n(Number(i.dataset.i))}),l.forEach(i=>i.classList.toggle("on",Number(i.dataset.i)===0)),a.rec){let i=0;ps.every(2500,()=>{i=(i+1)%C.length,n(i)})}},leave(){ps.clear()}},Zs=[{img:"media/promo.jpg",t:"起士妙动宣传片"},{img:"img/mv1.webp",t:"AI MV《星海问道》《一光日》"},{img:"img/game1.webp",t:"AI 游戏开发"},{img:"img/starhelm.webp",t:"创世计划 · 七个学习世界"},{img:"media/shortvideo.jpg",t:"AI 短视频 · 双鼠 IP"},{img:"media/ue.jpg",t:"暗岩传说 · UE"}],ms=new O,Js={id:"tea",title:"下午茶 15:50–16:20",minutes:30,scene:"tea",recSeconds:8,isBreak:!0,notes:`茶歇等待屏，作品循环播放（无声）。
+16:15 提醒大家回座，16:20 接 AI 产品开发。`,build(){const t=Zs.map((a,e)=>`<figure class="tea-f${e===0?" on":""}"><img src="${m(a.img)}" alt="${o(a.t)}" loading="lazy" width="1280" height="720"><figcaption>${o(a.t)}</figcaption></figure>`).join("");return I(`
       <div class="tea">
         <div class="tea-show">${t}</div>
         <div class="tea-text">
@@ -199,8 +199,8 @@ P1 就是刚才演示的选型助手，可点卡上「打开演示」。
         </div>
       </div>`)},enter(t){const a=j(t,".tea-f");let e=0;a.forEach((s,d)=>s.classList.toggle("on",d===0)),ms.every(5e3,()=>{a[e]?.classList.remove("on"),e=(e+1)%a.length,a[e]?.classList.add("on")})},leave(){ms.clear()}},Xs=[{k:"把业务需求做成工具",v:"内部助手、小程序、数据看板，接进现有系统"},{k:"搭会干活的智能体",v:"接知识库和表格，能调用工具；答不了的转给人"},{k:"做互动内容与小游戏",v:"品牌互动页、培训小游戏、浏览器里就能打开的 3D 展示"}],st=["企业数字化 / IT 部门","AI 应用与软件外包公司","游戏与互动内容公司","自己做产品、接项目"],tt=[{who:"q",t:"客户询盘：要替代某品牌 4.7µH 功率电感，Isat ≥3A，4×4 以内，车规优先。"},{who:"a",t:"已提取 5 项参数，库里 3 款符合，对比表已生成，不符合项标红。"},{who:"q",t:"客户还问了价格和交期。"},{who:"a",t:"资料里没有，已标「需业务确认」，不编造。回复草稿请工程师确认后发送。"}],et={id:"product",title:"AI 产品开发",minutes:25,scene:"product",recSeconds:12,notes:`主线：一个小团队用 AI 做出能上线的产品——应用、智能体、游戏是同一套本事。
 左卡：元器件选型与替代料助手，点「打开演示」在新标签打开 demo.html（示例数据，断网可用）。
-右卡：《暗岩秘典》实机画面，点「全屏播放」带声音；UE 画面可补充。
-底部：企业需要这种人做什么 + 去哪工作。提醒：讲工程方法，不要讲成「玩工具」。`,build(t){const a=tt.map((l,p)=>`<div class="pa-msg ${l.who}" data-a style="--d:${(.7+p*.25).toFixed(2)}s">${o(l.t)}</div>`).join(""),e=Xs.map((l,p)=>`<div class="pd-item" data-a style="--d:${(1.4+p*.12).toFixed(2)}s"><b>${p+1}</b><div><strong>${o(l.k)}</strong><span>${o(l.v)}</span></div></div>`).join(""),s=st.map(l=>`<span>${o(l)}</span>`).join(""),d=x(`
+右卡：AI 游戏开发宣传片，点「全屏播放」带声音；UE 画面可补充。
+底部：企业需要这种人做什么 + 去哪工作。提醒：讲工程方法，不要讲成「玩工具」。`,build(t){const a=tt.map((l,p)=>`<div class="pa-msg ${l.who}" data-a style="--d:${(.7+p*.25).toFixed(2)}s">${o(l.t)}</div>`).join(""),e=Xs.map((l,p)=>`<div class="pd-item" data-a style="--d:${(1.4+p*.12).toFixed(2)}s"><b>${p+1}</b><div><strong>${o(l.k)}</strong><span>${o(l.v)}</span></div></div>`).join(""),s=st.map(l=>`<span>${o(l)}</span>`).join(""),d=I(`
       <div class="product">
         <div class="pr-head">
           <div class="eyebrow" data-a style="--d:.05s">PART 4 · 企业需要的人 · 方向 C · AI 产品开发 · 25 分钟</div>
@@ -216,7 +216,7 @@ P1 就是刚才演示的选型助手，可点卡上「打开演示」。
             <div class="pw-chips"><span>提取参数</span><span>比对型号库</span><span>工程师确认后发送</span></div>
           </div>
           <div class="pw pw-game" data-a style="--d:.5s">
-            <div class="pw-top"><span class="pw-tag">作品 2 · 游戏</span><strong>《暗岩秘典》浏览器 3D 游戏</strong></div>
+            <div class="pw-top"><span class="pw-tag">作品 2 · 游戏</span><strong>AI 游戏开发</strong></div>
             <div class="pg-screen">
               <video data-auto src="${m("media/game.mp4")}" poster="${m("media/game.jpg")}" muted loop playsinline preload="none" width="1280" height="720"></video>
               <span class="pg-cap">实机画面 · 打开浏览器就能玩</span>
@@ -232,11 +232,11 @@ P1 就是刚才演示的选型助手，可点卡上「打开演示」。
           <div class="pd-list">${e}</div>
         </div>
         <div class="pr-where" data-a style="--d:1.8s"><em>去哪工作</em>${s}</div>
-      </div>`);return $(d,'[data-v="game"]').addEventListener("click",()=>t.openMedia({kind:"video",src:m("media/game.mp4"),poster:m("media/game.jpg"),title:"《暗岩秘典》实机画面"})),$(d,'[data-v="ue"]').addEventListener("click",()=>t.openMedia({kind:"video",src:m("media/ue.mp4"),poster:m("media/ue.jpg"),title:"暗岩传说 · UE 画面",vertical:!0})),d}},at=Y("D"),gs=["产品手册","客服记录","合同","报价单","会议纪要","销售表格","制度文件","员工 FAQ"],hs=["7×24 客服回复","自动周报","营销图文","知识库问答","培训讲解视频","数据看板"],it=[["需求诊断","挑最费人力的流程"],["1 个月试点","做出能用的工具"],["培训上手","员工自己会用、会改"],["复盘推广","对比数据再推广"]],us=new O,dt={id:"dirE",title:"FDE · 企业 AI 实施顾问",minutes:8,scene:"E",recSeconds:10,notes:`FDE = 前线部署工程师：进企业现场，把业务需求做成能用的 AI。
+      </div>`);return $(d,'[data-v="game"]').addEventListener("click",()=>t.openMedia({kind:"video",src:m("media/game.mp4"),poster:m("media/game.jpg"),title:"AI 游戏开发"})),$(d,'[data-v="ue"]').addEventListener("click",()=>t.openMedia({kind:"video",src:m("media/ue.mp4"),poster:m("media/ue.jpg"),title:"暗岩传说 · UE 画面",vertical:!0})),d}},at=Y("D"),gs=["产品手册","客服记录","合同","报价单","会议纪要","销售表格","制度文件","员工 FAQ"],hs=["7×24 客服回复","自动周报","营销图文","知识库问答","培训讲解视频","数据看板"],it=[["需求诊断","挑最费人力的流程"],["1 个月试点","做出能用的工具"],["培训上手","员工自己会用、会改"],["复盘推广","对比数据再推广"]],us=new O,dt={id:"dirE",title:"FDE · 企业 AI 实施顾问",minutes:8,scene:"E",recSeconds:10,notes:`FDE = 前线部署工程师：进企业现场，把业务需求做成能用的 AI。
 中间的「文档球」：左边企业的零散资料（青色）被吸进去，右边吐出成品（金色）。
 下方是起士妙动企业 AI 赋能方案的四步：诊断 → 试点 → 培训 → 推广。不做大而全的转型，先挑一个流程，做 1 个月试点。
 数据：零售企业最想先用 AI 做营销内容、知识库、智能客服。
-提醒：要讲清风险——尾款难收、不要变成「AI 总裁班」式空讲。`,build(){const t=it.map((a,e)=>`<div class="estep" data-a style="--d:${(.9+e*.15).toFixed(2)}s"><b>${e+1}</b><div><strong>${o(a[0]??"")}</strong><span>${o(a[1]??"")}</span></div></div>`).join("");return x(`
+提醒：要讲清风险——尾款难收、不要变成「AI 总裁班」式空讲。`,build(){const t=it.map((a,e)=>`<div class="estep" data-a style="--d:${(.9+e*.15).toFixed(2)}s"><b>${e+1}</b><div><strong>${o(a[0]??"")}</strong><span>${o(a[1]??"")}</span></div></div>`).join("");return I(`
       <div class="dir split">
         ${Z(at,{eyebrow:"PART 5 · 企业需要的人 · 方向 D · FDE · 8 分钟",tagLabel:"方向 D · FDE",name:"企业 AI 实施顾问",lines:["进场看业务，把需求「翻译」成能用的 AI 工具。","先挑一个流程做试点，再带员工上手、持续运维。"],jobs:"AI 实施顾问（FDE） · AI 训练师 · 内部 AI 负责人"})}
         <div class="dir-vis">
@@ -248,7 +248,7 @@ P1 就是刚才演示的选型助手，可点卡上「打开演示」。
           <div class="esteps">${t}</div>
           <p class="efact" data-a style="--d:1.5s">${o(as.text)}${F(as.src)}</p>
         </div>
-      </div>`)},enter(t,a){const e=$(t,".orb canvas"),s=e.getContext("2d");if(!s)return;const d=1040,l=560,p=e.width/d,n=d*.5,i=l*.5,c=[];let r=0,y=0,f=0,b=0;const w=performance.now(),v=E=>`600 ${E}px "NotoSC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif`,A=(E,I,q,k,T,h)=>{s.save(),s.globalAlpha=k,s.translate(E,I),s.scale(T,T),s.font=v(20);const g=s.measureText(q).width+34;s.fillStyle=h?"rgba(40,30,6,0.85)":"rgba(8,24,52,0.85)",s.strokeStyle=h?"#FFC72C":"#6EC8FF",s.lineWidth=1.5,s.beginPath(),s.roundRect(-g/2,-19,g,38,10),s.fill(),s.stroke(),s.fillStyle=h?"#FFE08A":"#CFEBFF",s.textAlign="center",s.textBaseline="middle",s.fillText(q,0,1),s.restore()};us.loop(E=>{const I=(E-w)/1e3;s.setTransform(p,0,0,p,0,0),s.clearRect(0,0,d,l),I-r>(a.rec?.38:.55)&&(r=I,c.push({born:I,label:gs[f++%gs.length]??"",y0:40+Math.random()*(l-80),lane:0,kind:"in"})),I>1.4&&I-y>(a.rec?.75:1.05)&&(y=I,c.push({born:I,label:hs[b++%hs.length]??"",y0:0,lane:b%5,kind:"out"})),s.globalCompositeOperation="lighter";for(const h of c){const g=(I-h.born)/2.6;if(h.kind==="in"){const u=(1-g)*1.6,R=30+(n-30)*g+Math.cos(g*6+h.y0)*40*(1-g)*u,S=h.y0+(i-h.y0)*g*g+Math.sin(g*6+h.y0)*30*(1-g);s.strokeStyle=`rgba(110,200,255,${(.25*(1-g)).toFixed(3)})`,s.lineWidth=2,s.beginPath(),s.moveTo(R,S),s.quadraticCurveTo((R+n)/2,(S+i)/2-30,n,i),s.stroke()}}const k=96*(1+Math.sin(I*2.4)*.04),T=s.createRadialGradient(n,i,8,n,i,k*2.3);T.addColorStop(0,"rgba(255,240,200,0.9)"),T.addColorStop(.25,"rgba(110,200,255,0.55)"),T.addColorStop(1,"rgba(110,200,255,0)"),s.fillStyle=T,s.beginPath(),s.arc(n,i,k*2.3,0,Math.PI*2),s.fill(),s.strokeStyle="rgba(180,230,255,0.55)",s.lineWidth=1.2;for(let h=0;h<6;h++){const g=Math.abs(Math.cos(I*.8+h*.52))*k;s.beginPath(),s.ellipse(n,i,g,k,0,0,Math.PI*2),s.stroke()}for(let h=1;h<5;h++){const g=-k+2*k*h/5,u=Math.sqrt(k*k-g*g);s.beginPath(),s.ellipse(n,i+g,u,u*.18,0,0,Math.PI*2),s.stroke()}s.globalCompositeOperation="source-over";for(let h=c.length-1;h>=0;h--){const g=c[h],u=(I-g.born)/2.6;if(u>=1){c.splice(h,1);continue}if(g.kind==="in"){const R=30+(n-30)*u+Math.cos(u*6+g.y0)*40*(1-u)*(1-u)*1.6,S=g.y0+(i-g.y0)*u*u+Math.sin(u*6+g.y0)*30*(1-u);A(R+40,S,g.label,Math.min(1,u*5)*(1-Math.pow(u,5)),1.15-u*.6,!1)}else{const R=70+g.lane*((l-140)/4),S=1-Math.pow(1-u,2),fs=n+(d-130-n)*S,As=i+(R-i)*S;A(fs,As,g.label,Math.min(1,u*4)*(u>.85?(1-u)/.15:1),.5+S*.5,!0)}}})},leave(){us.clear()}},nt={id:"paths",title:"企业到底在招什么人",minutes:8,scene:"paths",recSeconds:12,notes:`三条光轨从「你」分叉：找工作 / 接单 / 一人公司。每条讲：适合谁、数据、现实提醒。
+      </div>`)},enter(t,a){const e=$(t,".orb canvas"),s=e.getContext("2d");if(!s)return;const d=1040,l=560,p=e.width/d,n=d*.5,i=l*.5,c=[];let r=0,y=0,f=0,b=0;const k=performance.now(),v=E=>`600 ${E}px "NotoSC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif`,A=(E,x,q,w,T,h)=>{s.save(),s.globalAlpha=w,s.translate(E,x),s.scale(T,T),s.font=v(20);const g=s.measureText(q).width+34;s.fillStyle=h?"rgba(40,30,6,0.85)":"rgba(8,24,52,0.85)",s.strokeStyle=h?"#FFC72C":"#6EC8FF",s.lineWidth=1.5,s.beginPath(),s.roundRect(-g/2,-19,g,38,10),s.fill(),s.stroke(),s.fillStyle=h?"#FFE08A":"#CFEBFF",s.textAlign="center",s.textBaseline="middle",s.fillText(q,0,1),s.restore()};us.loop(E=>{const x=(E-k)/1e3;s.setTransform(p,0,0,p,0,0),s.clearRect(0,0,d,l),x-r>(a.rec?.38:.55)&&(r=x,c.push({born:x,label:gs[f++%gs.length]??"",y0:40+Math.random()*(l-80),lane:0,kind:"in"})),x>1.4&&x-y>(a.rec?.75:1.05)&&(y=x,c.push({born:x,label:hs[b++%hs.length]??"",y0:0,lane:b%5,kind:"out"})),s.globalCompositeOperation="lighter";for(const h of c){const g=(x-h.born)/2.6;if(h.kind==="in"){const u=(1-g)*1.6,L=30+(n-30)*g+Math.cos(g*6+h.y0)*40*(1-g)*u,S=h.y0+(i-h.y0)*g*g+Math.sin(g*6+h.y0)*30*(1-g);s.strokeStyle=`rgba(110,200,255,${(.25*(1-g)).toFixed(3)})`,s.lineWidth=2,s.beginPath(),s.moveTo(L,S),s.quadraticCurveTo((L+n)/2,(S+i)/2-30,n,i),s.stroke()}}const w=96*(1+Math.sin(x*2.4)*.04),T=s.createRadialGradient(n,i,8,n,i,w*2.3);T.addColorStop(0,"rgba(255,240,200,0.9)"),T.addColorStop(.25,"rgba(110,200,255,0.55)"),T.addColorStop(1,"rgba(110,200,255,0)"),s.fillStyle=T,s.beginPath(),s.arc(n,i,w*2.3,0,Math.PI*2),s.fill(),s.strokeStyle="rgba(180,230,255,0.55)",s.lineWidth=1.2;for(let h=0;h<6;h++){const g=Math.abs(Math.cos(x*.8+h*.52))*w;s.beginPath(),s.ellipse(n,i,g,w,0,0,Math.PI*2),s.stroke()}for(let h=1;h<5;h++){const g=-w+2*w*h/5,u=Math.sqrt(w*w-g*g);s.beginPath(),s.ellipse(n,i+g,u,u*.18,0,0,Math.PI*2),s.stroke()}s.globalCompositeOperation="source-over";for(let h=c.length-1;h>=0;h--){const g=c[h],u=(x-g.born)/2.6;if(u>=1){c.splice(h,1);continue}if(g.kind==="in"){const L=30+(n-30)*u+Math.cos(u*6+g.y0)*40*(1-u)*(1-u)*1.6,S=g.y0+(i-g.y0)*u*u+Math.sin(u*6+g.y0)*30*(1-u);A(L+40,S,g.label,Math.min(1,u*5)*(1-Math.pow(u,5)),1.15-u*.6,!1)}else{const L=70+g.lane*((l-140)/4),S=1-Math.pow(1-u,2),fs=n+(d-130-n)*S,As=i+(L-i)*S;A(fs,As,g.label,Math.min(1,u*4)*(u>.85?(1-u)/.15:1),.5+S*.5,!0)}}})},leave(){us.clear()}},nt={id:"paths",title:"企业到底在招什么人",minutes:8,scene:"paths",recSeconds:12,notes:`三条光轨从「你」分叉：找工作 / 接单 / 一人公司。每条讲：适合谁、数据、现实提醒。
 对企业讲：三种用人方式——招人、外包项目、送员工来学——各自适合什么阶段。
 要点：企业看作品，不只看证书；需要的人可由训练营定向培养。
 台青相关：深圳 2026 年面向台青的实习 / 就业岗位，和「同等适用港澳青年政策」。`,build(t){const a=t.portrait,e=a?90:150,s=a?470:623,d=a?[700,1080,1460]:[387,623,859],l=a?90:520,p=d.map((i,c)=>a?`<path class="track" style="--d:${(.4+c*.25).toFixed(2)}s" d="M${e},${s} C${e},${(s+i)/2} ${e-30},${i-60} ${l},${i-150}"/>`:`<path class="track" style="--d:${(.4+c*.25).toFixed(2)}s" d="M${e},${s} C${e+200},${s} ${l-220},${i} ${l},${i}"/>`).join(""),n=Gs.map((i,c)=>`
@@ -256,7 +256,7 @@ P1 就是刚才演示的选型助手，可点卡上「打开演示」。
         <div class="pc-name"><b>${String(c+1).padStart(2,"0")}</b>${o(i.name)}<small>适合：${o(i.who)}</small></div>
         <div class="pc-facts">${i.facts.map(r=>`<p>${o(r.text)}${F(r.src)}</p>`).join("")}</div>
         <div class="pc-warn"><em>现实提醒</em><p>${o(i.warn.text)}${F(i.warn.src)}</p></div>
-      </div>`).join("");return x(`
+      </div>`).join("");return I(`
       <div class="paths">
         <div class="paths-head">
           <div>
@@ -277,7 +277,7 @@ P1 就是刚才演示的选型助手，可点卡上「打开演示」。
       </div>`)}};let K=null;function ot(){const t=new URL(m("need.html"),location.href),a=new URLSearchParams(location.search).get("session");return a&&t.searchParams.set("session",a),t.href}const lt={id:"need",title:"企业需求登记",minutes:7,scene:"need",recSeconds:10,notes:`请在场的企业主扫码登记：公司、行业、最想先用 AI 解决的一件事、是否愿意接受免费诊断、需要哪类人才。约 1 分钟。
 联系方式只有我们后台能看到，不会公开。
 免费诊断名额本场限 3 家，按登记先后和场景匹配度联系。
-右边数字实时显示已登记企业数（不显示公司名）。`,build(){return x(`
+右边数字实时显示已登记企业数（不显示公司名）。`,build(){return I(`
       <div class="need split">
         <div>
           <div class="eyebrow" data-a style="--d:.05s">PART 5 · 方向 D · FDE · 企业需求登记 · 7 分钟</div>
@@ -292,13 +292,13 @@ P1 就是刚才演示的选型助手，可点卡上「打开演示」。
           </div>
           <div class="need-count" data-a style="--d:.7s">已登记企业 <b>0</b> 家</div>
         </div>
-      </div>`)},enter(t){const a=ot();$(t,".need-url").textContent=a.replace(/^https?:\/\//,"");const e=$(t,".qr");e.dataset.done||ys(()=>import("./browser-CqDbEFy1.js").then(d=>d.b),[]).then(d=>d.toCanvas(e,a,{width:420,margin:1,color:{dark:"#060C1C",light:"#ffffff"}})).then(()=>{e.dataset.done="1"}).catch(()=>{});const s=$(t,".need-count b");K=ws(d=>{s.textContent=String(d)})},leave(){K?.(),K=null}},ct={id:"core",title:"AI 时代的核心竞争力",minutes:7,scene:"core",recSeconds:12,notes:`三条路不管走哪条，靠的都是这六项。每项一句话 + 一个今天屏上出现过的例子（选型助手的「工程师已核对」= 判断与负责）。
+      </div>`)},enter(t){const a=ot();$(t,".need-url").textContent=a.replace(/^https?:\/\//,"");const e=$(t,".qr");e.dataset.done||ys(()=>import("./browser-CqDbEFy1.js").then(d=>d.b),[]).then(d=>d.toCanvas(e,a,{width:420,margin:1,color:{dark:"#060C1C",light:"#ffffff"}})).then(()=>{e.dataset.done="1"}).catch(()=>{});const s=$(t,".need-count b");K=ks(d=>{s.textContent=String(d)})},leave(){K?.(),K=null}},ct={id:"core",title:"AI 时代的核心竞争力",minutes:7,scene:"core",recSeconds:12,notes:`三条路不管走哪条，靠的都是这六项。每项一句话 + 一个今天屏上出现过的例子（选型助手的「工程师已核对」= 判断与负责）。
 最后停在金句上，念一遍再翻页。
 依据一行：麦肯锡 MGI 2026-09 报告，美国招聘数据，口径说清楚。`,build(){const t=Vs.map((a,e)=>`
       <div class="core-card" data-a style="--d:${(.3+e*.14).toFixed(2)}s">
         <b>${e+1}</b>
         <div><strong>${o(a.k)}</strong><p>${o(a.v)}</p></div>
-      </div>`).join("");return x(`
+      </div>`).join("");return I(`
       <div class="core">
         <div class="core-head">
           <div class="eyebrow" data-a style="--d:.05s">PART 6 · 三条路 · 核心竞争力 · 7 分钟</div>
@@ -315,7 +315,7 @@ P1 就是刚才演示的选型助手，可点卡上「打开演示」。
         <div class="planet"><i></i></div>
         <div class="pl-count">0</div>
         <div class="pl-name"><b>${e.id}</b>${o(e.short)}</div>
-      </div>`).join(""),a=Is.map((e,s)=>`<li data-a style="--d:${(.5+s*.12).toFixed(2)}s"><b>${s+1}</b>${o(e.q)}</li>`).join("");return x(`
+      </div>`).join(""),a=xs.map((e,s)=>`<li data-a style="--d:${(.5+s*.12).toFixed(2)}s"><b>${s+1}</b>${o(e.q)}</li>`).join("");return I(`
       <div class="vote">
         <div class="vote-left">
           <div class="eyebrow" data-a style="--d:.05s">PART 7 · 方向投票 · 10 分钟</div>
@@ -333,7 +333,7 @@ P1 就是刚才演示的选型助手，可点卡上「打开演示」。
       </div>`)},enter(t,a){const e=rt();$(t,".vote-url").textContent=e.replace(/^https?:\/\//,"");const s=$(t,".qr");s.dataset.done||ys(()=>import("./browser-CqDbEFy1.js").then(n=>n.b),[]).then(n=>n.toCanvas(s,e,{width:360,margin:1,color:{dark:"#060C1C",light:"#ffffff"}})).then(()=>{s.dataset.done="1"}).catch(()=>{});const d=j(t,".planet-cell"),l=$(t,".vote-total b"),p=n=>{const i=Object.values(n).reduce((r,y)=>r+y,0),c=Math.max(1,...Object.values(n));l.textContent=String(i),d.forEach(r=>{const y=r.dataset.id,f=n[y]??0,b=f/c;r.style.setProperty("--k",b.toFixed(3)),$(r,".pl-count").textContent=String(f),r.classList.toggle("lead",i>0&&f===c)})};Q=a.onVotes(p)},leave(){Q?.(),Q=null}},pt={id:"route",title:"第一步怎么走",minutes:15,scene:"route",recSeconds:12,notes:`四颗星连成一条航线：每个方向给一个「明天就能开始」的第一步。
 最后定格海报：一句话收尾「我们帮企业把 AI 用进业务，再把能接手的人培养出来」；宣布彩蛋：参会即免费领取 AI 自动剪辑课。
 答疑。`,build(){const t=[[250,330],[700,230],[1150,330],[1600,230]],a=bs.map((s,d)=>{const l=t[d]??[0,0];return`<div class="rstar" style="left:${l[0]}px;top:${l[1]}px;--c:${s.color};--d:${(.5+d*.35).toFixed(2)}s">
-        <i></i><div class="rs-card"><b>${s.id} · ${o(s.short)}</b><p>${o(s.firstStep)}</p></div></div>`}).join(""),e=t.map(s=>s.join(",")).join(" ");return x(`
+        <i></i><div class="rs-card"><b>${s.id} · ${o(s.short)}</b><p>${o(s.firstStep)}</p></div></div>`}).join(""),e=t.map(s=>s.join(",")).join(" ");return I(`
       <div class="route">
         <div class="route-head">
           <div class="eyebrow" data-a style="--d:.05s">PART 8 · 第一步 + 答疑 · 15 分钟</div>
@@ -352,4 +352,4 @@ P1 就是刚才演示的选型助手，可点卡上「打开演示」。
           </div>
           <div class="egg"><span class="egg-tag">彩蛋</span><small>参会即免费领取</small><strong>AI 自动剪辑课</strong></div>
         </div>
-      </div>`)}},mt=[["s00",Es],["s01b",Ms],["s01",Rs],["s02",Ks],["s03",Qs],["s04",Ys],["s04b",Js],["s05cd",et],["s07",dt],["s01c",Ds],["s01e",qs],["s01d",Hs],["s08b",lt],["s08",nt],["s08c",ct],["s09",vt],["s10",pt]],bt=mt.map(([t,a])=>(a.key=t,a));export{bt as S,yt as o};
+      </div>`)}},mt=[["s00",Es],["s01b",Ms],["s01",Ls],["s02",Ks],["s03",Qs],["s04",Ys],["s04b",Js],["s05cd",et],["s07",dt],["s01c",Ds],["s01e",qs],["s01d",Hs],["s08b",lt],["s08",nt],["s08c",ct],["s09",vt],["s10",pt]],bt=mt.map(([t,a])=>(a.key=t,a));export{bt as S,yt as o};
