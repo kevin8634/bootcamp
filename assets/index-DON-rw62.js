@@ -1,5 +1,5 @@
 import{f as I,e as o,a as g,T as D,$ as k,d as b,c as Es}from"./util-edfNRp3s.js";import{C as Is}from"./brand-XvQDr2mc.js";import{d as X,a as xs,Q as Cs}from"./directions-C9dQ6dw9.js";import{_ as U}from"./preload-helper-COPiQj6c.js";import{c as Ss}from"./needs-CTJfgAkz.js";const Fs="bootcamp-deck-v1";function St(e){if(typeof BroadcastChannel>"u")return null;const t=new BroadcastChannel(Fs);return t.addEventListener("message",a=>{const s=a.data;s&&(s.type==="state"||s.type==="cmd")&&e(s)}),t}const ts=["开场 · 企业价值","人才缺口","方向 A · B","下午茶","C · AI 产品开发","D · FDE 企业落地 · 四件事","三条路 · 核心竞争力","投票","第一步"],js={id:"intro",title:"片头",minutes:2,scene:"intro",recSeconds:8,notes:`7 秒片头自动播放：一句话「把 AI 用进业务」化成粒子，再炸开成星空。
-片头结束后停在标题页，暖场、介绍讲师与今天的流程：开场（AI 能给企业带来什么 + 真实作品）→ 人才缺口 → 方向 A、B（合作讲师）→ 下午茶 → 方向 C · AI 产品开发 → 方向 D · FDE 企业落地（含企业可以先做的四件事）→ 三条路 → AI 时代的核心竞争力 → 投票 → 第一步。
+片头结束后停在标题页，暖场、自我介绍与今天的流程：开场（AI 能给企业带来什么 + 真实作品）→ 人才缺口 → 方向 A、B→ 下午茶 → 方向 C · AI 产品开发 → 方向 D · FDE 企业落地（含企业可以先做的四件事）→ 三条路 → AI 时代的核心竞争力 → 投票 → 第一步。
 按 → 进入第 1 屏。`,build(){return I(`
     <div class="intro">
       <div class="intro-fallback">把 AI 用进业务</div>
@@ -162,7 +162,7 @@ P1 就是刚才演示的选型助手，可点卡上「打开演示」。
 现场演示：10 分钟出一张电商主图 + 一套能反复用的出图工作流。
 提醒：纯「出图」岗在被压价，要会工作流、角色一致性和商业交付规范。`,build(e){const t=I(`
       <div class="dir split">
-        ${ss(vs,{eyebrow:"PART 4 · 给想转行的人 · 方向 A · 合作讲师 · 20 分钟",badge:"合作讲师主讲"})}
+        ${ss(vs,{eyebrow:"PART 4 · 给想转行的人 · 方向 A · 20 分钟"})}
         <div class="dir-vis">
           <div class="compare" data-a style="--d:.3s">
             <img class="cmp-final" src="${g("img/a_final.webp")}" alt="商业视觉成品" width="1312" height="816">
@@ -178,7 +178,7 @@ P1 就是刚才演示的选型助手，可点卡上「打开演示」。
 提醒：AI 漫剧低端承制在打价格战，有价值的是导演 / 分镜 / 叙事能力和企业营销视频。不要说「零基础接单月入过万」。`,build(e){const t=[...S,...S].map((i,l)=>`
       <div class="fcell" data-i="${l%S.length}"><img src="${g(i.poster)}" alt="${o(i.title)}" loading="lazy" width="320" height="180"><span>${o(i.title)}</span></div>`).join(""),a=I(`
       <div class="dir split">
-        ${ss(gs,{eyebrow:"PART 4 · 给想转行的人 · 方向 B · 合作讲师 · 20 分钟",badge:"合作讲师主讲"})}
+        ${ss(gs,{eyebrow:"PART 4 · 给想转行的人 · 方向 B · 20 分钟"})}
         <div class="dir-vis">
           <div class="monitor" data-a style="--d:.3s">
             <video class="mon-v" data-auto muted loop playsinline preload="none" src="${g(S[0].src)}" poster="${g(S[0].poster)}"></video>
