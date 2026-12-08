@@ -12,3 +12,11 @@
 .of-cmd code { flex: 1; min-width: 0; font-size: 14px; color: var(--cyan); word-break: break-all; }
 .of-cmd button { flex: none; border: 0; border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 13px; font-weight: 700; background: var(--gold); color: #060C1C; }
 .of-say li { color: #FFE9A8; }
+.of-card.hot { border-color: rgba(255, 199, 44, 0.55); box-shadow: 0 0 30px rgba(255, 199, 44, 0.12); }
+.of-cmd.big code { font-family: inherit; font-size: 15px; line-height: 1.6; color: #FFE9A8; }
+.of-tools { display: flex; flex-direction: column; gap: 10px; }
+.of-tool { padding: 10px 12px; border-radius: 10px; background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(110, 200, 255, 0.14); }
+.of-tn { display: flex; align-items: baseline; gap: 8px; }
+.of-tn b { font-size: 17px; color: var(--gold); }
+.of-tn small { font-size: 12px; color: var(--mute); }
+.of-tool p { margin: 4px 0 0 !important; }
