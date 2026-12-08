@@ -8,6 +8,16 @@ const DO = [
   { k: '搭会干活的智能体', v: '接知识库和表格，能调用工具；答不了的转给人' },
   { k: '做互动内容与小游戏', v: '品牌互动页、培训小游戏、浏览器里就能打开的 3D 展示' },
 ];
+const WORKBENCH = 'https://kevin8634.github.io/neural-workbench/';
+// 工作台访问码：页面不显示，只供「复制密码」按钮写入剪贴板（轻度混淆，非加密）
+const WB_K = 'ZTczcS02dnp6LTYzOWMteWh6aw==';
+const wbKey = (): string => atob(WB_K).split('').reverse().join('');
+const copyText = async (t: string): Promise<boolean> => {
+  try { await navigator.clipboard.writeText(t); return true; } catch {
+    const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove(); return ok;
+  }
+};
 const GAMES = [
   { tab: 'AI 游戏开发', src: 'media/game.mp4', poster: 'media/game.jpg', title: 'AI 游戏开发', live: true },
   { tab: '3D 建模 · 27 个模型', src: 'media/n4d.mp4', poster: 'media/n4d.jpg', title: '用文字生成 27 个 3D 模型，搭了一个能逛的云南秋天（Neural4D × 浏览器实时 3D）', live: false },
@@ -23,7 +33,7 @@ const AGENT_CHAT = [
 
 export const s05cd: Slide = {
   id: 'product', title: 'AI 产品开发', minutes: 25, scene: 'product', recSeconds: 12,
-  notes: '主线：一个小团队用 AI 做出能上线的产品——应用、智能体、游戏是同一套本事。\n左卡：元器件选型与替代料助手，点「打开演示」在新标签打开 demo.html（示例数据，断网可用）。\n右卡：AI 游戏开发三个作品，点下方标签切换——① AI 游戏开发实机画面；② 3D 建模：用文字生成 27 个 3D 模型、搭出能逛的云南秋天（Neural4D，1 分 43 秒）；③ 黑客松作品：铸造台，法杖从熔岩里烧铸成形（4 分 37 秒）。点画面或「全屏」带声音播放当前作品。\n底部：企业需要这种人做什么 + 去哪工作。提醒：讲工程方法，不要讲成「玩工具」。',
+  notes: '主线：一个小团队用 AI 做出能上线的产品——应用、智能体、游戏是同一套本事。\n左卡两个标签：① 元器件选型与替代料助手，点「打开演示」在新标签打开 demo.html（示例数据，断网可用）；② 我自己用的工作台（kevin8634.github.io/neural-workbench，实时网页嵌在卡里，有访问验证：点右上「复制密码」再在工作台里粘贴即可，密码不在屏上显示；需联网）。\n右卡：AI 游戏开发三个作品，点下方标签切换——① AI 游戏开发实机画面；② 3D 建模：用文字生成 27 个 3D 模型、搭出能逛的云南秋天（Neural4D，1 分 43 秒）；③ 黑客松作品：铸造台，法杖从熔岩里烧铸成形（4 分 37 秒）。点画面或「全屏」带声音播放当前作品。\n底部：企业需要这种人做什么 + 去哪工作。提醒：讲工程方法，不要讲成「玩工具」。',
   build(ctx) {
     const chat = AGENT_CHAT.map((m, i) => `<div class="pa-msg ${m.who}" data-a style="--d:${(0.7 + i * 0.25).toFixed(2)}s">${esc(m.t)}</div>`).join('');
     const doCards = DO.map((x, i) => `<div class="pd-item" data-a style="--d:${(1.4 + i * 0.12).toFixed(2)}s"><b>${i + 1}</b><div><strong>${esc(x.k)}</strong><span>${esc(x.v)}</span></div></div>`).join('');
@@ -36,12 +46,18 @@ export const s05cd: Slide = {
         </div>
         <div class="pr-works">
           <div class="pw pw-agent" data-a style="--d:.35s">
-            <div class="pw-top"><span class="pw-tag">作品 1 · 智能体</span><strong>元器件选型与替代料助手</strong><a class="btn pw-open" href="${asset('demo.html')}" target="_blank" rel="noopener">打开演示 ↗</a></div>
-            <div class="pa-screen">
+            <div class="pw-top"><span class="pw-tag">作品 1 · 智能体与工具</span><strong class="pa-title">元器件选型与替代料助手</strong><button class="btn ghost wb-copy" hidden>复制密码</button><a class="btn pw-open" href="${asset('demo.html')}" target="_blank" rel="noopener">打开演示 ↗</a></div>
+            <div class="pa-stage">
+            <div class="pa-screen pa-pane on" data-p="0">
               <div class="pa-side"><b>选型助手</b><span class="on">询盘解析</span><span>型号比对</span><span>回复草稿</span><span>转工程师</span></div>
-              <div class="pa-chat">${chat}<div class="pa-note">示例数据 · 非真实厂商型号 · 对话为示意</div></div>
+              <div class="pa-chat">${chat}<div class="pa-note">提取参数 → 比对型号库 → 工程师确认后发送 · 示例数据，非真实厂商型号</div></div>
             </div>
-            <div class="pw-chips"><span>提取参数</span><span>比对型号库</span><span>工程师确认后发送</span></div>
+            <div class="wb-pane pa-pane" data-p="1"><div class="wb-hold">我的工作台 · 实时网页<small>有访问验证：点右上「复制密码」，在工作台里粘贴</small></div></div>
+            </div>
+            <div class="pg-tabs pa-tabs">
+              <button class="pg-tab on" data-pa="0"><b>1</b>选型助手 · 智能体</button>
+              <button class="pg-tab" data-pa="1"><b>2</b>我自己用的工作台</button>
+            </div>
           </div>
           <div class="pw pw-game" data-a style="--d:.5s">
             <div class="pw-top"><span class="pw-tag">作品 2 · 游戏</span><strong>AI 游戏开发 · 三个作品</strong></div>
@@ -62,11 +78,31 @@ export const s05cd: Slide = {
         </div>
         <div class="pr-where" data-a style="--d:1.8s"><em>去哪工作</em>${where}</div>
       </div>`);
+    const open = $(root, '.pw-open') as HTMLAnchorElement;
+    const paTitle = $(root, '.pa-title');
+    const wb = $(root, '.wb-pane');
+    const loadWb = (): void => { if (!wb.querySelector('iframe')) wb.innerHTML = `<iframe src="${WORKBENCH}" title="我的工作台" loading="lazy" allow="fullscreen; clipboard-write"></iframe>`; };
+    wb.addEventListener('click', loadWb);
+    const copyBtn = $(root, '.wb-copy') as HTMLButtonElement;
+    copyBtn.addEventListener('click', () => {
+      void copyText(wbKey()).then((ok) => {
+        copyBtn.textContent = ok ? '已复制 ✓' : '复制失败';
+        window.setTimeout(() => { copyBtn.textContent = '复制密码'; }, 1800);
+      });
+    });
+    $$(root, '.pa-tabs .pg-tab').forEach((t) => t.addEventListener('click', () => {
+      const k = Number(t.dataset.pa);
+      $$(root, '.pa-tabs .pg-tab').forEach((x) => x.classList.toggle('on', x === t));
+      $$(root, '.pa-pane').forEach((x) => x.classList.toggle('on', Number(x.dataset.p) === k));
+      copyBtn.hidden = k !== 1;
+      if (k === 1) { loadWb(); paTitle.textContent = '我自己用的 AI 工作台'; open.href = WORKBENCH; open.textContent = '新窗口打开 ↗'; }
+      else { paTitle.textContent = '元器件选型与替代料助手'; open.href = asset('demo.html'); open.textContent = '打开演示 ↗'; }
+    }));
     let cur = 0;
     const play = (): void => { const g = GAMES[cur]; if (g) ctx.openMedia({ kind: 'video', src: asset(g.src), poster: asset(g.poster), title: g.title }); };
-    $$(root, '.pg-tab').forEach((t) => t.addEventListener('click', () => {
+    $$(root, '.pw-game .pg-tab').forEach((t) => t.addEventListener('click', () => {
       cur = Number(t.dataset.t);
-      $$(root, '.pg-tab').forEach((x) => x.classList.toggle('on', x === t));
+      $$(root, '.pw-game .pg-tab').forEach((x) => x.classList.toggle('on', x === t));
       $$(root, '.pg-pane').forEach((x) => x.classList.toggle('on', Number(x.dataset.p) === cur));
     }));
     $(root, '.pg-full').addEventListener('click', play);
