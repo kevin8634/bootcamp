@@ -1,4 +1,4 @@
-import{e as n}from"./util-DXqd4Etl.js";/* empty css             */import{a as h,d as $,r as y,Q as d}from"./directions-C9dQ6dw9.js";import{C as g}from"./brand-sDV137zi.js";import{c as k}from"./index-BrmVyyVQ.js";const l=document.getElementById("app"),v=k(),b="bootcamp-voted-v2:"+v.session,i=[];function p(t){l.innerHTML=`<header class="vh"><span>${n(g)}</span><small>第一期公开课 · 现场投票</small></header><main class="vm">${t}</main>`}function r(t){const s=d[t];if(!s){u(y(i));return}p(`
+import{e as n}from"./util-XQdcXNW0.js";/* empty css             */import{a as h,d as $,r as y,Q as d}from"./directions-C9dQ6dw9.js";import{C as g}from"./brand-sDV137zi.js";import{c as k}from"./index-BrmVyyVQ.js";const l=document.getElementById("app"),v=k(),b="bootcamp-voted-v2:"+v.session,i=[];function p(t){l.innerHTML=`<header class="vh"><span>${n(g)}</span><small>第一期公开课 · 现场投票</small></header><main class="vm">${t}</main>`}function r(t){const s=d[t];if(!s){u(y(i));return}p(`
     <div class="progress"><i style="width:${t/d.length*100}%"></i></div>
     <p class="qn">第 ${t+1} / ${d.length} 题</p>
     <h1 class="qt">${n(s.q)}</h1>
