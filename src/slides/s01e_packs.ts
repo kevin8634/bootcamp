@@ -5,11 +5,11 @@ import { asset, esc, frag } from '../lib/util';
 // v0.3.2：企业可以先做的四件事（四个标准化产品包），放在落地闭环 s01c 之后、现场诊断 s01d 之前
 export const s01e: Slide = {
   id: 'packs', title: '企业可以先做的四件事', minutes: 4, scene: 'pack', recSeconds: 10,
-  notes: '四个标准化产品包，企业挑一件先做，按闭环「先诊断、再 1 个月试点」推进。\nP1 就是刚才演示的选型助手，可点卡上「打开演示」。\n不报价、不点名任何企业；交付原则念一遍：数据留在境内、AI 起草人来确认、先诊断再试点、看业务指标验收。',
+  notes: '四个标准化产品包，企业挑一件先做，按闭环「先诊断、再 1 个月试点」推进。\nP1 就是下午产品开发要演示的选型助手，可点卡上「打开演示」。\n不报价、不点名任何企业；交付原则念一遍：数据留在境内、AI 起草人来确认、先诊断再试点、看业务指标验收。',
   build() {
     const cards = PACKS.map((p, i) => `
       <div class="pk-card${p.demo ? ' on' : ''}" data-n="${String(i + 1).padStart(2, '0')}" data-a style="--d:${(0.35 + i * 0.18).toFixed(2)}s">
-        <div class="pk-top"><b>${esc(p.id)}</b>${p.demo ? `<a class="pk-demo" href="${asset('demo.html')}" target="_blank" rel="noopener">刚才演示的就是这个 ↗</a>` : ''}</div>
+        <div class="pk-top"><b>${esc(p.id)}</b>${p.demo ? `<a class="pk-demo" href="${asset('demo.html')}" target="_blank" rel="noopener">打开演示 ↗</a>` : ''}</div>
         <strong>${esc(p.k)}</strong>
         <p>${esc(p.v)}</p>
       </div>`).join('');

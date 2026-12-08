@@ -22,7 +22,7 @@ export const s01c: Slide = {
           <div class="gap" data-a style="--d:.35s"><small>为什么企业自己做不起来</small>${gap}<p class="gap-k">所以需要有人进场，把业务需求「翻译」成能用的 AI——这就是 FDE（前线部署工程师）。</p></div>
           <div class="case" data-a style="--d:2.2s">
             <div class="case-tag">进行中的案例</div>
-            <strong>首个 FDE 企业客户 · 2026 年 12 月启动调研</strong>
+            <strong>一个正在进行的案例 · 2026 年 12 月启动调研</strong>
             <p>按闭环五步推进：先诊断，再做 1 个月试点，用省下的时间和人力说话。结果择期公布。</p>
           </div>
         </div>
