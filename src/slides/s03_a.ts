@@ -12,7 +12,7 @@ export const s03: Slide = {
   build(ctx) {
     const root = frag(`
       <div class="dir split">
-        ${dirText(d, { eyebrow: 'PART 4 · 给想转行的人 · 方向 A · 合作讲师 · 20 分钟', badge: '合作讲师主讲' })}
+        ${dirText(d, { eyebrow: 'PART 4 · 给想转行的人 · 方向 A · 20 分钟' })}
         <div class="dir-vis">
           <div class="compare" data-a style="--d:.3s">
             <img class="cmp-final" src="${asset('img/a_final.webp')}" alt="商业视觉成品" width="1312" height="816">

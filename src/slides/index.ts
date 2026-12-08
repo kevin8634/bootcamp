@@ -19,7 +19,7 @@ import { s10 } from './s10_route';
 import { s11 } from './s11_egg';
 // s05_c（旧方向 C）、s06_d（旧方向 D）v0.3 起合并为 s05cd；v0.3.1 移到 archive_v02_slides/（不编译）
 
-// v0.3.1（2026-12-07）：四个方向 A/B（合作讲师）、C AI 产品开发、D FDE；我们讲开场 + C + D
+// v0.3.1（2026-12-07）：四个方向 A/B（2026-12-09 起公开课由王磊讲）、C AI 产品开发、D FDE；我们讲开场 + C + D
 // v0.3.2：+ s01e 企业可以先做的四件事（闭环后、诊断前）、s08c 核心竞争力（三条路后、投票前），共 17 屏
 // 键 = 文件前缀，讲者备注（data/notes.ts、event/speaker_notes.json）按这个键对应
 const ORDER: [string, Slide][] = [

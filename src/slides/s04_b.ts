@@ -21,7 +21,7 @@ export const s04: Slide = {
       <div class="fcell" data-i="${i % CLIPS.length}"><img src="${asset(c.poster)}" alt="${esc(c.title)}" loading="lazy" width="320" height="180"><span>${esc(c.title)}</span></div>`).join('');
     const root = frag(`
       <div class="dir split">
-        ${dirText(d, { eyebrow: 'PART 4 · 给想转行的人 · 方向 B · 合作讲师 · 20 分钟', badge: '合作讲师主讲' })}
+        ${dirText(d, { eyebrow: 'PART 4 · 给想转行的人 · 方向 B · 20 分钟' })}
         <div class="dir-vis">
           <div class="monitor" data-a style="--d:.3s">
             <video class="mon-v" data-auto muted loop playsinline preload="none" src="${asset(CLIPS[0]!.src)}" poster="${asset(CLIPS[0]!.poster)}"></video>
