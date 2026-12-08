@@ -18,7 +18,7 @@ const AGENT_CHAT = [
 
 export const s05cd: Slide = {
   id: 'product', title: 'AI 产品开发', minutes: 25, scene: 'product', recSeconds: 12,
-  notes: '主线：一个小团队用 AI 做出能上线的产品——应用、智能体、游戏是同一套本事。\n左卡：元器件选型与替代料助手，点「打开演示」在新标签打开 demo.html（示例数据，断网可用）。\n右卡：《暗岩秘典》实机画面，点「全屏播放」带声音；UE 画面可补充。\n底部：企业需要这种人做什么 + 去哪工作。提醒：讲工程方法，不要讲成「玩工具」。',
+  notes: '主线：一个小团队用 AI 做出能上线的产品——应用、智能体、游戏是同一套本事。\n左卡：元器件选型与替代料助手，点「打开演示」在新标签打开 demo.html（示例数据，断网可用）。\n右卡：AI 游戏开发宣传片，点「全屏播放」带声音；UE 画面可补充。\n底部：企业需要这种人做什么 + 去哪工作。提醒：讲工程方法，不要讲成「玩工具」。',
   build(ctx) {
     const chat = AGENT_CHAT.map((m, i) => `<div class="pa-msg ${m.who}" data-a style="--d:${(0.7 + i * 0.25).toFixed(2)}s">${esc(m.t)}</div>`).join('');
     const doCards = DO.map((x, i) => `<div class="pd-item" data-a style="--d:${(1.4 + i * 0.12).toFixed(2)}s"><b>${i + 1}</b><div><strong>${esc(x.k)}</strong><span>${esc(x.v)}</span></div></div>`).join('');
@@ -39,7 +39,7 @@ export const s05cd: Slide = {
             <div class="pw-chips"><span>提取参数</span><span>比对型号库</span><span>工程师确认后发送</span></div>
           </div>
           <div class="pw pw-game" data-a style="--d:.5s">
-            <div class="pw-top"><span class="pw-tag">作品 2 · 游戏</span><strong>《暗岩秘典》浏览器 3D 游戏</strong></div>
+            <div class="pw-top"><span class="pw-tag">作品 2 · 游戏</span><strong>AI 游戏开发</strong></div>
             <div class="pg-screen">
               <video data-auto src="${asset('media/game.mp4')}" poster="${asset('media/game.jpg')}" muted loop playsinline preload="none" width="1280" height="720"></video>
               <span class="pg-cap">实机画面 · 打开浏览器就能玩</span>
@@ -56,7 +56,7 @@ export const s05cd: Slide = {
         </div>
         <div class="pr-where" data-a style="--d:1.8s"><em>去哪工作</em>${where}</div>
       </div>`);
-    $(root, '[data-v="game"]').addEventListener('click', () => ctx.openMedia({ kind: 'video', src: asset('media/game.mp4'), poster: asset('media/game.jpg'), title: '《暗岩秘典》实机画面' }));
+    $(root, '[data-v="game"]').addEventListener('click', () => ctx.openMedia({ kind: 'video', src: asset('media/game.mp4'), poster: asset('media/game.jpg'), title: 'AI 游戏开发' }));
     $(root, '[data-v="ue"]').addEventListener('click', () => ctx.openMedia({ kind: 'video', src: asset('media/ue.mp4'), poster: asset('media/ue.jpg'), title: '暗岩传说 · UE 画面', vertical: true }));
     return root;
   },

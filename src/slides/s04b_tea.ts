@@ -4,8 +4,8 @@ import { $$, asset, esc, frag, Timers } from '../lib/util';
 // 下午茶静态等待屏：作品海报交叉淡入循环（只动 opacity / transform）
 const SHOWS = [
   { img: 'media/promo.jpg', t: '起士妙动宣传片' },
-  { img: 'img/mv1.webp', t: 'MV《One Light》' },
-  { img: 'img/game1.webp', t: '《暗岩秘典》浏览器 3D 游戏' },
+  { img: 'img/mv1.webp', t: 'AI MV《星海问道》《一光日》' },
+  { img: 'img/game1.webp', t: 'AI 游戏开发' },
   { img: 'img/starhelm.webp', t: '创世计划 · 七个学习世界' },
   { img: 'media/shortvideo.jpg', t: 'AI 短视频 · 双鼠 IP' },
   { img: 'media/ue.jpg', t: '暗岩传说 · UE' },

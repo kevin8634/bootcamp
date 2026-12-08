@@ -3,9 +3,10 @@ import { $$, asset, esc, frag, Timers } from '../lib/util';
 
 interface Work { title: string; tag: string; poster: string; media?: MediaItem; goto?: string }
 const WORKS: Work[] = [
-  { title: '起士妙动宣传片', tag: 'AI 视频', poster: 'media/promo.jpg', media: { kind: 'video', src: 'media/promo.mp4', poster: 'media/promo.jpg', title: '起士妙动宣传片（片段）' } },
-  { title: 'MV《One Light》', tag: 'AI MV', poster: 'img/mv1.webp', media: { kind: 'video', src: 'media/mv.mp4', poster: 'media/mv.jpg', title: 'MV《One Light》（片段）' } },
-  { title: '《暗岩秘典》浏览器 3D 游戏', tag: 'AI 游戏', poster: 'img/game1.webp', media: { kind: 'video', src: 'media/game.mp4', poster: 'media/game.jpg', title: '《暗岩秘典》实机画面' } },
+  { title: '起士妙动企业宣传片', tag: 'AI 视频', poster: 'media/promo.jpg', media: { kind: 'video', src: 'media/promo.mp4', poster: 'media/promo.jpg', title: '起士妙动企业宣传片' } },
+  { title: 'FDE 企业 AI 驻场服务', tag: '企业落地', poster: 'media/fde.jpg', media: { kind: 'video', src: 'media/fde.mp4', poster: 'media/fde.jpg', title: 'FDE 企业 AI 驻场服务介绍' } },
+  { title: 'MV《星海问道》《一光日》', tag: 'AI MV', poster: 'media/mv.jpg', media: { kind: 'video', src: 'media/mv.mp4', poster: 'media/mv.jpg', title: 'AI MV 连播：深空 2.0 主题曲《星海问道》+《一光日》（各 1 分钟）' } },
+  { title: 'AI 游戏开发', tag: 'AI 游戏', poster: 'media/game.jpg', media: { kind: 'video', src: 'media/game.mp4', poster: 'media/game.jpg', title: 'AI 游戏开发' } },
   { title: '暗岩传说 · UE', tag: 'AI 游戏', poster: 'media/ue.jpg', media: { kind: 'video', src: 'media/ue.mp4', poster: 'media/ue.jpg', title: '暗岩传说 · UE 画面', vertical: true } },
   { title: '创世计划 · 七个学习世界', tag: 'AI 网站', poster: 'img/starhelm.webp', media: { kind: 'iframe', src: 'https://kevin8634.github.io/', fallback: 'media/genesis.mp4', poster: 'media/genesis.jpg', title: '创世计划 · kevin8634.github.io' } },
   { title: 'AI 短视频 · 双鼠 IP', tag: 'AI 视频', poster: 'media/shortvideo.jpg', media: { kind: 'video', src: 'media/shortvideo.mp4', poster: 'media/shortvideo.jpg', title: 'AI 短视频创作（ComfyUI / LibTV 工作流）' } },
@@ -25,7 +26,7 @@ let angle = 0;
 
 export const s01: Slide = {
   id: 'wall', title: '我们用 AI 真做出来的', minutes: 15, scene: 'wall', recSeconds: 10,
-  notes: '先放起士妙动宣传片（点第一张卡，全屏带声音）。\n然后逐张点开：MV、暗岩秘典、UE、创世计划（联网时现场打开，断网自动换录屏）。\n要点：今天看到的每个画面，都是团队用 AI 真做出来的项目，不是素材网的图。\n鼠标停在环上会暂停旋转。',
+  notes: '先放起士妙动宣传片（点第一张卡，全屏带声音）。\n然后逐张点开：FDE、MV 连播（2 分钟）、AI 游戏开发、UE、创世计划（联网时现场打开，断网自动换录屏）。\n要点：今天看到的每个画面，都是团队用 AI 真做出来的项目，不是素材网的图。\n鼠标停在环上会暂停旋转。',
   build(ctx: Ctx) {
     const n = WORKS.length;
     const cards = WORKS.map((w, i) => `

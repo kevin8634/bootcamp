@@ -6,8 +6,8 @@ import { dirText } from './common';
 const d = dirById('B');
 interface Clip { title: string; src: string; poster: string; vertical?: boolean }
 const CLIPS: Clip[] = [
-  { title: '起士妙动宣传片', src: 'media/promo.mp4', poster: 'media/promo.jpg' },
-  { title: 'MV《One Light》', src: 'media/mv.mp4', poster: 'media/mv.jpg' },
+  { title: '起士妙动企业宣传片', src: 'media/promo.mp4', poster: 'media/promo.jpg' },
+  { title: 'AI MV 连播', src: 'media/mv.mp4', poster: 'media/mv.jpg' },
   { title: 'AI 短视频 · 双鼠 IP', src: 'media/shortvideo.mp4', poster: 'media/shortvideo.jpg' },
   { title: 'LibTV 分镜工作台', src: 'media/libtv.mp4', poster: 'media/libtv.jpg', vertical: true },
   { title: '网站开发宣传段落', src: 'media/web.mp4', poster: 'media/web.jpg' },
