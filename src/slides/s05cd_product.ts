@@ -34,7 +34,7 @@ const AGENT_CHAT = [
 
 export const s05cd: Slide = {
   id: 'product', title: 'AI 产品开发', minutes: 25, scene: 'product', recSeconds: 12,
-  notes: '主线：一个小团队用 AI 做出能上线的产品——应用、智能体、游戏是同一套本事。\n左卡两个标签：① 元器件选型与替代料助手，点「打开演示」在新标签打开 demo.html（示例数据，断网可用）；② 我自己用的工作台（kevin8634.github.io/neural-workbench，卡里三张工作台截图自动轮播，点画面或「新窗口打开」进入实时网页，有访问验证：点右上「复制密码」再在工作台里粘贴即可，密码不在屏上显示；需联网）。\n右卡：AI 游戏开发三个作品，点下方标签切换——① AI 游戏开发实机画面；② 3D 建模：用文字生成 27 个 3D 模型、搭出能逛的云南秋天（Neural4D，1 分 43 秒）；③ 黑客松作品：铸造台，法杖从熔岩里烧铸成形（4 分 37 秒）。点画面或「全屏」带声音播放当前作品。\n底部：企业需要这种人做什么 + 去哪工作。提醒：讲工程方法，不要讲成「玩工具」。',
+  notes: '主线：一个小团队用 AI 做出能上线的产品——应用、智能体、游戏是同一套本事。\n左卡三个标签：① 元器件选型与替代料助手，点「打开演示」在新标签打开 demo.html（示例数据，断网可用）；② 我自己用的工作台（kevin8634.github.io/neural-workbench，卡里三张工作台截图自动轮播，点画面或「新窗口打开」进入实时网页，有访问验证：点右上「复制密码」再在工作台里粘贴即可，密码不在屏上显示；需联网）；③ 前端设计 · 智能上色：出海手办漆品牌的 AI 上色 Demo（经合作方对接），选风格或上传手办 → AI 给上色方案 → 3D 手办实时换色 → 按部位列出色号 → 一键加购；液态玻璃 UI，桌面和手机两端适配。卡里是截图（底漆与上色后交替），点画面放大；不放可点开的 Demo，不说客户名、不报价。\n右卡：AI 游戏开发三个作品，点下方标签切换——① AI 游戏开发实机画面；② 3D 建模：用文字生成 27 个 3D 模型、搭出能逛的云南秋天（Neural4D，1 分 43 秒）；③ 黑客松作品：铸造台，法杖从熔岩里烧铸成形（4 分 37 秒）。点画面或「全屏」带声音播放当前作品。\n底部：企业需要这种人做什么 + 去哪工作。提醒：讲工程方法，不要讲成「玩工具」。',
   build(ctx) {
     const chat = AGENT_CHAT.map((m, i) => `<div class="pa-msg ${m.who}" data-a style="--d:${(0.7 + i * 0.25).toFixed(2)}s">${esc(m.t)}</div>`).join('');
     const doCards = DO.map((x, i) => `<div class="pd-item" data-a style="--d:${(1.4 + i * 0.12).toFixed(2)}s"><b>${i + 1}</b><div><strong>${esc(x.k)}</strong><span>${esc(x.v)}</span></div></div>`).join('');
@@ -54,10 +54,12 @@ export const s05cd: Slide = {
               <div class="pa-chat">${chat}<div class="pa-note">提取参数 → 比对型号库 → 工程师确认后发送 · 示例数据，非真实厂商型号</div></div>
             </div>
             <div class="wb-pane pa-pane" data-p="1" role="button" tabindex="0" aria-label="新窗口打开工作台">${[1, 2, 3].map((n) => `<img class="wb-f${n === 1 ? ' on' : ''}" src="${asset(`img/wb${n}.webp`)}" alt="我自己用的 AI 工作台截图 ${n}" loading="lazy" width="1600" height="900">`).join('')}<span class="wb-dots">${[1, 2, 3].map((n) => `<i${n === 1 ? ' class="on"' : ''}></i>`).join('')}</span></div>
+            <div class="gh-pane pa-pane" data-p="2" role="button" tabindex="0" aria-label="放大查看智能上色截图"><img class="gh-f on" src="${asset('img/gh1.webp')}" alt="智能上色 Demo：白色底漆状态" loading="lazy" width="1440" height="900"><img class="gh-f" src="${asset('img/gh2.webp')}" alt="智能上色 Demo：AI 上色后 Cyberpunk Neon" loading="lazy" width="1440" height="900"><span class="gh-cap">底漆 → AI 上色</span></div>
             </div>
             <div class="pg-tabs pa-tabs">
               <button class="pg-tab on" data-pa="0"><b>1</b>选型助手 · 智能体</button>
               <button class="pg-tab" data-pa="1"><b>2</b>我自己用的工作台</button>
+              <button class="pg-tab" data-pa="2"><b>3</b>前端设计 · 智能上色</button>
             </div>
           </div>
           <div class="pw pw-game" data-a style="--d:.5s">
@@ -84,6 +86,7 @@ export const s05cd: Slide = {
     const wb = $(root, '.wb-pane');
     const openWb = (): void => { window.open(WORKBENCH, '_blank', 'noopener'); };
     wb.addEventListener('click', openWb);
+    $(root, '.gh-pane').addEventListener('click', () => { const on = root.querySelector('.gh-f.on') as HTMLImageElement | null; if (on) ctx.openMedia({ kind: 'image', src: on.src, title: '手办漆品牌 · AI 智能上色（液态玻璃 UI，桌面与手机两端适配）' }); });
     const copyBtn = $(root, '.wb-copy') as HTMLButtonElement;
     copyBtn.addEventListener('click', () => {
       void copyText(wbKey()).then((ok) => {
@@ -96,7 +99,9 @@ export const s05cd: Slide = {
       $$(root, '.pa-tabs .pg-tab').forEach((x) => x.classList.toggle('on', x === t));
       $$(root, '.pa-pane').forEach((x) => x.classList.toggle('on', Number(x.dataset.p) === k));
       copyBtn.hidden = k !== 1;
+      open.style.display = k === 2 ? 'none' : '';
       if (k === 1) { paTitle.textContent = '我自己用的 AI 工作台'; open.href = WORKBENCH; open.textContent = '新窗口打开 ↗'; }
+      else if (k === 2) { paTitle.textContent = '手办漆品牌 · AI 智能上色'; }
       else { paTitle.textContent = '元器件选型与替代料助手'; open.href = asset('demo.html'); open.textContent = '打开演示 ↗'; }
     }));
     let cur = 0;
@@ -112,6 +117,8 @@ export const s05cd: Slide = {
   },
   enter(root) {
     const imgs = $$(root, '.wb-f'), dots = $$(root, '.wb-dots i');
+    const gh = $$(root, '.gh-f'); let g = 0;
+    wbTimers.every(2600, () => { gh[g]?.classList.remove('on'); g = (g + 1) % gh.length; gh[g]?.classList.add('on'); });
     let i = 0;
     wbTimers.every(3500, () => {
       imgs[i]?.classList.remove('on'); dots[i]?.classList.remove('on');
