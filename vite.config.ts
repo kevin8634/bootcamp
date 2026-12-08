@@ -19,6 +19,7 @@ export default defineConfig(({ mode }) => {
           vote: r('./vote.html'),
           need: r('./need.html'),
           demo: r('./demo.html'),
+          openfilm: r('./openfilm.html'),
         },
       },
     },

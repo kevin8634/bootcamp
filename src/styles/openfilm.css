@@ -1,0 +1,14 @@
+.of .qt em { font-style: normal; color: var(--gold); }
+.of-lead { margin: 0; font-size: 15px; line-height: 1.7; color: #CFEBFF; }
+.of-card { padding: 16px 16px 14px; border-radius: 14px; background: rgba(12, 24, 52, 0.78); border: 1px solid rgba(110, 200, 255, 0.2); }
+.of-card.soft { background: rgba(255, 199, 44, 0.06); border-color: rgba(255, 199, 44, 0.25); }
+.of-card h2 { margin: 0 0 10px; font-size: 19px; display: flex; align-items: center; gap: 10px; }
+.of-card h2 i { width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: #060C1C; font-style: normal; font-size: 15px; display: grid; place-items: center; }
+.of-card p, .of-card li { font-size: 15px; line-height: 1.65; margin: 6px 0; }
+.of-card ul { margin: 0; padding-left: 20px; }
+.of-os { color: var(--cyan); font-size: 13px !important; margin: 10px 0 4px !important; }
+.of-tip { color: var(--mute); font-size: 13px !important; }
+.of-cmd { display: flex; align-items: center; gap: 8px; margin: 6px 0; padding: 8px 8px 8px 12px; border-radius: 10px; background: #02060f; border: 1px solid rgba(110, 200, 255, 0.18); }
+.of-cmd code { flex: 1; min-width: 0; font-size: 14px; color: var(--cyan); word-break: break-all; }
+.of-cmd button { flex: none; border: 0; border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 13px; font-weight: 700; background: var(--gold); color: #060C1C; }
+.of-say li { color: #FFE9A8; }

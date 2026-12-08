@@ -16,6 +16,7 @@ import { s08b } from './s08b_need';
 import { s08c } from './s08c_core';
 import { s09 } from './s09_vote';
 import { s10 } from './s10_route';
+import { s11 } from './s11_egg';
 // s05_c（旧方向 C）、s06_d（旧方向 D）v0.3 起合并为 s05cd；v0.3.1 移到 archive_v02_slides/（不编译）
 
 // v0.3.1（2026-12-07）：四个方向 A/B（合作讲师）、C AI 产品开发、D FDE；我们讲开场 + C + D
@@ -26,6 +27,6 @@ const ORDER: [string, Slide][] = [
   ['s03', s03], ['s04', s04], ['s04b', s04b],
   ['s05cd', s05cd],
   ['s07', s07], ['s01c', s01c], ['s01e', s01e], ['s01d', s01d], ['s08b', s08b],
-  ['s08', s08], ['s08c', s08c], ['s09', s09], ['s10', s10],
+  ['s08', s08], ['s08c', s08c], ['s09', s09], ['s10', s10], ['s11', s11],
 ];
 export const SLIDES: Slide[] = ORDER.map(([key, s]) => { s.key = key; return s; });
