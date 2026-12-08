@@ -8,9 +8,9 @@ const timers = new Timers();
 
 export const s03: Slide = {
   id: 'dirA', title: '方向 A · AIGC 视觉与 ComfyUI', minutes: 25, scene: 'A', recSeconds: 10,
-  notes: '拖动中间滑杆：左边是 AI 过程（线稿 / 结构），右边是成品商业视觉。\n右下角小屏是 ComfyUI 工作流界面。\n现场演示：10 分钟出一张电商主图 + 一套能反复用的出图工作流。\n提醒：纯「出图」岗在被压价，要会工作流、角色一致性和商业交付规范。',
-  build() {
-    return frag(`
+  notes: '拖动中间滑杆：左边是 AI 过程（线稿 / 结构），右边是成品商业视觉。\n右下角小屏是 AIGC 视觉作品连播（ComfyUI 工作流、纹样设计等，1 分 19 秒），点开全屏带声音。\n现场演示：10 分钟出一张电商主图 + 一套能反复用的出图工作流。\n提醒：纯「出图」岗在被压价，要会工作流、角色一致性和商业交付规范。',
+  build(ctx) {
+    const root = frag(`
       <div class="dir split">
         ${dirText(d, { eyebrow: 'PART 3 · 方向 A · 合作讲师 · 25 分钟', badge: '合作讲师主讲' })}
         <div class="dir-vis">
@@ -20,10 +20,12 @@ export const s03: Slide = {
             <div class="cmp-bar"><i></i><b>⇆</b></div>
             <span class="cmp-l">AI 过程</span><span class="cmp-r">商业成品</span>
           </div>
-          <div class="phone a-phone" data-a style="--d:.8s"><video data-auto src="${asset('media/comfy.mp4')}" poster="${asset('media/comfy.jpg')}" muted loop playsinline preload="none"></video><span>ComfyUI 工作流</span></div>
+          <button class="a-screen" data-a style="--d:.8s" aria-label="全屏播放 AIGC 视觉作品"><video data-auto src="${asset('media/aigc.mp4')}" poster="${asset('media/aigc.jpg')}" muted loop playsinline preload="none"></video><span>AIGC 视觉作品 · 点开全屏（有声）</span></button>
           <p class="live" data-a style="--d:1s">${d.live}</p>
         </div>
       </div>`);
+    root.querySelector('.a-screen')?.addEventListener('click', () => ctx.openMedia({ kind: 'video', src: asset('media/aigc.mp4'), poster: asset('media/aigc.jpg'), title: '方向 A · AIGC 视觉作品（ComfyUI 工作流、纹样设计、商业视觉）' }));
+    return root;
   },
   enter(root, ctx) {
     const box = root.querySelector('.compare') as HTMLElement;
