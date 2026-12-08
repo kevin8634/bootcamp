@@ -10,10 +10,6 @@ const CLIPS: Clip[] = [
   { title: 'AI MV 连播', src: 'media/mv.mp4', poster: 'media/mv.jpg' },
   { title: 'AI 电影级短片', src: 'media/aifilm.mp4', poster: 'media/aifilm.jpg' },
   { title: '《暗夜入侵》白模预演→成片', src: 'media/night.mp4', poster: 'media/night.jpg', contain: true },
-  { title: 'AI 短视频 · 双鼠 IP', src: 'media/shortvideo.mp4', poster: 'media/shortvideo.jpg' },
-  { title: 'LibTV 分镜工作台', src: 'media/libtv.mp4', poster: 'media/libtv.jpg', vertical: true },
-  { title: '网站开发宣传段落', src: 'media/web.mp4', poster: 'media/web.jpg' },
-  { title: '《暗岩秘典》课程片', src: 'media/course.mp4', poster: 'media/course.jpg', vertical: true },
 ];
 const timers = new Timers();
 
