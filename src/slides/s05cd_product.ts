@@ -1,5 +1,5 @@
 import type { Slide } from '../deck/types';
-import { $, $$, asset, esc, frag } from '../lib/util';
+import { $, $$, asset, esc, frag, Timers } from '../lib/util';
 
 // v0.3：原 C（应用开发与智能体）+ 原 D（游戏开发）合并为「AI 产品开发」，v0.3.1 起为方向 C。
 // 左卡 v0.3.1：元器件选型与替代料助手（demo.html，示例数据，断网可演示）。
@@ -18,6 +18,7 @@ const copyText = async (t: string): Promise<boolean> => {
     const ok = document.execCommand('copy'); ta.remove(); return ok;
   }
 };
+const wbTimers = new Timers();
 const GAMES = [
   { tab: 'AI 游戏开发', src: 'media/game.mp4', poster: 'media/game.jpg', title: 'AI 游戏开发', live: true },
   { tab: '3D 建模 · 27 个模型', src: 'media/n4d.mp4', poster: 'media/n4d.jpg', title: '用文字生成 27 个 3D 模型，搭了一个能逛的云南秋天（Neural4D × 浏览器实时 3D）', live: false },
@@ -33,7 +34,7 @@ const AGENT_CHAT = [
 
 export const s05cd: Slide = {
   id: 'product', title: 'AI 产品开发', minutes: 25, scene: 'product', recSeconds: 12,
-  notes: '主线：一个小团队用 AI 做出能上线的产品——应用、智能体、游戏是同一套本事。\n左卡两个标签：① 元器件选型与替代料助手，点「打开演示」在新标签打开 demo.html（示例数据，断网可用）；② 我自己用的工作台（kevin8634.github.io/neural-workbench，实时网页嵌在卡里，有访问验证：点右上「复制密码」再在工作台里粘贴即可，密码不在屏上显示；需联网）。\n右卡：AI 游戏开发三个作品，点下方标签切换——① AI 游戏开发实机画面；② 3D 建模：用文字生成 27 个 3D 模型、搭出能逛的云南秋天（Neural4D，1 分 43 秒）；③ 黑客松作品：铸造台，法杖从熔岩里烧铸成形（4 分 37 秒）。点画面或「全屏」带声音播放当前作品。\n底部：企业需要这种人做什么 + 去哪工作。提醒：讲工程方法，不要讲成「玩工具」。',
+  notes: '主线：一个小团队用 AI 做出能上线的产品——应用、智能体、游戏是同一套本事。\n左卡两个标签：① 元器件选型与替代料助手，点「打开演示」在新标签打开 demo.html（示例数据，断网可用）；② 我自己用的工作台（kevin8634.github.io/neural-workbench，卡里三张工作台截图自动轮播，点画面或「新窗口打开」进入实时网页，有访问验证：点右上「复制密码」再在工作台里粘贴即可，密码不在屏上显示；需联网）。\n右卡：AI 游戏开发三个作品，点下方标签切换——① AI 游戏开发实机画面；② 3D 建模：用文字生成 27 个 3D 模型、搭出能逛的云南秋天（Neural4D，1 分 43 秒）；③ 黑客松作品：铸造台，法杖从熔岩里烧铸成形（4 分 37 秒）。点画面或「全屏」带声音播放当前作品。\n底部：企业需要这种人做什么 + 去哪工作。提醒：讲工程方法，不要讲成「玩工具」。',
   build(ctx) {
     const chat = AGENT_CHAT.map((m, i) => `<div class="pa-msg ${m.who}" data-a style="--d:${(0.7 + i * 0.25).toFixed(2)}s">${esc(m.t)}</div>`).join('');
     const doCards = DO.map((x, i) => `<div class="pd-item" data-a style="--d:${(1.4 + i * 0.12).toFixed(2)}s"><b>${i + 1}</b><div><strong>${esc(x.k)}</strong><span>${esc(x.v)}</span></div></div>`).join('');
@@ -52,7 +53,7 @@ export const s05cd: Slide = {
               <div class="pa-side"><b>选型助手</b><span class="on">询盘解析</span><span>型号比对</span><span>回复草稿</span><span>转工程师</span></div>
               <div class="pa-chat">${chat}<div class="pa-note">提取参数 → 比对型号库 → 工程师确认后发送 · 示例数据，非真实厂商型号</div></div>
             </div>
-            <div class="wb-pane pa-pane" data-p="1"><div class="wb-hold">我的工作台 · 实时网页<small>有访问验证：点右上「复制密码」，在工作台里粘贴</small></div></div>
+            <div class="wb-pane pa-pane" data-p="1" role="button" tabindex="0" aria-label="新窗口打开工作台">${[1, 2, 3].map((n) => `<img class="wb-f${n === 1 ? ' on' : ''}" src="${asset(`img/wb${n}.webp`)}" alt="我自己用的 AI 工作台截图 ${n}" loading="lazy" width="1600" height="900">`).join('')}<span class="wb-dots">${[1, 2, 3].map((n) => `<i${n === 1 ? ' class="on"' : ''}></i>`).join('')}</span></div>
             </div>
             <div class="pg-tabs pa-tabs">
               <button class="pg-tab on" data-pa="0"><b>1</b>选型助手 · 智能体</button>
@@ -81,8 +82,8 @@ export const s05cd: Slide = {
     const open = $(root, '.pw-open') as HTMLAnchorElement;
     const paTitle = $(root, '.pa-title');
     const wb = $(root, '.wb-pane');
-    const loadWb = (): void => { if (!wb.querySelector('iframe')) wb.innerHTML = `<iframe src="${WORKBENCH}" title="我的工作台" loading="lazy" allow="fullscreen; clipboard-write"></iframe>`; };
-    wb.addEventListener('click', loadWb);
+    const openWb = (): void => { window.open(WORKBENCH, '_blank', 'noopener'); };
+    wb.addEventListener('click', openWb);
     const copyBtn = $(root, '.wb-copy') as HTMLButtonElement;
     copyBtn.addEventListener('click', () => {
       void copyText(wbKey()).then((ok) => {
@@ -95,7 +96,7 @@ export const s05cd: Slide = {
       $$(root, '.pa-tabs .pg-tab').forEach((x) => x.classList.toggle('on', x === t));
       $$(root, '.pa-pane').forEach((x) => x.classList.toggle('on', Number(x.dataset.p) === k));
       copyBtn.hidden = k !== 1;
-      if (k === 1) { loadWb(); paTitle.textContent = '我自己用的 AI 工作台'; open.href = WORKBENCH; open.textContent = '新窗口打开 ↗'; }
+      if (k === 1) { paTitle.textContent = '我自己用的 AI 工作台'; open.href = WORKBENCH; open.textContent = '新窗口打开 ↗'; }
       else { paTitle.textContent = '元器件选型与替代料助手'; open.href = asset('demo.html'); open.textContent = '打开演示 ↗'; }
     }));
     let cur = 0;
@@ -109,4 +110,14 @@ export const s05cd: Slide = {
     $(root, '.pg-screen').addEventListener('click', play);
     return root;
   },
+  enter(root) {
+    const imgs = $$(root, '.wb-f'), dots = $$(root, '.wb-dots i');
+    let i = 0;
+    wbTimers.every(3500, () => {
+      imgs[i]?.classList.remove('on'); dots[i]?.classList.remove('on');
+      i = (i + 1) % imgs.length;
+      imgs[i]?.classList.add('on'); dots[i]?.classList.add('on');
+    });
+  },
+  leave() { wbTimers.clear(); },
 };
