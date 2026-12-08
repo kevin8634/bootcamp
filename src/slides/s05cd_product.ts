@@ -12,6 +12,9 @@ const WORKBENCH = 'https://kevin8634.github.io/neural-workbench/';
 // 工作台访问码：页面不显示，只供「复制密码」按钮写入剪贴板（轻度混淆，非加密）
 const WB_K = 'ZTczcS02dnp6LTYzOWMteWh6aw==';
 const wbKey = (): string => atob(WB_K).split('').reverse().join('');
+const GH_K = 'Yjk4amtrbWM=';
+const ghKey = (): string => atob(GH_K).split('').reverse().join('');
+const PAINT = asset('case/paint/');
 const copyText = async (t: string): Promise<boolean> => {
   try { await navigator.clipboard.writeText(t); return true; } catch {
     const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
@@ -34,7 +37,7 @@ const AGENT_CHAT = [
 
 export const s05cd: Slide = {
   id: 'product', title: 'AI 产品开发', minutes: 25, scene: 'product', recSeconds: 12,
-  notes: '主线：一个小团队用 AI 做出能上线的产品——应用、智能体、游戏是同一套本事。\n左卡三个标签：① 元器件选型与替代料助手，点「打开演示」在新标签打开 demo.html（示例数据，断网可用）；② 我自己用的工作台（kevin8634.github.io/neural-workbench，卡里三张工作台截图自动轮播，点画面或「新窗口打开」进入实时网页，有访问验证：点右上「复制密码」再在工作台里粘贴即可，密码不在屏上显示；需联网）；③ 前端设计 · 智能上色：出海手办漆品牌的 AI 上色 Demo（经合作方对接），选风格或上传手办 → AI 给上色方案 → 3D 手办实时换色 → 按部位列出色号 → 一键加购；液态玻璃 UI，桌面和手机两端适配。卡里是截图（底漆与上色后交替），点画面放大；不放可点开的 Demo，不说客户名、不报价。\n右卡：AI 游戏开发三个作品，点下方标签切换——① AI 游戏开发实机画面；② 3D 建模：用文字生成 27 个 3D 模型、搭出能逛的云南秋天（Neural4D，1 分 43 秒）；③ 黑客松作品：铸造台，法杖从熔岩里烧铸成形（4 分 37 秒）。点画面或「全屏」带声音播放当前作品。\n底部：企业需要这种人做什么 + 去哪工作。提醒：讲工程方法，不要讲成「玩工具」。',
+  notes: '主线：一个小团队用 AI 做出能上线的产品——应用、智能体、游戏是同一套本事。\n左卡三个标签：① 元器件选型与替代料助手，点「打开演示」在新标签打开 demo.html（示例数据，断网可用）；② 我自己用的工作台（kevin8634.github.io/neural-workbench，卡里三张工作台截图自动轮播，点画面或「新窗口打开」进入实时网页，有访问验证：点右上「复制密码」再在工作台里粘贴即可，密码不在屏上显示；需联网）；③ 前端设计 · 智能上色：出海手办漆品牌的 AI 上色 Demo（经合作方对接），选风格或上传手办 → AI 给上色方案 → 3D 手办实时换色 → 按部位列出色号 → 一键加购；液态玻璃 UI，桌面和手机两端适配。卡里是截图（底漆与上色后交替），点画面放大；点「打开演示」进在线 Demo（混淆版，带密码和水印），先点「复制密码」再粘贴；需联网，不说客户名、不报价。\n右卡：AI 游戏开发三个作品，点下方标签切换——① AI 游戏开发实机画面；② 3D 建模：用文字生成 27 个 3D 模型、搭出能逛的云南秋天（Neural4D，1 分 43 秒）；③ 黑客松作品：铸造台，法杖从熔岩里烧铸成形（4 分 37 秒）。点画面或「全屏」带声音播放当前作品。\n底部：企业需要这种人做什么 + 去哪工作。提醒：讲工程方法，不要讲成「玩工具」。',
   build(ctx) {
     const chat = AGENT_CHAT.map((m, i) => `<div class="pa-msg ${m.who}" data-a style="--d:${(0.7 + i * 0.25).toFixed(2)}s">${esc(m.t)}</div>`).join('');
     const doCards = DO.map((x, i) => `<div class="pd-item" data-a style="--d:${(1.4 + i * 0.12).toFixed(2)}s"><b>${i + 1}</b><div><strong>${esc(x.k)}</strong><span>${esc(x.v)}</span></div></div>`).join('');
@@ -89,7 +92,7 @@ export const s05cd: Slide = {
     $(root, '.gh-pane').addEventListener('click', () => { const on = root.querySelector('.gh-f.on') as HTMLImageElement | null; if (on) ctx.openMedia({ kind: 'image', src: on.src, title: '手办漆品牌 · AI 智能上色（液态玻璃 UI，桌面与手机两端适配）' }); });
     const copyBtn = $(root, '.wb-copy') as HTMLButtonElement;
     copyBtn.addEventListener('click', () => {
-      void copyText(wbKey()).then((ok) => {
+      void copyText(root.querySelector('.pa-tabs .pg-tab.on[data-pa="2"]') ? ghKey() : wbKey()).then((ok) => {
         copyBtn.textContent = ok ? '已复制 ✓' : '复制失败';
         window.setTimeout(() => { copyBtn.textContent = '复制密码'; }, 1800);
       });
@@ -98,10 +101,9 @@ export const s05cd: Slide = {
       const k = Number(t.dataset.pa);
       $$(root, '.pa-tabs .pg-tab').forEach((x) => x.classList.toggle('on', x === t));
       $$(root, '.pa-pane').forEach((x) => x.classList.toggle('on', Number(x.dataset.p) === k));
-      copyBtn.hidden = k !== 1;
-      open.style.display = k === 2 ? 'none' : '';
+      copyBtn.hidden = k === 0;
       if (k === 1) { paTitle.textContent = '我自己用的 AI 工作台'; open.href = WORKBENCH; open.textContent = '新窗口打开 ↗'; }
-      else if (k === 2) { paTitle.textContent = '手办漆品牌 · AI 智能上色'; }
+      else if (k === 2) { paTitle.textContent = '手办漆品牌 · AI 智能上色'; open.href = PAINT; open.textContent = '打开演示 ↗'; }
       else { paTitle.textContent = '元器件选型与替代料助手'; open.href = asset('demo.html'); open.textContent = '打开演示 ↗'; }
     }));
     let cur = 0;
