@@ -63,3 +63,8 @@ body {
 .modal-cap a { color: var(--cyan); margin-left: 12px; }
 .modal-cap .off { color: var(--gold); font-size: 14px; }
 .modal-x { position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--glass-line); background: rgba(12, 26, 56, 0.8); color: var(--ink); font-size: 18px; cursor: pointer; }
+.bgm-ctl{position:fixed;right:18px;bottom:18px;z-index:900;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:rgba(6,12,28,.62);border:1px solid rgba(110,200,255,.28);backdrop-filter:blur(10px);opacity:.55;transition:opacity .2s}
+.bgm-ctl:hover,.bgm-ctl:focus-within{opacity:1}
+.bgm-btn{width:30px;height:30px;border-radius:50%;border:1px solid rgba(110,200,255,.45);background:transparent;color:#6EC8FF;font-size:15px;cursor:pointer}
+.bgm-btn.on{background:#6EC8FF;color:#060C1C}
+.bgm-vol{width:90px;accent-color:#FFC72C}
