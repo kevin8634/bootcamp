@@ -1,5 +1,6 @@
 import type { Slide } from '../deck/types';
 import { s00 } from './s00_intro';
+import { s00b } from './s00b_me';
 import { s01b } from './s01b_value';
 import { s01 } from './s01_wall';
 import { s01c } from './s01c_loop';
@@ -24,7 +25,7 @@ import { s11 } from './s11_egg';
 // 键 = 文件前缀，讲者备注（data/notes.ts、event/speaker_notes.json）按这个键对应
 const ORDER: [string, Slide][] = [
   // v0.4.7（2026-12-09）：企业内容前置 + 穿插——FDE、闭环、四件事移到茶歇前；诊断、登记在产品开发之后
-  ['s00', s00], ['s01b', s01b], ['s01', s01],
+  ['s00', s00], ['s00b', s00b], ['s01b', s01b], ['s01', s01],
   ['s07', s07], ['s01c', s01c], ['s01e', s01e],
   ['s02', s02], ['s03', s03], ['s04', s04], ['s04b', s04b],
   ['s05cd', s05cd], ['s01d', s01d], ['s08b', s08b],

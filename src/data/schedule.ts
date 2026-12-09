@@ -4,7 +4,7 @@ export interface Block { t: string; k: string; slides?: string[]; end?: string; 
 export const SCHEDULE: Block[] = [
   { t: '13:30', k: '签到' },
   { t: '14:00–14:10', k: '会长致辞' },
-  { t: '14:10–14:30', k: '开场 · AI 能给企业带来什么', slides: ['s00', 's01b'], end: '14:30', who: '企业' },
+  { t: '14:10–14:30', k: '开场 · AI 能给企业带来什么', slides: ['s00', 's00b', 's01b'], end: '14:30', who: '企业' },
   { t: '14:30–14:42', k: '我们用 AI 真做出来的', slides: ['s01'], end: '14:42', who: '全场' },
   { t: '14:42–14:58', k: 'FDE · 闭环 · 先做的四件事', slides: ['s07', 's01c', 's01e'], end: '14:58', who: '企业' },
   { t: '14:58–15:06', k: '人才缺口', slides: ['s02'], end: '15:06', who: '过渡' },
