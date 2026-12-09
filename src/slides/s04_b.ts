@@ -10,6 +10,7 @@ const CLIPS: Clip[] = [
   { title: 'AI MV 连播', src: 'media/mv.mp4', poster: 'media/mv.jpg' },
   { title: 'AI 电影级短片', src: 'media/aifilm.mp4', poster: 'media/aifilm.jpg' },
   { title: '《暗夜入侵》白模预演→成片', src: 'media/night.mp4', poster: 'media/night.jpg', contain: true },
+  { title: 'AI 高燃打斗戏 · Agent 工作流', src: 'media/fight.mp4', poster: 'media/fight.jpg' },
 ];
 const timers = new Timers();
 
