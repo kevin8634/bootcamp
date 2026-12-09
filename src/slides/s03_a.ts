@@ -34,7 +34,7 @@ export const s03: Slide = {
           <p class="live" data-a style="--d:1s">${d.live}</p>
         </div>
       </div>`);
-    root.querySelector('.a-teacher')?.addEventListener('click', () => ctx.openMedia({ kind: 'image', src: asset('img/xy_poster.webp'), title: '方向 A 正式课 · ComfyUI 电商实战工作流课程 · 主讲 夏影', vertical: true }));
+    root.querySelector('.a-teacher')?.addEventListener('click', () => ctx.openMedia({ kind: 'image', src: asset('img/xy_poster.webp'), title: '方向 A 正式课 · ComfyUI 电商实战工作流课程 · 主讲 夏影' }));
     root.querySelector('.a-screen')?.addEventListener('click', () => ctx.openMedia({ kind: 'video', src: asset('media/aigc.mp4'), poster: asset('media/aigc.jpg'), title: '方向 A · AIGC 视觉作品（ComfyUI 工作流、纹样设计、商业视觉）' }));
     return root;
   },

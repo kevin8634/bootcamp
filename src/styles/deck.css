@@ -68,3 +68,7 @@ body {
 .bgm-btn{width:30px;height:30px;border-radius:50%;border:1px solid rgba(110,200,255,.45);background:transparent;color:#6EC8FF;font-size:15px;cursor:pointer}
 .bgm-btn.on{background:#6EC8FF;color:#060C1C}
 .bgm-vol{width:90px;accent-color:#FFC72C}
+/* v0.5.4 图片弹窗按原图比例放大（讲师海报等） */
+.modal-box.image { width: auto; height: auto; aspect-ratio: auto; background: transparent; border-radius: 16px; box-shadow: 0 0 0 2px #FFC72C, 0 0 60px rgba(255, 199, 44, 0.35), 0 30px 80px rgba(0, 0, 0, 0.6); }
+.modal-box.image img { width: auto; height: auto; max-width: 94vw; max-height: 88vh; display: block; object-fit: contain; background: transparent; }
+.modal-box.image + .modal-cap, .modal-cap { font-weight: 600; }
