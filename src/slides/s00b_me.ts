@@ -1,5 +1,5 @@
 import type { Slide } from '../deck/types';
-import { esc, frag } from '../lib/util';
+import { asset, esc, frag } from '../lib/util';
 
 // 2026-12-09 王磊提供：主讲人自我介绍（开场后、PART 1 前，约 2 分钟）
 const ITEMS: [string, string, string][] = [
@@ -27,6 +27,7 @@ export const s00b: Slide = {
           <p class="me-quote" data-a style="--d:.35s">从企业 IT 走到 AI 落地：<br>我知道企业卡在哪，也知道 AI 现在能做到哪。</p>
           <ul class="me-list">${rows}</ul>
         </div>
+        <figure class="me-photo" data-a style="--d:.3s"><img src="${asset('img/wl_photo.webp')}" alt="主讲人王磊" width="448" height="1170" decoding="async"></figure>
       </div>`);
     return root;
   },

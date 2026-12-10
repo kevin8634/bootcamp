@@ -16,7 +16,7 @@ const timers = new Timers();
 
 export const s04: Slide = {
   id: 'dirB', title: '方向 B · AI 视频、短视频与数字人', minutes: 20, scene: 'B', recSeconds: 10,
-  notes: '鼠标停在下方胶片上，大屏就切到那支片子（静音）。点大屏可全屏带声音播放。\n现场拆解：起士妙动宣传片从一句创意到成片的五步。\n提醒：AI 漫剧低端承制在打价格战，有价值的是导演 / 分镜 / 叙事能力和企业营销视频。不要说「零基础接单月入过万」。',
+  notes: '鼠标停在下方胶片上，大屏就切到那支片子（静音）。点大屏可全屏带声音播放。\n现场拆解：起士妙动宣传片从一句创意到成片的五步。\n提醒：AI 漫剧低端承制在打价格战，有价值的是导演 / 分镜 / 叙事能力和企业营销视频。不要说「零基础接单月入过万」。\n左下角是正式课讲师梁斌老师（Abin，AIGC 短剧全流程导演，深耕短剧与影视制作 6 年，操盘 100+ 部海内外短剧），点开看介绍。正式课：初级线下 2 天 10 节（镜头语言与光影、多工具出图、角色一致、分镜关键帧、运镜与首尾帧、配音口型与剪辑、对话戏，带走 1 部完整短片）；高级 2 周内线下 4 天 16 节（导演思维与电影美学、三维白模预演与控机、人物站位调度、微表情与大场面控片、精剪修补、调色混音、1v1 逐帧审片，打磨 1 部代表作）。公开课不讲价格。',
   build(ctx) {
     const cells = [...CLIPS, ...CLIPS].map((c, i) => `
       <div class="fcell" data-i="${i % CLIPS.length}"><img src="${asset(c.poster)}" alt="${esc(c.title)}" loading="lazy" width="320" height="180"><span>${esc(c.title)}</span></div>`).join('');
@@ -28,7 +28,13 @@ export const s04: Slide = {
             <video class="mon-v" data-auto muted loop playsinline preload="none" src="${asset(CLIPS[0]!.src)}" poster="${asset(CLIPS[0]!.poster)}"></video>
             <div class="mon-cap"><i>●</i> <span>${esc(CLIPS[0]!.title)}</span><b>点击全屏播放（有声）</b></div>
           </div>
-          <p class="live" data-a style="--d:1s">${d.live}</p>
+          <button type="button" class="a-teacher b-teacher" data-a style="--d:1.2s" aria-label="查看梁斌老师介绍">
+            <img src="${asset('img/lb_avatar.webp')}" alt="梁斌老师" width="240" height="240">
+            <div class="at-body">
+              <div class="at-name"><span>正式课讲师</span><b>梁斌</b><em>Abin · AIGC 短剧全流程导演 · 6 年 · 操盘 100+ 部海内外短剧</em></div>
+              <div class="at-course"><span><b>初级</b>线下 2 天 10 节，带走 1 部短片</span><span><b>高级</b>线下 4 天 16 节，打磨 1 部代表作</span></div>
+            </div>
+          </button>
         </div>
         <div class="filmstrip" data-a style="--d:.7s"><div class="ftrack">${cells}</div></div>
       </div>`);

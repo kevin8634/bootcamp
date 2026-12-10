@@ -7,30 +7,32 @@ import { dirText, src } from './common';
 const d = dirById('D'); // v0.3.1：FDE 为方向 D（原 E）
 const INPUTS = ['产品手册', '客服记录', '合同', '报价单', '会议纪要', '销售表格', '制度文件', '员工 FAQ'];
 const OUTPUTS = ['7×24 客服回复', '自动周报', '营销图文', '知识库问答', '培训讲解视频', '数据看板'];
-const STEPS = [['需求诊断', '挑最费人力的流程'], ['1 个月试点', '做出能用的工具'], ['培训上手', '员工自己会用、会改'], ['复盘推广', '对比数据再推广']];
+// v0.6.0：原四步（诊断→试点→培训→推广）与 s01c 五步口径重复，改为「真正有效的 FDE 留下两样东西」
+const DELIV = [['一个算得出来的业务结果', '例：替代料询问，响应从几小时到几分钟'], ['一套员工自己能维护的新工作方式', '包括人审关口和 SOP，不依赖外部顾问']];
 const timers = new Timers();
 
 interface Mote { born: number; label: string; y0: number; lane: number; kind: 'in' | 'out' }
 
 export const s07: Slide = {
-  id: 'dirE', title: 'FDE · 企业 AI 实施顾问', minutes: 7, scene: 'E', recSeconds: 10,
-  notes: 'FDE = 前线部署工程师：进企业现场，把业务需求做成能用的 AI。\n左下小屏是第 2 页那支「FDE 企业 AI 驻场服务」视频（静音循环），点开全屏带声音。\n中间的「文档球」：左边企业的零散资料（青色）被吸进去，右边吐出成品（金色）。\n下方是起士妙动企业 AI 赋能方案的四步：诊断 → 试点 → 培训 → 推广。不做大而全的转型，先挑一个流程，做 1 个月试点。\n数据：零售企业最想先用 AI 做营销内容、知识库、智能客服。\n提醒：要讲清风险——尾款难收、不要变成「AI 总裁班」式空讲。',
+  id: 'dirE', title: 'FDE · 企业 AI 实施顾问', minutes: 5, scene: 'E', recSeconds: 10,
+  notes: '金句：FAE 帮你把芯片用进产品，FDE 帮你把 AI 用进业务（台系电子厂人人熟悉 FAE）。\nFDE = 前线部署工程师：懂业务、能动手、推落地；对业务指标负责，不只对系统上线负责。\n底部两样交付：一个算得出来的业务结果 + 一套员工自己能维护的新工作方式——顾问走了，效果还在。\n左下小屏是第 2 页那支「FDE 企业 AI 驻场服务」视频（静音循环），点开全屏带声音。\n中间的「文档球」：左边企业的零散资料（青色）被吸进去，右边吐出成品（金色）。\n数据：零售企业最想先用 AI 做营销内容、知识库、智能客服。\n提醒：要讲清风险——尾款难收、不要变成「AI 总裁班」式空讲。',
   build(ctx) {
-    const steps = STEPS.map((s, i) => `<div class="estep" data-a style="--d:${(0.9 + i * 0.15).toFixed(2)}s"><b>${i + 1}</b><div><strong>${esc(s[0] ?? '')}</strong><span>${esc(s[1] ?? '')}</span></div></div>`).join('');
+    const deliv = DELIV.map((s, i) => `<div class="edel" data-a style="--d:${(0.9 + i * 0.18).toFixed(2)}s"><b>${i + 1}</b><strong>${esc(s[0] ?? '')}</strong><span>${esc(s[1] ?? '')}</span></div>`).join('');
     const root = frag(`
       <div class="dir split">
         ${dirText(d, {
-          eyebrow: 'PART 2 · 给企业 · 方向 D · FDE · 7 分钟', tagLabel: '方向 D · FDE', name: '企业 AI 实施顾问',
-          lines: ['进场看业务，把需求「翻译」成能用的 AI 工具。', '先挑一个流程做试点，再带员工上手、持续运维。'],
+          eyebrow: 'PART 2 · 给企业 · 方向 D · FDE · 5 分钟', tagLabel: '方向 D · FDE', name: '企业 AI 实施顾问',
+          lines: ['FAE + 项目经理 + 产品经理，三合一。', '对业务指标负责，不只对系统上线负责。'],
           jobs: 'AI 实施顾问（FDE） · AI 训练师 · 内部 AI 负责人',
         })}
         <div class="dir-vis">
+          <p class="fae-line" data-a style="--d:.25s"><em>FAE</em> 帮你把芯片用进产品，<em>FDE</em> 帮你把 AI 用进业务。</p>
           <div class="orb" data-a style="--d:.3s">
             <img src="${asset('img/e_office.webp')}" alt="" width="1920" height="1071">
             <canvas width="1560" height="840"></canvas>
             <span class="orb-l">企业的零散资料</span><span class="orb-r">交付的成品</span>
           </div>
-          <div class="esteps">${steps}</div>
+          <div class="edeliv">${deliv}<p class="edel-k" data-a style="--d:1.3s">真正有效的 FDE 留下这两样：顾问走了，效果还在。</p></div>
           <p class="efact" data-a style="--d:1.5s">${esc(ENTERPRISE_FACT.text)}${src(ENTERPRISE_FACT.src)}</p>
         </div>
         <button class="a-screen e-screen" data-a style="--d:1.2s" aria-label="全屏播放 FDE 企业 AI 驻场服务介绍"><video data-auto src="${asset('media/fde.mp4')}" poster="${asset('media/fde.jpg')}" muted loop playsinline preload="none"></video><span>FDE 企业 AI 驻场服务 · 点开全屏（有声）</span></button>

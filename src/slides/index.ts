@@ -12,6 +12,7 @@ import { s04 } from './s04_b';
 import { s04b } from './s04b_tea';
 import { s05cd } from './s05cd_product';
 import { s07 } from './s07_e';
+import { s07b } from './s07b_case';
 import { s08 } from './s08_paths';
 import { s08b } from './s08b_need';
 import { s08c } from './s08c_core';
@@ -26,7 +27,7 @@ import { s11 } from './s11_egg';
 const ORDER: [string, Slide][] = [
   // v0.4.7（2026-12-09）：企业内容前置 + 穿插——FDE、闭环、四件事移到茶歇前；诊断、登记在产品开发之后
   ['s00', s00], ['s00b', s00b], ['s01b', s01b], ['s01', s01],
-  ['s07', s07], ['s01c', s01c], ['s01e', s01e],
+  ['s07', s07], ['s07b', s07b], ['s01c', s01c], ['s01e', s01e],
   ['s02', s02], ['s03', s03], ['s04', s04], ['s04b', s04b],
   ['s05cd', s05cd], ['s01d', s01d], ['s08b', s08b],
   ['s08', s08], ['s08c', s08c], ['s09', s09], ['s10', s10], ['s11', s11],
