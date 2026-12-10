@@ -5,14 +5,13 @@ import { asset, esc, frag } from '../lib/util';
 const ITEMS: [string, string, string][] = [
   ['11 年', 'Bestseller 福建省 IT 经理', '在一线服装零售企业做了 11 年的信息化，懂门店、懂系统，也懂老板要什么'],
   ['PMP', '项目管理专业人士认证', '做 AI 项目也一样：先定范围、排期和验收标准，再动手'],
-  ['Yale', '《金融市场》课程证书', '耶鲁大学授权、Coursera 开设，Robert J. Shiller 授课，2026-08-22 完成'],
   ['2026-10', '开始 Vibe Coding', '用自然语言让 AI 写代码，今天屏上的这套课件也是这样做出来的'],
   ['第 55 名', 'Aholo 全球黑客松', '全球参赛作品中排名第 55'],
 ];
 
 export const s00b: Slide = {
   id: 'me', title: '主讲人 · 王磊', minutes: 2, scene: 'value', recSeconds: 8,
-  notes: '30 秒讲来历：11 年零售企业 IT，PMP；今年 10 月开始 Vibe Coding，参加 Aholo 全球黑客松拿到第 55 名。\n重点一句：我不是 AI 圈的人，是从企业里走出来的——所以今天讲的都是企业能落地的事。\n证书不上屏，只口头带过；不展开金融课内容。',
+  notes: '30 秒讲来历：11 年零售企业 IT，PMP；今年 10 月开始 Vibe Coding，参加 Aholo 全球黑客松拿到第 55 名。\n重点一句：我不是 AI 圈的人，是从企业里走出来的——所以今天讲的都是企业能落地的事。',
   build() {
     const rows = ITEMS.map(([k, t, d], i) => `
       <li class="me-row" data-a style="--d:${(0.45 + i * 0.16).toFixed(2)}s">
