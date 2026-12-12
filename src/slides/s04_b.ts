@@ -38,6 +38,7 @@ export const s04: Slide = {
         </div>
         <div class="filmstrip" data-a style="--d:.7s"><div class="ftrack">${cells}</div></div>
       </div>`);
+    root.querySelector('.b-teacher')?.addEventListener('click', () => ctx.openMedia({ kind: 'image', src: asset('img/lb_poster.webp'), title: '方向 B 正式课讲师 · 梁斌 Abin · AIGC 短剧全流程导演' }));
     const mon = $(root, '.monitor');
     mon.addEventListener('click', () => {
       const i = Number(mon.dataset.i ?? 0); const c = CLIPS[i]; if (!c) return;
