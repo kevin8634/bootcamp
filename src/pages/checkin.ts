@@ -20,7 +20,6 @@ function form(): void {
     <label class="fl">手机号 *<input name="phone" required inputmode="tel" maxlength="20" autocomplete="tel" placeholder="大陆或台湾手机号均可"></label>
     <p class="hint left err" hidden></p>
     <button class="submit" type="submit">签到</button>
-    <p class="hint" style="margin-top:28px;opacity:.5"><a href="?admin" style="color:inherit">主办方导出</a></p>
   </form></main>`;
   const f = app.querySelector('form') as HTMLFormElement;
   const btn = f.querySelector('.submit') as HTMLButtonElement;
@@ -60,7 +59,7 @@ function done(name: string, no: number): void {
   <main class="vm"><div class="done" style="--c:#6EC8FF">
     <div class="stk"><img src="${mascots}" alt="起士妙动" width="440" height="305"><span class="bub">签到成功！</span><i>🧀</i><i>✨</i><i>🧀</i></div>
     <h1>签到成功</h1><p>${esc(name)}，你是今天第 <b style="color:#FFC72C">${no || '—'}</b> 位到场。</p>
-    <p class="hint">自动剪辑工具的序列号会发到你登记的手机号，请留意。</p></div></main>`;
+    <p class="hint">自动剪辑工具序列号的领取方式，稍后会在微信群里发送，请留意。</p></div></main>`;
 }
 
 function admin(): void {

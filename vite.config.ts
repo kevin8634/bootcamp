@@ -21,6 +21,7 @@ export default defineConfig(({ mode }) => {
           demo: r('./demo.html'),
           openfilm: r('./openfilm.html'),
           checkin: r('./checkin.html'),
+          screen: r('./screen.html'),
         },
       },
     },

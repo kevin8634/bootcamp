@@ -34,3 +34,17 @@ export async function countCheckins(): Promise<number> {
   const { data } = await sb.rpc('checkins_count', { s: CHECKIN_SESSION });
   return typeof data === 'number' ? data : 0;
 }
+
+export interface Board { count: number; recent: { n: string; t: string }[]; buckets: { m: string; c: number }[] }
+
+/** 大屏数据：人数、最近 8 位（脱敏）、每 10 分钟到场数 */
+export async function checkinBoard(): Promise<Board> {
+  const sb = await client();
+  const { data, error } = await sb.rpc('checkins_board', { s: CHECKIN_SESSION });
+  if (error) throw new Error(error.message);
+  const d = (data ?? {}) as Partial<Board>;
+  return { count: Number(d.count ?? 0), recent: d.recent ?? [], buckets: d.buckets ?? [] };
+}
+
+/** 签到页地址（与当前站点同源） */
+export const checkinUrl = (): string => `${location.origin}${import.meta.env.BASE_URL}checkin.html${CHECKIN_SESSION !== 'lesson1' ? `?session=${CHECKIN_SESSION}` : ''}`;

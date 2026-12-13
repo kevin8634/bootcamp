@@ -777,3 +777,14 @@
 .amap .am-head .lead{font-size:25px}
 .amap .am-caps span{font-size:19px;padding:6px 13px}.amap .am-caps{gap:10px}
 /* v0.6.5 去掉金融课证书后，末行通栏 */.me-row:last-child{grid-column:1/-1}
+/* v0.7.1 片头签到二维码 */
+.intro-ck { position: absolute; left: 70px; bottom: 50px; display: flex; gap: 18px; align-items: center; padding: 14px 20px 14px 14px; border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-line); opacity: 0; }
+.intro-ck canvas { width: 150px !important; height: 150px !important; border-radius: 10px; background: #fff; }
+.intro-ck strong { display: block; font-size: 28px; color: var(--gold); }
+.intro-ck span { display: block; font-size: 17px; color: var(--mute); margin-top: 4px; }
+.intro-ck em { display: block; font-style: normal; font-size: 18px; margin-top: 10px; }
+.intro-ck em b { color: var(--cyan); font-size: 24px; }
+.active .intro-ck { animation: rise 1s ease 6.2s both; }
+.preview .intro-ck { animation: none !important; opacity: 1; }
+.intro-ck-ex { position: absolute; right: 12px; bottom: 8px; font-size: 13px; color: var(--mute2); text-decoration: none; opacity: .55; }
+.intro-ck-ex:hover { opacity: 1; color: var(--cyan); }

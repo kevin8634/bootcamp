@@ -39,3 +39,19 @@ grant execute on function public.checkins_export(text, text) to anon;
 create or replace function public.checkins_count(s text default 'lesson1') returns bigint
 language sql security definer set search_path = public as $$ select count(*) from public.checkins where session = s $$;
 grant execute on function public.checkins_count(text) to anon;
+
+-- 签到大屏（2026-12-14 新增）：人数 + 最近 8 位（姓名脱敏，不含手机号）+ 每 10 分钟到场数
+create or replace function public.checkins_board(s text default 'lesson1') returns json
+language sql security definer set search_path = public as $$
+  select json_build_object(
+    'count', (select count(*) from public.checkins where session = s),
+    'recent', coalesce((select json_agg(r) from (
+        select left(name, 1) || repeat('*', least(greatest(char_length(name) - 1, 1), 3)) as n, to_char(created_at at time zone 'Asia/Shanghai', 'HH24:MI') as t
+        from public.checkins where session = s order by id desc limit 8) r), '[]'::json),
+    'buckets', coalesce((select json_agg(b order by b.m) from (
+        select to_char(date_trunc('hour', created_at at time zone 'Asia/Shanghai')
+                 + floor(extract(minute from created_at at time zone 'Asia/Shanghai') / 10) * interval '10 min', 'HH24:MI') as m,
+               count(*) as c
+        from public.checkins where session = s group by 1) b), '[]'::json)
+  ) $$;
+grant execute on function public.checkins_board(text) to anon;
