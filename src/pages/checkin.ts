@@ -8,8 +8,8 @@ import mascots from '../assets/img/logo_mascots.png';
 const app = document.getElementById('app') as HTMLElement;
 const KEY = 'bootcamp-checkin-v1';
 const head = (sub: string): string => `<header class="vh"><span>${esc(CAMP_NAME)}</span><small>${sub}</small></header>`;
-const normPhone = (s: string): string => s.replace(/[\s\-()]/g, '');
-const PHONE_RE = /^\+?[0-9]{8,15}$/;
+const normPhone = (s: string): string => s.replace(/[\s\-()]/g, '').replace(/^(\+?86)(?=1\d{10}$)/, '');
+const PHONE_RE = /^1[3-9]\d{9}$/;
 
 function form(): void {
   app.innerHTML = `${head('第一期公开课 · 2026-12-19 开场签到')}
@@ -17,7 +17,7 @@ function form(): void {
     <h1 class="qt">欢迎来到现场，先签个到</h1>
     <p class="hint left">签到后可领取「AI 自动剪辑工具」序列号。手机号只用于发放序列号，仅主办方可见。</p>
     <label class="fl">姓名 *<input name="name" required maxlength="40" autocomplete="name"></label>
-    <label class="fl">手机号 *<input name="phone" required inputmode="tel" maxlength="20" autocomplete="tel" placeholder="大陆或台湾手机号均可"></label>
+    <label class="fl">手机号 *<input name="phone" required inputmode="numeric" maxlength="17" autocomplete="tel" placeholder="请输入 11 位大陆手机号"></label>
     <p class="hint left err" hidden></p>
     <button class="submit" type="submit">签到</button>
   </form></main>`;
@@ -32,7 +32,7 @@ function form(): void {
     const name = String(fd.get('name') ?? '').trim();
     const phone = normPhone(String(fd.get('phone') ?? ''));
     if (!name) return showErr('请填写姓名');
-    if (!PHONE_RE.test(phone)) return showErr('手机号格式不对，请检查');
+    if (!PHONE_RE.test(phone)) return showErr('请填写 11 位大陆手机号');
     btn.disabled = true; btn.textContent = '签到中…';
     try {
       const no = await checkin(name, phone);

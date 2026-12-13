@@ -24,14 +24,18 @@ begin
 end $$;
 grant execute on function public.checkin(text, text, text) to anon;
 
--- 导出：口令正确才返回全部记录（口令只存哈希）
+-- 导出：口令正确才返回全部记录（口令只存哈希）；时间输出 ISO 8601 北京时间，便于导入
+drop function if exists public.checkins_export(text, text);
 create or replace function public.checkins_export(pass text, s text default 'lesson1')
-returns setof public.checkins language plpgsql security definer set search_path = public, extensions as $$
+returns table(id bigint, name text, phone text, session text, created_at text)
+language plpgsql security definer set search_path = public, extensions as $$
 begin
   if encode(extensions.digest(pass, 'sha256'), 'hex') <> 'd1c76a601e1238d57fb6fb7799e56a65694d1c9f2ed73a4a607447b68795d810' then
     raise exception 'bad pass';
   end if;
-  return query select * from public.checkins where session = s order by id;
+  return query select c.id, c.name, c.phone, c.session,
+    to_char(c.created_at at time zone 'Asia/Shanghai', 'YYYY-MM-DD"T"HH24:MI:SS"+08:00"')
+    from public.checkins c where c.session = s order by c.id;
 end $$;
 grant execute on function public.checkins_export(text, text) to anon;
 
