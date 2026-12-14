@@ -46,7 +46,7 @@ function done(name: string, no: number): void {
   app.innerHTML = `${head('开场签到')}
   <style>
     .stk{position:relative;width:min(78vw,300px);margin:8px auto 4px}
-    .stk img{width:100%;display:block;transform-origin:50% 90%;animation:hop 1.1s cubic-bezier(.3,1.6,.5,1) both,wob 2.4s ease-in-out 1.1s infinite}
+    .stk img{width:100%;height:auto;aspect-ratio:440/305;object-fit:contain;display:block;transform-origin:50% 90%;animation:hop 1.1s cubic-bezier(.3,1.6,.5,1) both,wob 2.4s ease-in-out 1.1s infinite}
     .stk .bub{position:absolute;right:-6px;top:-14px;background:#FFC72C;color:#060C1C;font-weight:800;font-size:18px;padding:6px 12px;border-radius:16px 16px 16px 4px;transform:rotate(8deg);animation:pop .5s .6s cubic-bezier(.3,1.8,.5,1) both}
     .stk i{position:absolute;font-style:normal;font-size:22px;opacity:0;animation:fly 1.6s ease-out infinite}
     .stk i:nth-of-type(1){left:6%;top:30%;animation-delay:.9s}.stk i:nth-of-type(2){left:46%;top:-4%;animation-delay:1.3s}.stk i:nth-of-type(3){right:4%;top:40%;animation-delay:1.7s}

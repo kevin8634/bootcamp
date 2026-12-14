@@ -23,7 +23,7 @@ export const s00: Slide = {
         <div class="intro-agenda">${AGENDA.map((a, i) => `<span>${esc(a)}</span>${i < AGENDA.length - 1 ? '<i>→</i>' : ''}`).join('')}</div>
       </div>
       <div class="intro-brand"><img src="${asset('img/logo.png')}" alt="起士妙动 CHEESE MOVE" width="120" height="109"><span>出品 · 起士妙动 CHEESE MOVE</span></div>
-      <div class="intro-ck"><canvas width="300" height="300"></canvas><div><strong>扫码签到</strong><span>领取 AI 自动剪辑工具序列号</span><em>已签到 <b>0</b> 人</em></div><a class="intro-ck-ex" href="${BASE}checkin.html?admin" target="_blank" rel="noopener">主办方导出</a></div>
+      <div class="intro-ck"><canvas width="300" height="300"></canvas><div><strong>扫码签到</strong><span>领取 AI 自动剪辑工具序列号</span><em>已签到 <b>0</b> 人</em></div><div class="intro-ck-ex"><a class="scr" href="${BASE}screen.html" target="_blank" rel="noopener">签到大屏 ↗</a><i>·</i><a href="${BASE}checkin.html?admin" target="_blank" rel="noopener">主办方导出</a></div></div>
       <div class="intro-hint">按 → 开始</div>
     </div>`);
   },
