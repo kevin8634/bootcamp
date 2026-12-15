@@ -792,3 +792,30 @@
 .intro-ck-ex a.scr { color: var(--cyan); opacity: .85; }
 .intro-ck-ex a:hover { opacity: 1; color: var(--cyan); }
 .intro-ck { padding-bottom: 30px; }
+/* v0.7.5 企业 AI 转型与落地服务 */
+.svc{position:absolute;inset:0;padding:64px 80px 48px;display:flex;flex-direction:column}
+.svc .lead{margin-top:6px}
+.sv-flow{display:flex;align-items:stretch;gap:10px;margin-top:30px}
+.sv-step{flex:1;padding:20px 22px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-line)}
+.sv-n{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700;color:#fff}
+.sv-n b{width:42px;height:42px;border-radius:50%;background:var(--cyan);color:#060C1C;display:grid;place-items:center;font-size:19px;flex:none}
+.sv-step ul{margin:14px 0 0;padding-left:20px;font-size:19px;line-height:1.75;color:var(--mute)}
+.sv-ar{align-self:center;font-style:normal;font-size:44px;color:var(--cyan)}
+.sv-mid{margin:28px 0 16px;display:flex;align-items:center;gap:18px}
+.sv-mid::before,.sv-mid::after{content:'';flex:1;height:1px;background:var(--glass-line)}
+.sv-mid span{font-size:24px;font-weight:700;color:var(--gold);letter-spacing:2px}
+.sv-caps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sv-cap{padding:18px 22px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-line)}
+.sv-cap b{display:block;font-size:23px;color:#fff}.sv-cap span{display:block;margin-top:6px;font-size:17px;color:var(--mute)}
+.sv-foot{display:grid;grid-template-columns:1.25fr 1.25fr .9fr;gap:14px;margin-top:auto}
+.sv-way,.sv-val{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:16px 20px;border-radius:14px;font-size:17px;color:var(--mute)}
+.sv-way{background:rgba(110,200,255,.1);border:1px solid rgba(110,200,255,.35)}
+.sv-way i{font-style:normal;opacity:.4}
+.sv-val{background:rgba(62,224,143,.08);border:1px solid rgba(62,224,143,.35)}
+.sv-way b,.sv-val b{font-size:20px;color:#fff;margin-right:8px}
+.sv-now{padding:14px 20px;border-radius:14px;border:1.5px solid var(--gold);background:rgba(255,199,44,.08);font-size:18px;font-weight:700;color:#fff}
+.sv-now small{display:block;font-size:14px;font-weight:400;color:var(--gold)}
+.sv-now em{font-style:normal;margin-left:8px;font-size:14px;padding:2px 10px;border-radius:999px;background:var(--gold);color:#060C1C}
+.svc{padding-bottom:110px}.sv-flow{margin-top:36px}.sv-step{padding:24px 24px}.sv-step ul{font-size:21px;line-height:1.85}
+.sv-mid{margin:40px 0 20px}.sv-cap{padding:24px 26px}.sv-cap b{font-size:25px}.sv-cap span{font-size:18px;margin-top:8px}
+.sv-foot{margin-top:40px;grid-template-columns:1.5fr 1.35fr .85fr}
