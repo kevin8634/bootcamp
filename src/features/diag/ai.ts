@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { diagnose, type Diagnosis } from './rules';
+import { diagnose, SCENES, GENERAL, type Diagnosis } from './rules';
 
 // v0.7.7（2026-12-16）：现场诊断接智谱 glm-4-flash。Key 存 Supabase Vault（zhipu_api_key），前端只调 rpc diag_ai，见 work/site/diag_ai.sql。
 // 失败 / 超时 / ?offline / 未配置 → 回退本机规则，现场不会卡住。
@@ -13,7 +13,7 @@ function client(): Promise<SupabaseClient> {
 }
 
 interface Item { ok: boolean; why: string }
-interface Ai { scene: string; sceneDesc: string; data: Item; rules: Item; human: Item; step: string; risk: string; metrics: string[] }
+interface Ai { id: string; scene: string; sceneDesc: string; data: Item; rules: Item; human: Item; step: string; risk: string; metrics: string[] }
 
 const s = (v: unknown, n: number): string => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 const item = (v: unknown): Item | null => {
@@ -29,7 +29,8 @@ function parse(r: unknown): Ai | null {
   const scene = s(o.scene, 20), step = s(o.step, 50);
   if (!scene || !step || !data || !rules || !human) return null;
   const metrics = Array.isArray(o.metrics) ? o.metrics.map((m) => s(m, 16)).filter(Boolean).slice(0, 3) : [];
-  return { scene, sceneDesc: s(o.sceneDesc, 60), data, rules, human, step, risk: s(o.risk, 40), metrics };
+  const id = s(o.id, 3).toUpperCase();
+  return { id, scene, sceneDesc: s(o.sceneDesc, 60), data, rules, human, step, risk: s(o.risk, 40), metrics };
 }
 
 export type DiagSource = 'ai' | 'local';
@@ -53,10 +54,10 @@ export async function diagnoseSmart(a1: string, a2: string, a3: string, ms = 200
     const ai = res.ok ? parse(res.result) : null;
     if (!ai) return fallback('AI 暂不可用，已改用本机规则');
     const [verdict, verdictNote] = verdictOf(ai.data.ok, ai.rules.ok, ai.human.ok);
-    const main = local.scenes[0];
-    // 本机规则认得的场景（P1–P4）沿用课上口径；认不出（G）才用 AI 归类
-    const scenes = main && main.id !== 'G' ? local.scenes : [{ ...(main ?? local.scenes[0]!), name: ai.scene, desc: ai.sceneDesc || main?.desc || '' }];
-    const metrics = main && main.id !== 'G' ? local.metrics : (ai.metrics.length === 3 ? ai.metrics : local.metrics);
+    // 场景由 AI 实时归类：P1–P4 用课上产品包口径，其余（G）用 AI 自拟的名称与指标
+    const pk = SCENES.find((x) => x.id === ai.id);
+    const scenes = pk ? [pk] : [{ ...GENERAL, name: ai.scene, desc: ai.sceneDesc || GENERAL.desc }];
+    const metrics = pk ? pk.metrics : (ai.metrics.length === 3 ? ai.metrics : GENERAL.metrics);
     return {
       scenes, verdict, verdictNote, step: ai.step, stepFromUser: false, metrics, src: 'ai', risk: ai.risk, note: '',
       fit: [['有资料可学', ai.data], ['规则清楚', ai.rules], ['有人把关', ai.human]].map(([k, v]) => ({ k: k as string, ok: (v as Item).ok, hit: (v as Item).why })),
