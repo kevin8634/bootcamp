@@ -1,4 +1,4 @@
-import{e as o}from"./util-DwV3IqmK.js";import{_ as v}from"./preload-helper-COPiQj6c.js";/* empty css             */import{C as x}from"./brand-XvQDr2mc.js";const y="https://xkayeggrbvcqysblvhps.supabase.co",w="sb_publishable_GYHFznYRM3q8ulOWzhk3Eg_t4_EjDzG",_=new URLSearchParams(location.search),c=_.get("session")||"lesson1",d=document.getElementById("app");d.style.maxWidth="1180px";const b=`<style>
+import{e as o}from"./util-eQGlpRP3.js";import{_ as v}from"./preload-helper-COPiQj6c.js";/* empty css             */import{C as x}from"./brand-XvQDr2mc.js";const y="https://xkayeggrbvcqysblvhps.supabase.co",w="sb_publishable_GYHFznYRM3q8ulOWzhk3Eg_t4_EjDzG",_=new URLSearchParams(location.search),c=_.get("session")||"lesson1",d=document.getElementById("app");d.style.maxWidth="1180px";const b=`<style>
 .ld-tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ld-tabs b{font-size:20px;margin-right:auto}
 .ld-btn{font:inherit;font-size:14px;font-weight:700;color:#0B1324;background:#FFC72C;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;text-decoration:none}
