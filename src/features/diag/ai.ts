@@ -42,7 +42,20 @@ function verdictOf(data: boolean, rules: boolean, human: boolean): [string, stri
   return ['适合先试点', human ? '资料、规则、把关人都在，可以挑这件事做 1 个月试点。' : '资料和规则都在；试点前先定好由谁来最后确认。'];
 }
 
+// v0.7.8：每次诊断结果存后台（rpc diag_save），主办方在 leads.html 凭口令查看
+function save(a1: string, a2: string, a3: string, d: DiagOut): void {
+  const res = { scene: d.scenes.map((x) => x.name).join(' / '), verdict: d.verdict, fit: d.fit.map((f) => `${f.ok ? '✓' : '✗'}${f.k}：${f.hit ?? ''}`), step: d.step, risk: d.risk, metrics: d.metrics };
+  const sess = new URLSearchParams(location.search).get('session') || (import.meta.env.VITE_VOTE_SESSION as string | undefined) || 'lesson1';
+  client().then((c) => c.rpc('diag_save', { a1, a2, a3, src: d.src, res, s: sess })).catch(() => { /* 离线不存 */ });
+}
+
 export async function diagnoseSmart(a1: string, a2: string, a3: string, ms = 20000): Promise<DiagOut> {
+  const d = await run(a1, a2, a3, ms);
+  save(a1, a2, a3, d);
+  return d;
+}
+
+async function run(a1: string, a2: string, a3: string, ms: number): Promise<DiagOut> {
   const local = diagnose(a1, a2, a3);
   const fallback = (note: string): DiagOut => ({ ...local, src: 'local', risk: '', note });
   if (new URLSearchParams(location.search).has('offline') || (typeof navigator !== 'undefined' && navigator.onLine === false)) return fallback('离线模式，已用本机规则');
