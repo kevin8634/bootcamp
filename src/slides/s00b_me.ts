@@ -22,7 +22,7 @@ export const s00b: Slide = {
         <div class="me-left">
           <div class="eyebrow" data-a style="--d:.05s">主讲人 · 2 分钟</div>
           <h1 class="h1 sm" data-a style="--d:.15s">王磊 <em>Rhett</em></h1>
-          <p class="lead" data-a style="--d:.25s">深圳市起士妙动科技有限公司 · 联合创始人 · CTO</p>
+          <p class="lead" data-a style="--d:.25s">深圳市起士妙动科技有限公司 · 联合创始人 · CTO · 首席 FDE 顾问</p>
           <p class="me-quote" data-a style="--d:.35s">从企业 IT 走到 AI 落地：<br>我知道企业卡在哪，也知道 AI 现在能做到哪。</p>
           <ul class="me-list">${rows}</ul>
         </div>

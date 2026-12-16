@@ -819,3 +819,23 @@
 .svc{padding-bottom:110px}.sv-flow{margin-top:36px}.sv-step{padding:24px 24px}.sv-step ul{font-size:21px;line-height:1.85}
 .sv-mid{margin:40px 0 20px}.sv-cap{padding:24px 26px}.sv-cap b{font-size:25px}.sv-cap span{font-size:18px;margin-top:8px}
 .sv-foot{margin-top:40px;grid-template-columns:1.5fr 1.35fr .85fr}
+
+/* v0.7.6 s00c 团队 · FDE 企业战略分析师 */
+.cj{display:flex;flex-direction:column;justify-content:center;gap:28px;width:min(1500px,90vw);margin:auto;height:100%}
+.cj-top{display:flex;align-items:center;justify-content:space-between;gap:56px}
+.cj-left{flex:1;min-width:0}
+.cj-facts{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cj-fact{padding:16px 18px;border-radius:14px;background:rgba(110,200,255,.06);border:1px solid rgba(110,200,255,.18)}
+.cj-fact b{display:block;font-size:clamp(20px,1.8vw,34px);font-weight:800;color:#6EC8FF;white-space:nowrap}
+.cj-fact span{display:block;margin-top:4px;font-size:clamp(14px,1.05vw,20px);color:rgba(255,255,255,.85)}
+.cj-photo{flex:0 0 auto;margin:0;width:min(30vw,400px);aspect-ratio:1;border-radius:24px;overflow:hidden;border:2px solid #FFC72C;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.cj-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.cj-caps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cj-cap{position:relative;padding:20px 24px;border-radius:18px;background:var(--glass,rgba(12,26,56,.6));border:1px solid var(--glass-line,rgba(110,200,255,.2))}
+.cj-cap i{position:absolute;right:20px;top:14px;font-style:normal;font-size:34px;font-weight:900;color:rgba(255,199,44,.35)}
+.cj-cap strong{display:block;font-size:clamp(18px,1.45vw,27px);color:#fff}
+.cj-cap p{margin:8px 0 0;font-size:clamp(13px,1vw,19px);color:rgba(255,255,255,.68)}
+.cj-qs{display:flex;align-items:center;flex-wrap:wrap;gap:10px 28px;padding:14px 24px;border-radius:16px;border:1px solid rgba(255,199,44,.4);background:rgba(255,199,44,.08);font-size:clamp(15px,1.2vw,23px);font-weight:700;color:#fff}
+.cj-qs em{font-style:normal;font-size:.8em;padding:3px 12px;border-radius:999px;background:#FFC72C;color:#0B1324}
+@media (max-width:820px){.cj{height:auto;padding:20px 0;gap:18px}.cj-top{flex-direction:column-reverse;gap:18px}.cj-photo{width:min(60vw,240px)}.cj-facts{grid-template-columns:1fr 1fr}.cj-caps{grid-template-columns:1fr}}
+.portrait .cj-top{flex-direction:column-reverse;gap:22px}.portrait .cj-facts{grid-template-columns:1fr 1fr}.portrait .cj-caps{grid-template-columns:1fr}
