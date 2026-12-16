@@ -20,3 +20,18 @@
 .of-tn b { font-size: 17px; color: var(--gold); }
 .of-tn small { font-size: 12px; color: var(--mute); }
 .of-tool p { margin: 4px 0 0 !important; }
+/* v0.7.9b 灵剪教程 */
+.lc-k { color: var(--gold); font-weight: 800; }
+.lc-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 8px; }
+.lc-flow span { padding: 5px 10px; border-radius: 8px; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(110, 200, 255, 0.2); font-size: 14px; }
+.lc-flow i { font-style: normal; color: var(--cyan); }
+.lc-win { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.lc-win > div { border-radius: 8px; overflow: hidden; background: #fff; color: #222; font-size: 12px; }
+.lc-win header { background: #0063B1; color: #fff; padding: 6px 8px; font-size: 12px; }
+.lc-win p { margin: 6px 8px !important; font-size: 12px !important; line-height: 1.5 !important; color: #222; }
+.lc-win u { display: inline-block; margin: 0 8px 8px; color: #0063B1; font-weight: 700; outline: 2px solid #FFC72C; border-radius: 4px; padding: 0 3px; text-decoration: underline; }
+.lc-btns { display: flex; gap: 6px; margin: 0 8px 8px; }
+.lc-btns em, .lc-btns s { font-style: normal; text-decoration: none; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+.lc-btns em { background: #0063B1; color: #fff; outline: 2px solid #FFC72C; }
+.lc-btns s { border: 1px solid #999; }
+.lc-once { font-size: 12px; color: var(--mute); font-weight: 400; }
