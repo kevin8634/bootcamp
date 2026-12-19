@@ -1,0 +1,72 @@
+// v0.8.0（2026-12-19）：视频预载到本机（Service Worker + Cache Storage），演示时不受网速影响
+import { BASE, allMedia } from '../../lib/util';
+import bgm from '../../assets/audio/bgm.mp3';
+import './preload.css';
+
+const CACHE = 'bc-media-v1';
+const abs = (u: string): string => new URL(u, location.href).href.split('?')[0]!.split('#')[0]!;
+const list = (): string[] => { const s = new Set(allMedia().concat(bgm).map(abs)); return [...s].sort((a, b) => Number(/\.mp4$/.test(a)) - Number(/\.mp4$/.test(b))); };
+const ok = (): boolean => 'serviceWorker' in navigator && 'caches' in window && window.isSecureContext;
+const mb = (n: number): string => (n / 1048576).toFixed(0);
+
+let btn: HTMLButtonElement | null = null;
+let panel: HTMLElement | null = null;
+let busy = false;
+
+function show(html: string, done = false): void {
+  if (!panel) { panel = document.createElement('div'); panel.className = 'pl-panel'; document.body.appendChild(panel); }
+  panel.innerHTML = html; panel.classList.add('on'); panel.classList.toggle('done', done);
+  if (done) window.setTimeout(() => panel?.classList.remove('on'), 5000);
+}
+
+async function status(): Promise<{ have: number; total: number }> {
+  const urls = list(); const c = await caches.open(CACHE);
+  let have = 0; for (const u of urls) if (await c.match(u)) have++;
+  return { have, total: urls.length };
+}
+
+async function refreshBtn(): Promise<void> {
+  if (!btn) return;
+  if (!ok()) { btn.textContent = '预载不可用'; btn.disabled = true; return; }
+  const s = await status();
+  btn.textContent = s.have === s.total ? '已缓存 ✓' : s.have ? `预载视频 ${s.have}/${s.total}` : '预载视频';
+  btn.classList.toggle('pl-ok', s.have === s.total);
+}
+
+export async function preloadAll(): Promise<void> {
+  if (busy || !ok()) return; busy = true;
+  try {
+    await navigator.serviceWorker.ready;
+    try { await navigator.storage?.persist?.(); } catch { /* ignore */ }
+    const urls = list(); const c = await caches.open(CACHE);
+    // 清掉旧版本留下的文件
+    for (const k of await c.keys()) if (!urls.includes(k.url)) await c.delete(k);
+    let i = 0, bytes = 0, fail = 0;
+    for (const u of urls) {
+      i++;
+      if (await c.match(u)) { continue; }
+      const name = decodeURIComponent(u.split('/').pop() ?? '').replace(/-[A-Za-z0-9_-]{8}\./, '.');
+      show(`<b>正在预载视频</b><span>${i} / ${urls.length} · ${name}</span><span>已下载 ${mb(bytes)} MB</span><i style="--p:${((i - 1) / urls.length) * 100}%"></i>`);
+      try {
+        const r = await fetch(u, { cache: 'no-store' });
+        if (!r.ok) throw new Error(String(r.status));
+        const b = await r.blob(); bytes += b.size;
+        await c.put(u, new Response(b, { headers: { 'Content-Type': r.headers.get('Content-Type') || 'application/octet-stream', 'Content-Length': String(b.size) } }));
+      } catch { fail++; }
+    }
+    if (fail) show(`<b>有 ${fail} 个文件没下载成功</b><span>网络恢复后再点一次「预载视频」，已下载的不会重复下载</span>`, true);
+    else show(`<b>全部视频已缓存到本机 ✓</b><span>演示时直接从本机播放，不受网速影响</span>`, true);
+  } finally { busy = false; void refreshBtn(); }
+}
+
+export function mountPreload(hudBtns: HTMLElement | null): void {
+  if (!ok()) return;
+  void navigator.serviceWorker.register(BASE + 'sw.js', { scope: BASE }).catch(() => undefined);
+  if (hudBtns) {
+    btn = document.createElement('button'); btn.type = 'button'; btn.title = '把全部视频下载到本机（L）'; btn.textContent = '预载视频';
+    btn.addEventListener('click', () => void preloadAll());
+    hudBtns.prepend(btn);
+    void refreshBtn();
+  }
+  window.addEventListener('keydown', (e) => { if ((e.key === 'l' || e.key === 'L') && !e.metaKey && !e.ctrlKey && !e.altKey) void preloadAll(); });
+}

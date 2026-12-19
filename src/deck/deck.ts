@@ -35,7 +35,7 @@ export function startDeck({ slides }: DeckOptions): void {
       <button data-act="presenter" title="讲者窗口 P">讲者</button>
       <button data-act="fs" title="全屏 F">全屏</button>
     </div>
-    <div class="hud-help">← → 翻页 · 数字键跳屏 · B 黑屏 · F 全屏 · P 讲者窗口</div>`);
+    <div class="hud-help">← → 翻页 · 数字键跳屏 · B 黑屏 · F 全屏 · P 讲者窗口 · L 预载视频</div>`);
   app.append(canvas, wrap, hud, black);
   const modal = new MediaModal(app);
 

@@ -1,0 +1,7 @@
+.pl-panel { position: fixed; z-index: 60; top: 20px; right: 24px; width: 340px; padding: 14px 16px 18px; border-radius: 14px; background: rgba(6, 12, 28, 0.92); border: 1px solid rgba(110, 200, 255, 0.35); color: #fff; font-size: 14px; display: none; flex-direction: column; gap: 4px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+.pl-panel.on { display: flex; }
+.pl-panel b { color: #FFC72C; font-size: 16px; }
+.pl-panel span { color: #CFEBFF; word-break: break-all; }
+.pl-panel i { position: absolute; left: 0; bottom: 0; height: 4px; width: var(--p, 0%); background: #6EC8FF; transition: width 0.3s; }
+.pl-panel.done { border-color: rgba(255, 199, 44, 0.55); }
+.hud-btns button.pl-ok { color: #FFC72C; }

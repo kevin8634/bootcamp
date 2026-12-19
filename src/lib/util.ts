@@ -50,3 +50,5 @@ export class Timers {
 }
 
 export const params = new URLSearchParams(location.search);
+/** v0.8.0：所有打包进来的图片/视频地址（预载用） */
+export const allMedia = (): string[] => Object.values(BY_NAME);
