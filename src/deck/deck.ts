@@ -119,7 +119,7 @@ export function startDeck({ slides }: DeckOptions): void {
   function setVideos(sec: HTMLElement, on: boolean): void {
     if (preview) return;
     sec.querySelectorAll<HTMLVideoElement>('video[data-auto]').forEach((v) => {
-      if (on) { v.preload = 'auto'; v.muted = true; void v.play().catch(() => undefined); } else v.pause();
+      if (on) { v.preload = 'auto'; v.muted = !!v.closest('.pg-pane:not(.on)'); void v.play().catch(() => { v.muted = true; void v.play().catch(() => undefined); }); } else v.pause();
     });
   }
 

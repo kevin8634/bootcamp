@@ -8,6 +8,7 @@ export class MediaModal {
   private box: HTMLElement;
   private cap: HTMLElement;
   open = false;
+  private held: HTMLVideoElement[] = [];
 
   constructor(parent: HTMLElement) {
     this.root = document.createElement('div');
@@ -21,6 +22,8 @@ export class MediaModal {
   }
 
   async show(m: MediaItem): Promise<void> {
+    this.held = [...document.querySelectorAll<HTMLVideoElement>('video')].filter((x) => !x.paused && !this.box.contains(x));
+    this.held.forEach((x) => x.pause());
     this.close();
     this.open = true;
     this.root.classList.add('on');
@@ -35,7 +38,7 @@ export class MediaModal {
         this.cap.innerHTML = esc(m.title) + ` <a href="${esc(m.src)}" target="_blank" rel="noopener">新窗口打开 ↗</a>`;
       } else if (m.fallback) {
         this.box.className = 'modal-box video vertical';
-        this.box.innerHTML = `<video src="${esc(m.fallback)}" poster="${esc(m.poster ?? '')}" autoplay loop muted playsinline controls></video>`;
+        this.box.innerHTML = `<video src="${esc(m.fallback)}" poster="${esc(m.poster ?? '')}" autoplay loop playsinline controls></video>`;
         this.cap.innerHTML = esc(m.title) + ' <span class="off">（离线：播放本地录屏）</span>';
       }
     } else if (m.kind === 'video') {
@@ -53,5 +56,7 @@ export class MediaModal {
     this.root.classList.remove('on');
     this.box.querySelectorAll('video').forEach((v) => { v.pause(); v.removeAttribute('src'); v.load(); });
     this.box.innerHTML = '';
+    this.held.forEach((x) => { if (x.isConnected) void x.play().catch(() => undefined); });
+    this.held = [];
   }
 }

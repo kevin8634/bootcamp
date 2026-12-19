@@ -20,7 +20,7 @@ export const s04b: Slide = {
   build() {
     return frag(`
       <div class="tea">
-        <div class="tea-show"><video class="tea-v" muted playsinline preload="auto"></video><span class="tea-cap"></span><span class="tea-snd">🔇 点画面开声音</span></div>
+        <div class="tea-show"><video class="tea-v" playsinline preload="auto"></video><span class="tea-cap"></span><span class="tea-snd">🔊 点画面静音</span></div>
         <div class="tea-text">
           <div class="eyebrow" data-a style="--d:.05s">茶歇 · 15:50–16:20</div>
           <h1 class="h1" data-a style="--d:.15s">下午茶<em>时间</em></h1>
@@ -42,7 +42,7 @@ export const s04b: Slide = {
       timers.after(250, () => {
         v.poster = asset(s.poster); v.src = asset(s.src);
         cap.textContent = `${i + 1} / ${SHOWS.length} · ${s.t}`;
-        void v.play().catch(() => { v.muted = true; void v.play().catch(() => undefined); });
+        void v.play().catch(() => { v.muted = true; snd.textContent = '🔇 点画面开声音'; void v.play().catch(() => undefined); });
         v.classList.add('on');
       });
     };
