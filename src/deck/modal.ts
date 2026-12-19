@@ -44,7 +44,9 @@ export class MediaModal {
     } else if (m.kind === 'video') {
       this.box.innerHTML = `<video src="${esc(m.src)}" poster="${esc(m.poster ?? '')}" autoplay playsinline controls></video>`;
       const v = this.box.querySelector('video');
-      v?.play().catch(() => { if (v) { v.muted = true; void v.play(); } });
+      // 只有浏览器明确禁止有声自动播放时才静音；被换成本机 blob 地址打断（AbortError）时继续有声播放
+      const tryPlay = (n: number): void => { v?.play().catch((e: DOMException) => { if (!v) return; if (e?.name === 'NotAllowedError') { v.muted = true; void v.play().catch(() => undefined); } else if (n < 3) window.setTimeout(() => tryPlay(n + 1), 150); }); };
+      tryPlay(0);
     } else {
       this.box.innerHTML = `<img src="${esc(m.src)}" alt="${esc(m.title)}">`;
     }
