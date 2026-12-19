@@ -1,5 +1,6 @@
 // v0.8.0（2026-12-19）：视频预载到本机（Service Worker + Cache Storage），演示时不受网速影响
 // v0.8.1：缓存命中的视频改用 blob: 本机地址播放
+// v0.8.4：分段续传 + 卡住自动重试 + 面板「强制继续」按钮（跳过当前文件）
 import { BASE, allMedia } from '../../lib/util';
 import bgm from '../../assets/audio/bgm.mp3';
 import './preload.css';
@@ -13,6 +14,39 @@ const mb = (n: number): string => (n / 1048576).toFixed(0);
 let btn: HTMLButtonElement | null = null;
 let panel: HTMLElement | null = null;
 let busy = false;
+let skipCur: (() => void) | null = null;
+
+/** 下载一个文件：流式读取、显示进度；20 秒没收到数据自动断开续传（最多 3 次）；点「强制继续」跳过 */
+async function grab(u: string, onBytes: (n: number, total: number) => void): Promise<Blob> {
+  const parts: Uint8Array[] = []; let got = 0; let total = 0; let type = '';
+  let skipped = false;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const ac = new AbortController();
+    let last = Date.now();
+    const dog = window.setInterval(() => { if (Date.now() - last > 20000) ac.abort(); }, 1000);
+    skipCur = () => { skipped = true; ac.abort(); };
+    try {
+      const headers: Record<string, string> = got ? { Range: `bytes=${got}-` } : {};
+      const r = await fetch(u + (attempt ? `?r=${Date.now()}` : ''), { cache: 'no-store', headers, signal: ac.signal });
+      if (!r.ok) throw new Error(String(r.status));
+      if (got && r.status !== 206) { parts.length = 0; got = 0; }
+      type = r.headers.get('Content-Type') || type;
+      if (!total) { const cr = r.headers.get('Content-Range'); total = cr ? Number(cr.split('/')[1]) : Number(r.headers.get('Content-Length') || 0); }
+      const rd = r.body!.getReader();
+      for (;;) {
+        const { done, value } = await rd.read();
+        if (done) break;
+        parts.push(value); got += value.length; last = Date.now(); onBytes(got, total);
+      }
+      if (total && got < total) throw new Error('short');
+      return new Blob(parts as BlobPart[], { type: type || 'application/octet-stream' });
+    } catch (e) {
+      if (skipped) throw new Error('skip');
+      if (attempt === 3) throw e;
+    } finally { window.clearInterval(dog); skipCur = null; }
+  }
+  throw new Error('fail');
+}
 
 // v0.8.1：已缓存的视频/音频直接换成本机 blob: 地址播放（不经网络、不经 Service Worker），旧电脑也不卡
 const blobs = new Map<string, string>();
@@ -82,15 +116,19 @@ export async function preloadAll(): Promise<void> {
       i++;
       if (await c.match(u)) { continue; }
       const name = decodeURIComponent(u.split('/').pop() ?? '').replace(/-[A-Za-z0-9_-]{8}\./, '.');
-      show(`<b>正在预载视频</b><span>${i} / ${urls.length} · ${name}</span><span>已下载 ${mb(bytes)} MB</span><i style="--p:${((i - 1) / urls.length) * 100}%"></i>`);
+      const paint = (n: number, t: number): void => {
+        show(`<b>正在预载视频</b><span>${i} / ${urls.length} · ${name}${t ? ` · ${mb(n)}/${mb(t)} MB` : ''}</span><span>已下载 ${mb(bytes + n)} MB</span><button type="button" class="pl-skip">⏭ 强制继续（跳过这个）</button><i style="--p:${((i - 1 + (t ? n / t : 0)) / urls.length) * 100}%"></i>`);
+        (panel?.querySelector('.pl-skip') as HTMLElement | null)?.addEventListener('click', (e) => { e.stopPropagation(); skipCur?.(); });
+      };
+      paint(0, 0);
+      let lastPaint = 0;
       try {
-        const r = await fetch(u, { cache: 'no-store' });
-        if (!r.ok) throw new Error(String(r.status));
-        const b = await r.blob(); bytes += b.size;
-        await c.put(u, new Response(b, { headers: { 'Content-Type': r.headers.get('Content-Type') || 'application/octet-stream', 'Content-Length': String(b.size) } }));
+        const b = await grab(u, (n, t) => { if (Date.now() - lastPaint > 400) { lastPaint = Date.now(); paint(n, t); } });
+        bytes += b.size;
+        await c.put(u, new Response(b, { headers: { 'Content-Type': b.type || 'application/octet-stream', 'Content-Length': String(b.size) } }));
       } catch { fail++; }
     }
-    if (fail) show(`<b>有 ${fail} 个文件没下载成功</b><span>网络恢复后再点一次「预载视频」，已下载的不会重复下载</span>`, true);
+    if (fail) show(`<b>有 ${fail} 个文件没下载好（已跳过）</b><span>其余已缓存；跳过的那几个演示时在线播放。想补齐就再点一次「预载视频」，已下载的不会重复下载</span>`, true);
     else show(`<b>全部视频已缓存到本机 ✓</b><span>演示时直接从本机播放，不受网速影响</span>`, true);
   } finally { busy = false; void refreshBtn(); void arm(); }
 }
