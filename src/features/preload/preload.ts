@@ -1,4 +1,5 @@
 // v0.8.0（2026-12-19）：视频预载到本机（Service Worker + Cache Storage），演示时不受网速影响
+// v0.8.1：缓存命中的视频改用 blob: 本机地址播放
 import { BASE, allMedia } from '../../lib/util';
 import bgm from '../../assets/audio/bgm.mp3';
 import './preload.css';
@@ -12,6 +13,41 @@ const mb = (n: number): string => (n / 1048576).toFixed(0);
 let btn: HTMLButtonElement | null = null;
 let panel: HTMLElement | null = null;
 let busy = false;
+
+// v0.8.1：已缓存的视频/音频直接换成本机 blob: 地址播放（不经网络、不经 Service Worker），旧电脑也不卡
+const blobs = new Map<string, string>();
+const MEDIA_RE = /\.(mp4|mp3)$/i;
+function swap(m: HTMLMediaElement | HTMLSourceElement): void {
+  const raw = m.getAttribute('src'); if (!raw || raw.startsWith('blob:')) return;
+  const b = blobs.get(abs(raw)); if (!b) return;
+  if (m instanceof HTMLMediaElement) {
+    const t = m.currentTime, playing = !m.paused;
+    m.setAttribute('src', b);
+    if (t > 0) { try { m.currentTime = t; } catch { /* ignore */ } }
+    if (playing) void m.play().catch(() => undefined);
+  } else { m.setAttribute('src', b); (m.parentElement as HTMLMediaElement | null)?.load?.(); }
+}
+const swapAll = (root: ParentNode): void => root.querySelectorAll<HTMLMediaElement | HTMLSourceElement>('video,audio,source').forEach(swap);
+let observing = false;
+async function arm(): Promise<void> {
+  const c = await caches.open(CACHE);
+  for (const u of list()) {
+    if (!MEDIA_RE.test(u) || blobs.has(u)) continue;
+    const r = await c.match(u); if (!r) continue;
+    try { blobs.set(u, URL.createObjectURL(await r.blob())); } catch { /* ignore */ }
+  }
+  if (!blobs.size) return;
+  swapAll(document);
+  if (!observing) {
+    observing = true;
+    new MutationObserver((ms) => {
+      for (const m of ms) {
+        if (m.type === 'attributes') { const t = m.target as Element; if (t instanceof HTMLMediaElement || t instanceof HTMLSourceElement) swap(t); }
+        else m.addedNodes.forEach((n) => { if (n instanceof HTMLMediaElement || n instanceof HTMLSourceElement) swap(n); else if (n instanceof Element) swapAll(n); });
+      }
+    }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['src'] });
+  }
+}
 
 function show(html: string, done = false): void {
   if (!panel) { panel = document.createElement('div'); panel.className = 'pl-panel'; document.body.appendChild(panel); }
@@ -56,7 +92,7 @@ export async function preloadAll(): Promise<void> {
     }
     if (fail) show(`<b>有 ${fail} 个文件没下载成功</b><span>网络恢复后再点一次「预载视频」，已下载的不会重复下载</span>`, true);
     else show(`<b>全部视频已缓存到本机 ✓</b><span>演示时直接从本机播放，不受网速影响</span>`, true);
-  } finally { busy = false; void refreshBtn(); }
+  } finally { busy = false; void refreshBtn(); void arm(); }
 }
 
 export function mountPreload(hudBtns: HTMLElement | null): void {
@@ -68,5 +104,6 @@ export function mountPreload(hudBtns: HTMLElement | null): void {
     hudBtns.prepend(btn);
     void refreshBtn();
   }
+  void arm();
   window.addEventListener('keydown', (e) => { if ((e.key === 'l' || e.key === 'L') && !e.metaKey && !e.ctrlKey && !e.altKey) void preloadAll(); });
 }
