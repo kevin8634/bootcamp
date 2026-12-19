@@ -1,4 +1,4 @@
-import{e as o}from"./util-eQGlpRP3.js";import{_ as m}from"./preload-helper-COPiQj6c.js";import{C as f}from"./brand-XvQDr2mc.js";import{a as g,d as h}from"./checkins-BRilIZPQ.js";import{m as b}from"./logo_mascots-nvdKTgtv.js";const a=document.getElementById("app"),p=g();a.innerHTML=`<style>
+import{e as o}from"./util-IcRDlxvT.js";import{_ as m}from"./preload-helper-COPiQj6c.js";import{C as f}from"./brand-XvQDr2mc.js";import{a as g,d as h}from"./checkins-BRilIZPQ.js";import{m as b}from"./logo_mascots-nvdKTgtv.js";const a=document.getElementById("app"),p=g();a.innerHTML=`<style>
   html,body{margin:0;background:#060C1C;color:#EAF4FF;font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;overflow:hidden}
   .sc{position:fixed;inset:0;display:grid;grid-template-columns:42% 58%;padding:4vh 4vw;gap:3vw;box-sizing:border-box;
       background:radial-gradient(60% 70% at 20% 40%,rgba(110,200,255,.14),transparent 70%),radial-gradient(50% 60% at 90% 90%,rgba(255,199,44,.08),transparent 70%)}

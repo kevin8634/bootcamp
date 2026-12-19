@@ -1,4 +1,4 @@
-import{e}from"./util-eQGlpRP3.js";/* empty css             */import{C as c}from"./brand-XvQDr2mc.js";const n=document.getElementById("app"),s=i=>`<b class="lc-k">${e(i)}</b>`,o=i=>`<div class="lc-flow">${i.map(a=>`<span>${e(a)}</span>`).join("<i>→</i>")}</div>`;n.innerHTML=`<header class="vh"><span>${e(c)}</span><small>公开课彩蛋 · 灵剪 LingCut 安装教程</small></header>
+import{e}from"./util-IcRDlxvT.js";/* empty css             */import{C as c}from"./brand-XvQDr2mc.js";const n=document.getElementById("app"),s=i=>`<b class="lc-k">${e(i)}</b>`,o=i=>`<div class="lc-flow">${i.map(a=>`<span>${e(a)}</span>`).join("<i>→</i>")}</div>`;n.innerHTML=`<header class="vh"><span>${e(c)}</span><small>公开课彩蛋 · 灵剪 LingCut 安装教程</small></header>
 <main class="vm of">
   <h1 class="qt">灵剪 LingCut <em>v2.5.1</em> 安装教程</h1>
   <p class="of-lead">Windows 10 / 11（64 位）· 不需要管理员权限 · 约 3 分钟装好</p>
