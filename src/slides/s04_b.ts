@@ -57,7 +57,7 @@ export const s04: Slide = {
       const c = CLIPS[i]; if (!c) return;
       curI = i; mon.dataset.i = String(i);
       mon.classList.toggle('vert', !!(c.vertical || c.contain));
-      v.poster = asset(c.poster); v.src = asset(c.src); v.muted = false; void v.play().catch(() => { v.muted = true; void v.play().catch(() => undefined); });
+      v.poster = asset(c.poster); v.src = asset(c.src); v.muted = true; void v.play().catch(() => undefined);
       cap.textContent = c.title;
       cells.forEach((x) => x.classList.toggle('on', Number(x.dataset.i) === i));
     };

@@ -111,7 +111,7 @@ export const s05cd: Slide = {
     $$(root, '.pw-game .pg-tab').forEach((t) => t.addEventListener('click', () => {
       cur = Number(t.dataset.t);
       $$(root, '.pw-game .pg-tab').forEach((x) => x.classList.toggle('on', x === t));
-      $$(root, '.pg-pane').forEach((x) => { const on = Number(x.dataset.p) === cur; x.classList.toggle('on', on); const pv = x.querySelector('video'); if (pv) { pv.muted = !on; if (on && pv.paused) void pv.play().catch(() => undefined); } });
+      $$(root, '.pg-pane').forEach((x) => { const on = Number(x.dataset.p) === cur; x.classList.toggle('on', on); const pv = x.querySelector('video'); if (pv) { pv.muted = true; if (on && pv.paused) void pv.play().catch(() => undefined); } });
     }));
     $(root, '.pg-full').addEventListener('click', play);
     $(root, '.pg-screen').addEventListener('click', play);

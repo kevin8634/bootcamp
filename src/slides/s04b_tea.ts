@@ -20,7 +20,7 @@ export const s04b: Slide = {
   build() {
     return frag(`
       <div class="tea">
-        <div class="tea-show"><video class="tea-v" playsinline preload="auto"></video><span class="tea-cap"></span><span class="tea-snd">🔊 点画面静音</span></div>
+        <div class="tea-show"><video class="tea-v" muted playsinline preload="auto"></video><span class="tea-cap"></span><span class="tea-snd">🔇 点画面开声音</span></div>
         <div class="tea-text">
           <div class="eyebrow" data-a style="--d:.05s">茶歇 · 15:50–16:20</div>
           <h1 class="h1" data-a style="--d:.15s">下午茶<em>时间</em></h1>
